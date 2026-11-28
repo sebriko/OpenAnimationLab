@@ -4074,16 +4074,37 @@ HtmlSvgEdu.MathForm = class MathForm extends HtmlSvgEdu.Component {
     }
   }
   _waitForMathJax() {
+    this._requestMathJax();
     const checkInterval = setInterval(() => {
       if (window.MathJax && window.MathJax.typeset) {
         clearInterval(checkInterval);
         window.MathJax.typeset([this._formulaContainer]);
       }
     }, 100);
+    // 30 s statt 5 s: MathJax (2 MB) kommt jetzt ggf. erst bei Bedarf (4.5.3)
     setTimeout(() => {
       clearInterval(checkInterval);
-      console.warn("MathJax wurde nicht innerhalb von 5 Sekunden geladen.");
-    }, 5000);
+      if (!(window.MathJax && window.MathJax.typeset)) {
+        console.warn("MathJax wurde nicht innerhalb von 30 Sekunden geladen.");
+      }
+    }, 30000);
+  }
+  // MathJax nachladen, wenn die Seite es nicht selbst einbindet (Ladezeit,
+  // 4.5.3): Exporte ohne MathForm enthalten MathJax nicht mehr; ältere Exporte
+  // ohne Script-Tag laden es hier, sobald eine Formel gebraucht wird.
+  _requestMathJax() {
+    if (window.MathJax && window.MathJax.typeset) return;
+    if (HtmlSvgEdu.MathForm._mathJaxRequested) return;
+    HtmlSvgEdu.MathForm._mathJaxRequested = true;
+    if (document.querySelector('script[src*="mathjax"]')) return;
+    const script = document.createElement("script");
+    script.src =
+      "https://www.educational-animation.org/oal/lib/mathjax/3.2.2/tex-svg.js";
+    script.async = true;
+    script.onerror = () => {
+      HtmlSvgEdu.MathForm._mathJaxRequested = false;
+    };
+    document.head.appendChild(script);
   }
   setFormula(formula) {
     this._formula = formula;

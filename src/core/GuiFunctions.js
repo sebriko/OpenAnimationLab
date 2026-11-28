@@ -226,6 +226,10 @@ async function buildExportHtml(exportTitle) {
   // Sprache der Animation für <html lang> (K-002)
   const animationLang = detectAnimationLanguage(jsCode);
 
+  // MathJax (ca. 2 MB) nur einbinden, wenn der Code MathForm verwendet
+  // (Ladezeit, 4.5.3). Ohne Tag lädt MathForm es bei Bedarf selbst nach.
+  const usesMathJax = /\bMathForm\b/.test(jsCode);
+
   jsCode = jsCode.replace(/\\(?![\\'"`])/g, "\\\\");
 
   jsCode = replacer(jsCode);
@@ -668,7 +672,7 @@ input:checked + .pixi-toggle-slider:before {
 
   </style>
   
-      <script src="https://www.educational-animation.org/oal/lib/mathjax/3.2.2/tex-svg.js" async></script>
+%%MATHJAX_SCRIPT%%
   
   %%RENDERER_SCRIPTS%%
   
@@ -711,6 +715,11 @@ input:checked + .pixi-toggle-slider:before {
       animationLang === "de"
         ? "\u21bb Gerät quer halten – dann wird alles größer"
         : "\u21bb Turn your device sideways for a bigger view"
+    )
+    .replace("%%MATHJAX_SCRIPT%%", () =>
+      usesMathJax
+        ? '      <script src="https://www.educational-animation.org/oal/lib/mathjax/3.2.2/tex-svg.js" async></script>'
+        : ""
     )
     .replace("%%RENDERER_SCRIPTS%%", () => rendererScripts)
     .replace("%%RENDERER_ALIAS%%", () => rendererAlias)
