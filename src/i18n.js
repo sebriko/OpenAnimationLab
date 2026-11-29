@@ -108,6 +108,29 @@ class I18nManager {
         de: "Vorschau-Vollbild umschalten",
       },
 
+      // Barrierecheck (v4.6.0)
+      cvd_button: { en: "Accessibility check", de: "Barrierecheck" },
+      cvd_tooltip: {
+        en: "Show the preview as people with colour vision deficiency see it",
+        de: "Vorschau so zeigen, wie Menschen mit Farbsehschwäche sie sehen",
+      },
+      cvd_none: { en: "Normal vision", de: "Normales Sehen" },
+      cvd_protan: { en: "Red-blind (protanopia)", de: "Rot-Schwäche (Protanopie)" },
+      cvd_protan_short: { en: "Red-blind", de: "Rot-Schwäche" },
+      cvd_protan_hint: { en: "red looks dark", de: "Rot wirkt dunkel" },
+      cvd_deutan: { en: "Green-blind (deuteranopia)", de: "Grün-Schwäche (Deuteranopie)" },
+      cvd_deutan_short: { en: "Green-blind", de: "Grün-Schwäche" },
+      cvd_deutan_hint: { en: "the most common type", de: "die häufigste Form" },
+      cvd_tritan: { en: "Blue-blind (tritanopia)", de: "Blau-Schwäche (Tritanopie)" },
+      cvd_tritan_short: { en: "Blue-blind", de: "Blau-Schwäche" },
+      cvd_tritan_hint: { en: "rare", de: "selten" },
+      cvd_note: {
+        en: "About 1 in 12 men has red-green colour blindness. Can you still tell everything apart? If not, add a label, shape or pattern.",
+        de: "Etwa jeder 12. Mann hat eine Rot-Grün-Schwäche. Ist noch alles zu unterscheiden? Sonst hilft eine Beschriftung, Form oder ein Muster.",
+      },
+      cvd_badge: { en: "Simulation", de: "Simulation" },
+      cvd_off: { en: "Turn filter off", de: "Filter ausschalten" },
+
       // Undo/Redo
       undo_action: {
         en: "Undo (Ctrl+Z)",
