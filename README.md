@@ -27,6 +27,8 @@ slider.onChange((e) => { ball.x = e.value; });
 
 Stuck? The green **i** next to an object opens a form with all its settings, and the [reference](https://www.educational-animation.org/en/editor-reference/) lists every class and method.
 
+**Can everyone see it?** The *Accessibility check ▾* button below the preview shows your animation as people with red, green or blue colour blindness see it (protanopia, deuteranopia, tritanopia – filters after Machado et al. 2009, the same as in Chrome DevTools). If two colours become hard to tell apart, add a label, shape or line style.
+
 ## What is in this repository
 
 | Folder / file | Contents |
@@ -53,4 +55,4 @@ MIT – see [LICENSE](LICENSE). Animations on educational-animation.org state th
 
 ### Auf Deutsch
 
-Das **Open Animation Lab** ist das Werkzeug hinter [educational-animation.org](https://www.educational-animation.org): Mit wenigen Zeilen JavaScript entstehen interaktive Animationen für den Technik- und Physikunterricht – direkt im Browser, ohne Installation und ohne Anmeldung. Am schnellsten geht der Einstieg über eine Vorlage: öffnen, eine Farbe oder Zahl ändern, ▶ drücken, als HTML exportieren. [Jetzt ausprobieren](https://www.educational-animation.org/oal/index.html?lang=de).
+Das **Open Animation Lab** ist das Werkzeug hinter [educational-animation.org](https://www.educational-animation.org): Mit wenigen Zeilen JavaScript entstehen interaktive Animationen für den Technik- und Physikunterricht – direkt im Browser, ohne Installation und ohne Anmeldung. Am schnellsten geht der Einstieg über eine Vorlage: öffnen, eine Farbe oder Zahl ändern, ▶ drücken, als HTML exportieren. Der Knopf **Barrierecheck ▾** unter der Vorschau zeigt, wie Menschen mit Rot-, Grün- oder Blau-Schwäche Ihre Animation sehen. [Jetzt ausprobieren](https://www.educational-animation.org/oal/index.html?lang=de).

@@ -75,6 +75,16 @@
           ],
           image: null,
         },
+        {
+          id: 8,
+          title: "Barrierecheck: Sehen alle, was Sie meinen?",
+          paragraphs: [
+            "Etwa jeder 12. Mann hat eine Rot-Grün-Schwäche. Für ihn sehen ein roter und ein grüner Pfeil oft gleich aus.",
+            "Klicken Sie unten rechts auf „Barrierecheck ▼“ und wählen Sie eine Farbsehschwäche. Die Vorschau zeigt Ihre Animation dann mit deren Augen.",
+            "Verschwindet ein Unterschied? Dann helfen Beschriftung, Form oder Linienart – Farbe allein reicht nicht.",
+          ],
+          image: null,
+        },
       ],
     },
     en: {
@@ -147,6 +157,16 @@
             "The code editor shows syntax errors directly in the line.",
             "Use the console for debug output with console.log().",
             "The message function displays all outputs clearly.",
+          ],
+          image: null,
+        },
+        {
+          id: 8,
+          title: "Accessibility check: does everyone see what you mean?",
+          paragraphs: [
+            "About 1 in 12 men has red-green colour blindness. A red arrow and a green arrow often look the same to them.",
+            "Click “Accessibility check ▼” at the bottom right and choose a type of colour vision deficiency. The preview then shows your animation through their eyes.",
+            "Does a difference disappear? Add a label, a shape or a line style – colour alone is not enough.",
           ],
           image: null,
         },
