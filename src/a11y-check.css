@@ -362,6 +362,12 @@ body[data-cvd="tritan"] #canvas-container { filter: url(#cvd-tritan); }
   font-size: 13px;
 }
 
+.fs-tip {
+  margin-top: 4px;
+  font-size: 13px;
+  font-style: italic;
+}
+
 /* Ampel */
 .fs-dot {
   display: inline-block;

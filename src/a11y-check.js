@@ -613,7 +613,9 @@
         '<div class="fs-summary"><div class="fs-verdict">' + verdict + "</div>" +
         '<div class="fs-reach">' +
         fill("fs_reach", { px: _num(smallest, smallest % 1 ? 1 : 0), ok: _num(dOk, 1), min: _num(dMin, 1) }) +
-        "</div></div>";
+        "</div>" +
+        (small + tight ? '<div class="fs-tip">' + t("fs_tip", "") + "</div>" : "") +
+        "</div>";
     }
     res.innerHTML = html;
     p.querySelector(".fs-marks-row").style.display = small + tight ? "" : "none";

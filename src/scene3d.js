@@ -34,7 +34,7 @@
   const STORE = "scenes";
   const CHANNEL = "oal-3d";
   const PREFIX = "local:";
-  const VIEWER_VERSION = "20261128-1"; // bei neuem viewer.html erhöhen
+  const VIEWER_VERSION = "20261201-1"; // bei neuem viewer.html erhöhen
   const BIG_EXPORT_MB = 25;
 
   // ── Texte ──────────────────────────────────────────────────────────────
@@ -429,7 +429,13 @@
     const used = new Set();
     const objects = [];
     for (const o of src.objects || []) {
+      // Grundform (Quader, Zylinder …, ab 01.12.2026): keine Datei, der Editor baut sie
+      if (o.shape) {
+        objects.push(Object.assign({}, o, { modelUrl: "", modelId: "" }));
+        continue;
+      }
       const url = String(o.modelUrl || "");
+      if (!url) continue;
       if (!(url in map)) {
         map[url] = null;
         const abs = new URL(url, editorUrl("")).href;

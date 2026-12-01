@@ -85,6 +85,16 @@
           ],
           image: null,
         },
+        {
+          id: 9,
+          title: "Schriftgröße: Kann die letzte Reihe das lesen?",
+          paragraphs: [
+            "Was am Laptop groß wirkt, ist an der Tafel aus acht Metern oft winzig.",
+            "Klicken Sie unten rechts auf „Barrierecheck ▼“ → „Schriftgröße prüfen …“. Geben Sie ein, wie weit die letzte Reihe sitzt und worauf Sie zeigen – Sie erhalten die passende Schriftgröße in Pixeln.",
+            "Zu kleine Texte werden in der Vorschau rot umrandet. Dann hilft: größer schreiben – oder die letzte Reihe nach vorn bitten.",
+          ],
+          image: null,
+        },
       ],
     },
     en: {
@@ -167,6 +177,16 @@
             "About 1 in 12 men has red-green colour blindness. A red arrow and a green arrow often look the same to them.",
             "Click “Accessibility check ▼” at the bottom right and choose a type of colour vision deficiency. The preview then shows your animation through their eyes.",
             "Does a difference disappear? Add a label, a shape or a line style – colour alone is not enough.",
+          ],
+          image: null,
+        },
+        {
+          id: 9,
+          title: "Font size: can the back row read it?",
+          paragraphs: [
+            "What looks big on your laptop is often tiny on the classroom screen from eight metres away.",
+            "Click “Accessibility check ▼” at the bottom right → “Check font size …”. Enter how far away the back row sits and what you show it on – you get the right font size in pixels.",
+            "Text that is too small gets a red outline in the preview. The fix: write bigger – or invite the back row to move forward.",
           ],
           image: null,
         },

@@ -149,9 +149,10 @@ class I18nManager {
       fs_beamer_width: { en: "Width of the projected image", de: "Breite des Beamerbilds" },
       fs_lowvision: { en: "Also for people with low vision", de: "Auch für Menschen mit Sehbehinderung" },
       fs_marks: { en: "Outline these texts in the preview", de: "Diese Texte in der Vorschau umranden" },
-      fs_rec: { en: "Recommended font size", de: "Empfohlene Schriftgröße" },
+      fs_rec: { en: "Recommended font size in the code", de: "Empfohlene Schriftgröße im Code" },
       fs_rec_value: { en: "{px} px or more", de: "ab {px} px" },
-      fs_rec_sub: { en: "Absolute minimum {min} px · capital letters are then {mm} mm tall", de: "Untergrenze {min} px · Großbuchstaben sind dann {mm} mm hoch" },
+      fs_rec_sub: { en: "Capital letters are then {mm} mm tall · absolute minimum {min} px", de: "Großbuchstaben sind dann {mm} mm hoch · Untergrenze {min} px" },
+      fs_tip: { en: "Tip: write bigger – or invite the back row to move forward.", de: "Tipp: größer schreiben – oder die letzte Reihe nach vorn bitten." },
       fs_no_board: { en: "Run the animation (▶) first – then it is checked.", de: "Erst die Animation starten (▶) – dann wird geprüft." },
       fs_no_text: { en: "No text found in the preview.", de: "Keine Texte in der Vorschau gefunden." },
       fs_small_1: { en: "1 text is too small", de: "1 Text ist zu klein" },
@@ -164,8 +165,8 @@ class I18nManager {
       fs_state_tight: { en: "borderline", de: "knapp" },
       fs_state_ok: { en: "good", de: "gut" },
       fs_basis: {
-        en: "Applies to the animation in full screen. Basis: ISO 9241-303 – capital letters should appear at a visual angle of at least 16 minutes of arc, preferably 20–22 (calculated here with 22). Low vision: × 1.4 as in DIN 1450. Subscripts and superscripts count with the main text. Formulas and 3D models are not checked.",
-        de: "Gilt für die Animation im Vollbild. Grundlage: DIN EN ISO 9241-303 – Großbuchstaben sollen unter mindestens 16 Bogenminuten Sehwinkel erscheinen, besser 20–22 (hier gerechnet mit 22). Sehbehinderung: × 1,4 nach DIN 1450. Hoch- und Tiefstellungen zählen mit der Grundschrift. Formeln und 3D-Modelle werden nicht geprüft.",
+        en: "Applies to the animation in full screen. Basis: ISO 9241-303 – a capital letter should appear at a visual angle of at least 16, better 22 minutes of arc. Low vision: × 1.4 as in DIN 1450. Not checked: formulas and 3D models.",
+        de: "Gilt für die Animation im Vollbild. Grundlage: DIN EN ISO 9241-303 – ein Großbuchstabe soll unter mindestens 16, besser 22 Bogenminuten Sehwinkel erscheinen. Sehbehinderung: × 1,4 nach DIN 1450. Nicht geprüft: Formeln und 3D-Modelle.",
       },
 
       // Undo/Redo
