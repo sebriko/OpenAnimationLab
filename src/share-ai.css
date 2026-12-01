@@ -223,3 +223,46 @@ body[data-theme="dark"] .sa-content a {
   font-weight: bold;
   margin-left: 3px;
 }
+
+/* v4.8.0: small link buttons to AI chats in the AI window */
+.sa-ai-links {
+  gap: 6px;
+}
+
+.sa-ai-links-label {
+  font-size: 13px;
+  margin-right: 2px;
+}
+
+.sa-content a.sa-ai-link {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #007bff;
+  background: #fff;
+  border: 1px solid #007bff;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.sa-content a.sa-ai-link:hover {
+  color: #fff;
+  background: #007bff;
+}
+
+.sa-content a.sa-ai-link:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+body[data-theme="dark"] .sa-content a.sa-ai-link {
+  color: #6cb4ff;
+  background: transparent;
+  border-color: #6cb4ff;
+}
+
+body[data-theme="dark"] .sa-content a.sa-ai-link:hover {
+  color: #1e1e1e;
+  background: #6cb4ff;
+}

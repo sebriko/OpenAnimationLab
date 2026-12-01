@@ -578,6 +578,10 @@ class I18nManager {
         en: "Copy request",
         de: "Anfrage kopieren",
       },
+      ai_open_in: {
+        en: "Then paste into:",
+        de: "Dann einfügen in:",
+      },
       ai_copied: {
         en: "✓ Copied. Now paste it into your AI assistant.",
         de: "✓ Kopiert. Jetzt in Ihren KI-Assistenten einfügen.",

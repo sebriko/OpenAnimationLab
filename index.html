@@ -174,7 +174,7 @@
 
     <script>
         window.APP_CONFIG = {
-            version: "4.7.2",
+            version: "4.8.0",
             build: "2026-12-01",
             status: "Release",
           };
@@ -394,6 +394,14 @@
                 <button class="sa-button" onclick="copyAiPrompt()">
                     <span class="material-icons">content_copy</span><span data-i18n="ai_copy_button">Copy request</span>
                 </button>
+            </div>
+            <div class="sa-row sa-ai-links">
+                <span class="sa-ai-links-label" data-i18n="ai_open_in">Then paste into:</span>
+                <a class="sa-ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+                <a class="sa-ai-link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a>
+                <a class="sa-ai-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a>
+                <a class="sa-ai-link" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek</a>
+                <a class="sa-ai-link" href="https://chat.mistral.ai/chat" target="_blank" rel="noopener noreferrer">Mistral</a>
             </div>
             <div id="aiStatus" class="sa-status" aria-live="polite"></div>
             <ol class="sa-steps">
