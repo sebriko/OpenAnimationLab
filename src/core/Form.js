@@ -121,6 +121,325 @@ function showChosenFile(container, file) {
   info.title = file.name;
 }
 
+// ── Eingebettetes Bild wieder als Datei speichern (4.9.0, Wunsch Sebastian) ──
+// Holt den Inhalt eines SVG- oder Bild-Feldes als Liste (meist ein Eintrag).
+// 1. Steht im Feld ein vollständiges Literal ("…", '…', `…`), wird es genommen.
+// 2. Steht dort ein Variablenname mit vollständigem Literal im Code, ebenso.
+// 3. Sonst (Text entsteht erst beim Ausführen, z. B. '<svg …' + b) kommt das
+//    Bild aus dem letzten Lauf: alle SimpleSVG/SimplePNG, die in genau dieser
+//    Codezeile erzeugt wurden (z. B. zwei Aufrufe derselben Funktion → 2 Dateien).
+// Ergebnis: { sources: [...] } oder { reason: "empty" | "run" }
+function readEmbeddedFileSources(rawValue, kind, sourceLine) {
+  let value = typeof rawValue === "string" ? rawValue.trim() : "";
+  if (!value) return { reason: "empty" };
+
+  let expression = value;
+  const code = typeof editor !== "undefined" ? editor.getValue() : "";
+
+  if (/^[A-Za-z_$][\w$]*$/.test(value)) {
+    const assigned = findEmbeddedVariableExpression(code, value);
+    if (assigned !== null) expression = assigned;
+  }
+
+  const literal = readCompleteLiteral(expression);
+  if (literal !== null) {
+    const text = literal.trim();
+    return isEmbeddedImageText(text, kind)
+      ? { sources: [text] }
+      : { reason: "empty" };
+  }
+
+  // Das Formular zeigt Literale ohne die äußeren Anführungszeichen. Ein
+  // zusammengesetzter Ausdruck ('…' + b + '…') sieht dann aus wie SVG-Text.
+  const looksLikeExpression =
+    /['"`]\s*\+\s*[\w$('"`]|[\w$)\]]\s*\+\s*['"`]|\$\{/.test(expression);
+  if (!looksLikeExpression) {
+    // SVG direkt im Feld (wie das Formular es zeigt): \` und \\ zurück
+    if (kind === "svg" && /^<svg[\s>]/i.test(expression)) {
+      return { sources: [expression.replace(/\\([`\\$])/g, "$1")] };
+    }
+    if (/^data:[\w.+-]+\/[\w.+-]+;base64,[A-Za-z0-9+/=\s]+$/i.test(expression)) {
+      return { sources: [expression] };
+    }
+  }
+
+  const line = findEmbeddedNewLine(code, kind, sourceLine);
+  const fromRun = line === null ? [] : embeddedImagesFromLastRun(kind, line);
+  return fromRun.length ? { sources: fromRun } : { reason: "run" };
+}
+
+function isEmbeddedImageText(text, kind) {
+  if (/^data:[\w.+-]+\/[\w.+-]+;base64,/i.test(text)) return true;
+  return kind === "svg" && /<svg[\s>]/i.test(text);
+}
+
+// Liest ein Zeichenketten-Literal ab Position start ("…", '…' oder `…`).
+// Ergebnis { text, end } (end = Index hinter dem schließenden Zeichen) oder null.
+function parseEmbeddedStringLiteral(text, start) {
+  const quote = text.charAt(start);
+  let out = "";
+  for (let i = start + 1; i < text.length; i++) {
+    const c = text.charAt(i);
+    if (c === "\\") {
+      const next = text.charAt(i + 1);
+      out += next === "n" ? "\n" : next;
+      i++;
+    } else if (quote === "`" && c === "$" && text.charAt(i + 1) === "{") {
+      return null; // Template mit ${…} – erst zur Laufzeit bekannt
+    } else if (c === quote) {
+      return { text: out, end: i + 1 };
+    } else {
+      out += c;
+    }
+  }
+  return null;
+}
+
+// Nur ein einziges Literal (sonst nichts außer Leerzeichen)? Dann dessen Text.
+function readCompleteLiteral(expression) {
+  const t = expression.trim();
+  const q = t.charAt(0);
+  if (q !== '"' && q !== "'" && q !== "`") return null;
+  const lit = parseEmbeddedStringLiteral(t, 0);
+  return lit && lit.end === t.length ? lit.text : null;
+}
+
+// Ausdruck hinter "name =" bis zum Ende der Anweisung (; oder Zeilenende auf
+// oberster Klammerebene, Zeichenketten werden übersprungen)
+function readEmbeddedExpressionAt(code, pos) {
+  let depth = 0;
+  for (let i = pos; i < code.length; i++) {
+    const c = code.charAt(i);
+    if (c === '"' || c === "'" || c === "`") {
+      const lit = parseEmbeddedStringLiteral(code, i);
+      if (!lit) return code.slice(pos);
+      i = lit.end - 1;
+    } else if ("([{".includes(c)) depth++;
+    else if (")]}".includes(c)) {
+      if (depth === 0) return code.slice(pos, i);
+      depth--;
+    } else if (depth === 0 && (c === ";" || c === "," || c === "\n")) {
+      const rest = code.slice(pos, i);
+      if (c === "\n" && /[+(,]\s*$/.test(rest)) continue; // Ausdruck geht weiter
+      return rest;
+    }
+  }
+  return code.slice(pos);
+}
+
+// Sucht "let|const|var name = …" (sonst "name = …") und gibt den Ausdruck zurück
+function findEmbeddedVariableExpression(code, name) {
+  const patterns = [
+    new RegExp("\\b(?:let|const|var)\\s+" + name + "\\s*=\\s*", "g"),
+    new RegExp("(?:^|[^.\\w$])" + name + "\\s*=(?!=)\\s*", "g"),
+  ];
+  for (const re of patterns) {
+    const m = re.exec(code);
+    if (m) return readEmbeddedExpressionAt(code, m.index + m[0].length).trim();
+  }
+  return null;
+}
+
+// Zeile (1-basiert) mit "new SimpleSVG(" bzw. "new SimplePNG(" an oder über der
+// Zeile, in der das Formular geöffnet wurde
+function findEmbeddedNewLine(code, kind, sourceLine) {
+  const start = parseInt(sourceLine, 10);
+  if (isNaN(start)) return null;
+  const re = kind === "svg" ? /\bnew\s+SimpleSVG\s*\(/ : /\bnew\s+SimplePNG\s*\(/;
+  const lines = code.split("\n");
+  for (let i = Math.min(start, lines.length - 1); i >= 0 && i >= start - 30; i--) {
+    if (re.test(lines[i])) return i + 1;
+  }
+  return null;
+}
+
+// Merkt sich im Editor (nicht im Export), in welcher Codezeile jedes
+// SimpleSVG/SimplePNG entstand und mit welchem Inhalt.
+const embeddedImageRuns = { context: null, images: [] };
+
+function embeddedImagesFromLastRun(kind, line) {
+  if (embeddedImageRuns.context !== window.__codeErrorContext) return [];
+  const found = [];
+  for (const img of embeddedImageRuns.images) {
+    if (img.kind === kind && img.line === line && !found.includes(img.text)) {
+      found.push(img.text);
+    }
+  }
+  return found;
+}
+
+(function watchEmbeddedImages() {
+  function recordLine() {
+    const ctx = window.__codeErrorContext;
+    if (!ctx || typeof extractLineFromStack !== "function") return null;
+    try {
+      return extractLineFromStack(new Error(), ctx.wrapperLineCount, ctx.lineMap);
+    } catch (e) {
+      return null;
+    }
+  }
+  function wrap(ns, className, kind) {
+    if (!ns || typeof ns[className] !== "function" || ns[className].__oalWatched) {
+      return;
+    }
+    const original = ns[className];
+    ns[className] = new Proxy(original, {
+      construct(target, args, newTarget) {
+        const instance = Reflect.construct(
+          target,
+          args,
+          newTarget === ns[className] ? target : newTarget,
+        );
+        try {
+          const text = args[0];
+          if (typeof text === "string" && isEmbeddedImageText(text.trim(), kind)) {
+            if (embeddedImageRuns.context !== window.__codeErrorContext) {
+              embeddedImageRuns.context = window.__codeErrorContext;
+              embeddedImageRuns.images = [];
+            }
+            const line = recordLine();
+            if (line !== null) {
+              embeddedImageRuns.images.push({ kind, line, text: text.trim() });
+            }
+          }
+        } catch (e) {
+          // Merken ist nur eine Hilfe – nie die Animation stören
+        }
+        return instance;
+      },
+      get(target, prop, receiver) {
+        if (prop === "__oalWatched") return true;
+        return Reflect.get(target, prop, receiver);
+      },
+    });
+  }
+  for (const ns of [
+    typeof SvgJSEdu !== "undefined" ? SvgJSEdu : null,
+    typeof PixiJSEdu !== "undefined" ? PixiJSEdu : null,
+  ]) {
+    wrap(ns, "SimpleSVG", "svg");
+    wrap(ns, "SimplePNG", "png");
+  }
+})();
+
+// Baut Dateiinhalt und Dateiendung; null, wenn nichts zu speichern ist
+function buildEmbeddedFile(source) {
+  if (!source) return null;
+  const m = source.match(/^data:([\w.+-]+\/[\w.+-]+);base64,(.*)$/is);
+  if (m) {
+    const mime = m[1].toLowerCase();
+    const binary = atob(m[2].replace(/\s+/g, ""));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const extensions = {
+      "image/png": "png",
+      "image/jpeg": "jpg",
+      "image/jpg": "jpg",
+      "image/gif": "gif",
+      "image/webp": "webp",
+      "image/bmp": "bmp",
+      "image/svg+xml": "svg",
+    };
+    return {
+      blob: new Blob([bytes], { type: mime }),
+      extension: extensions[mime] || mime.split("/")[1].replace(/[^\w]/g, ""),
+    };
+  }
+  let svg = source;
+  if (!/xmlns\s*=/.test(svg)) {
+    svg = svg.replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+  }
+  if (/\bxlink:/.test(svg) && !/xmlns:xlink/.test(svg)) {
+    svg = svg.replace(
+      /<svg\b/i,
+      '<svg xmlns:xlink="http://www.w3.org/1999/xlink"',
+    );
+  }
+  return {
+    blob: new Blob([svg], { type: "image/svg+xml" }),
+    extension: "svg",
+  };
+}
+
+// Knopf „Als Datei speichern“ neben „… auswählen“
+function addSaveEmbeddedFileButton(inputRow, container, input, kind) {
+  const saveButton = UIComponents.createButton(
+    getTranslation("save_as_file", "Save as file"),
+  );
+  saveButton.title = getTranslation(
+    kind === "svg" ? "save_svg_file_hint" : "save_image_file_hint",
+    "",
+  );
+  inputRow.appendChild(saveButton);
+
+  saveButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    let info = container.querySelector(".chosen-file-info");
+    if (!info) {
+      info = document.createElement("div");
+      info.className = "chosen-file-info";
+      container.appendChild(info);
+    }
+
+    const form = document.querySelector("form");
+    const result = readEmbeddedFileSources(
+      input.value,
+      kind,
+      form ? form.dataset.sourceLine : null,
+    );
+    const files = (result.sources || [])
+      .map((source) => buildEmbeddedFile(source))
+      .filter(Boolean);
+    if (!files.length) {
+      info.textContent =
+        result.reason === "run"
+          ? getTranslation(
+              "save_needs_run",
+              "This image is only built when the code runs – click ▶ first.",
+            )
+          : getTranslation("nothing_to_save", "No image in this field yet.");
+      return;
+    }
+
+    const objectName =
+      (form && form.dataset.variableName) ||
+      (kind === "svg" ? "graphic" : "image");
+    const names = [];
+    files.forEach((file, i) => {
+      const fileName =
+        objectName +
+        (files.length > 1 ? "-" + (i + 1) : "") +
+        "." +
+        file.extension;
+      names.push(fileName);
+      setTimeout(() => {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(file.blob);
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+      }, i * 400);
+    });
+
+    const kb = Math.max(
+      1,
+      Math.round(files.reduce((sum, f) => sum + f.blob.size, 0) / 1024),
+    );
+    info.textContent =
+      getTranslation("file_saved", "Saved:") +
+      " " +
+      names.join(", ") +
+      " (" +
+      kb +
+      " KB)";
+    info.title = names.join("\n");
+  });
+
+  return saveButton;
+}
+
 // MP3 erkennen (SimpleMP3, E-012). Windows meldet teils "audio/mp3".
 function isAudioFile(file) {
   const audioTypes = ["audio/mpeg", "audio/mp3", "audio/mpeg3", "audio/x-mpeg-3"];
@@ -828,6 +1147,10 @@ class ParameterForm {
     this.variableName = variableName;
     this.formElement = document.querySelector("form");
     this.scrollInfo = editor.getScrollInfo();
+    if (this.formElement) {
+      this.formElement.dataset.variableName = this.variableName || "";
+      this.formElement.dataset.sourceLine = String(editor.getCursor().line);
+    }
 
       this.container = null;
     this.groups = new Map();
@@ -1712,6 +2035,7 @@ class ExpressionInputBuilder {
     fileInput.style.display = "none";
 
     svgButton.addEventListener("click", () => fileInput.click());
+    addSaveEmbeddedFileButton(inputRow, container, input, "svg");
 
     fileInput.addEventListener("change", async (event) => {
       const file = event.target.files[0];
@@ -1814,6 +2138,7 @@ class ExpressionInputBuilder {
     fileInput.style.display = "none";
 
     pngButton.addEventListener("click", () => fileInput.click());
+    addSaveEmbeddedFileButton(inputRow, container, input, "png");
 
     fileInput.addEventListener("change", async (event) => {
       const file = event.target.files[0];
@@ -2223,6 +2548,7 @@ function createSvgInput(key, value, group) {
   });
 
   inputRow.appendChild(selectButton);
+  addSaveEmbeddedFileButton(inputRow, container, input, "svg");
   container.appendChild(inputRow);
   container.appendChild(fileInput);
 
@@ -2392,6 +2718,7 @@ function createPngInput(key, value, group) {
   });
 
   inputRow.appendChild(selectButton);
+  addSaveEmbeddedFileButton(inputRow, container, input, "png");
   container.appendChild(inputRow);
   container.appendChild(fileInput);
 

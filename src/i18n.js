@@ -356,6 +356,30 @@ class I18nManager {
         en: "Selected:",
         de: "Ausgewählt:",
       },
+      save_as_file: {
+        en: "Save as file",
+        de: "Als Datei speichern",
+      },
+      save_svg_file_hint: {
+        en: "Save the graphic from the code as an SVG file",
+        de: "Grafik aus dem Code als SVG-Datei speichern",
+      },
+      save_image_file_hint: {
+        en: "Save the image from the code as a file (PNG, JPG …)",
+        de: "Bild aus dem Code als Datei speichern (PNG, JPG …)",
+      },
+      file_saved: {
+        en: "Saved:",
+        de: "Gespeichert:",
+      },
+      nothing_to_save: {
+        en: "No image in this field yet.",
+        de: "In diesem Feld ist noch kein Bild.",
+      },
+      save_needs_run: {
+        en: "This image is only built when the code runs – click ▶ first.",
+        de: "Dieses Bild entsteht erst beim Ausführen – bitte zuerst ▶ klicken.",
+      },
       switch_renderer: {
         en: "Switch display (SVG/PixiJS)",
         de: "Darstellung wechseln (SVG/PixiJS)",
