@@ -834,6 +834,40 @@ HtmlSvgEdu.Button = class Button extends HtmlSvgEdu.Component {
         },
         example: 'setText("Neuer Text")',
       },
+      onPress: {
+        name: "onPress",
+        info: {
+          en: "Registers a callback for pressing the button down (mouse, finger, Space or Enter key). While it is held, the button looks pressed in. Together with onRelease for actions that last as long as the button is held, e.g. spraying",
+          de: "Registriert einen Callout für das Herunterdrücken des Buttons (Maus, Finger, Leertaste oder Eingabetaste). Solange er gehalten wird, sieht er eingedrückt aus. Zusammen mit onRelease für Vorgänge, die dauern, solange man drückt, z. B. Sprühen",
+        },
+        example:
+          'onPress(start); \n\nfunction start() { console.log("gedrückt"); }',
+      },
+      onRelease: {
+        name: "onRelease",
+        info: {
+          en: "Registers a callback for letting go of the button, also when the pointer leaves it while pressed or the window loses focus",
+          de: "Registriert einen Callout für das Loslassen des Buttons, auch wenn der Zeiger beim Drücken hinausrutscht oder das Fenster den Fokus verliert",
+        },
+        example:
+          'onRelease(stopp); \n\nfunction stopp() { console.log("losgelassen"); }',
+      },
+      setPressed: {
+        name: "setPressed",
+        info: {
+          en: "Shows the button pressed in (true) or normal (false), e.g. while a key on the keyboard does the same job. Calls no callback",
+          de: "Zeigt den Button eingedrückt (true) oder normal (false), z. B. während eine Taste auf der Tastatur dasselbe tut. Ruft keinen Callout auf",
+        },
+        example: "setPressed(true)",
+      },
+      isPressed: {
+        name: "isPressed",
+        info: {
+          en: "Returns true while the button is held down",
+          de: "Gibt true zurück, solange der Button gedrückt gehalten wird",
+        },
+        example: "isPressed()",
+      },
     },
   };
   constructor(label, width, height, font, fontSize) {
@@ -846,6 +880,10 @@ HtmlSvgEdu.Button = class Button extends HtmlSvgEdu.Component {
     this._toggleMode = false;
     this._active = false;
     this._clickHandler = null;
+    this._pressHandler = null;     // gedrückt halten (4.11.0)
+    this._releaseHandler = null;
+    this._pressed = false;         // wird gerade gehalten
+    this._shownPressed = false;    // per setPressed eingedrückt gezeigt
     this._element = this._createElement("button");
     this._renderLabel(label);
     this._element.className = "pixi-html-ui pixi-button";
@@ -906,6 +944,67 @@ HtmlSvgEdu.Button = class Button extends HtmlSvgEdu.Component {
         this._clickHandler();
       }
     });
+    // Gedrückt halten (4.11.0) – nur aktiv, wenn onPress oder onRelease gesetzt ist,
+    // damit bestehende Buttons genau so aussehen und reagieren wie bisher.
+    const el = this._element;
+    const holds = () => this._pressHandler !== null || this._releaseHandler !== null;
+    el.addEventListener("pointerdown", (e) => {
+      if (!holds() || (e.button !== undefined && e.button > 0)) return;
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* ältere Browser */ }
+      this._press();
+    });
+    const loslassen = () => this._release();
+    el.addEventListener("pointerup", loslassen);
+    el.addEventListener("pointercancel", loslassen);
+    el.addEventListener("lostpointercapture", loslassen);
+    el.addEventListener("blur", loslassen);
+    el.addEventListener("keydown", (e) => {
+      if (!holds() || e.repeat) return;
+      if (e.key === " " || e.key === "Enter") this._press();
+    });
+    el.addEventListener("keyup", (e) => {
+      if (e.key === " " || e.key === "Enter") this._release();
+    });
+    el.addEventListener("contextmenu", (e) => { if (holds()) e.preventDefault(); });
+  }
+  _press() {
+    if (this._pressed) return;
+    this._pressed = true;
+    this._updatePressedLook();
+    if (typeof this._pressHandler === "function") this._pressHandler({ value: true, component: this });
+  }
+  _release() {
+    if (!this._pressed) return;
+    this._pressed = false;
+    this._updatePressedLook();
+    if (typeof this._releaseHandler === "function") this._releaseHandler({ value: false, component: this });
+  }
+  _updatePressedLook() {
+    if (this._element) this._element.classList.toggle("pressed", this._pressed || this._shownPressed);
+  }
+  _enableHold() {
+    // Auf Touch-Geräten soll Halten nicht scrollen oder ein Menü öffnen
+    if (this._element) this._element.style.touchAction = "none";
+    // Fenster verliert den Fokus (Alt+Tab) → loslassen
+    if (!this._blurBound && typeof window !== "undefined") {
+      this._blurBound = () => this._release();
+      window.addEventListener("blur", this._blurBound);
+    }
+  }
+  onPress(callout) {
+    this._pressHandler = typeof callout === "function" ? callout : null;
+    this._enableHold();
+  }
+  onRelease(callout) {
+    this._releaseHandler = typeof callout === "function" ? callout : null;
+    this._enableHold();
+  }
+  setPressed(pressed) {
+    this._shownPressed = !!pressed;
+    this._updatePressedLook();
+  }
+  isPressed() {
+    return this._pressed;
   }
   setText(label) {
     this._text = label;
@@ -6167,10 +6266,10 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       setSceneSettings: {
         name: "setSceneSettings",
         info: {
-          en: "Changes the look of the 3D scene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 to 100), backgroundColor, clickableHighlightColor. Only the values given change. Useful for the blank scene",
-          de: "Ändert das Aussehen der 3D-Szene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 bis 100), backgroundColor, clickableHighlightColor. Nur die angegebenen Werte ändern sich. Nützlich für die Blanko-Szene",
+          en: "Changes the look of the 3D scene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 to 100), lighting (classic or studio: light from above and in front, more depth), backgroundColor, clickableHighlightColor. Only the values given change. Useful for the blank scene",
+          de: "Ändert das Aussehen der 3D-Szene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 bis 100), lighting (classic oder studio: Licht von oben und vorn, mehr Tiefe), backgroundColor, clickableHighlightColor. Nur die angegebenen Werte ändern sich. Nützlich für die Blanko-Szene",
         },
-        example: 'setSceneSettings({ edgeColor: "#999999", edgeThickness: 1.5 })',
+        example: 'setSceneSettings({ lighting: "studio", edgeColor: "#999999", edgeThickness: 1.5 })',
       },
       setCamera: {
         name: "setCamera",
@@ -6271,16 +6370,16 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       addMesh: {
         name: "addMesh",
         info: {
-          en: "Adds a mesh from an array of triangles (with per-face colors) as a single object to the 3D scene",
-          de: "Fügt ein Mesh aus einem Array von Dreiecken (mit Farbe pro Fläche) als einzelnes Objekt zur 3D-Szene hinzu",
+          en: "Adds a mesh from an array of triangles (with per-face colors) as a single object to the 3D scene. Without shading it is drawn without light. shading smooth: lit, curves look smooth, edges sharper than smoothAngle (degrees, default 35) stay sharp. shading flat: lit, every face flat. gloss 0 to 100 sets its own shine. edges: auto, all, none",
+          de: "Fügt ein Mesh aus einem Array von Dreiecken (mit Farbe pro Fläche) als einzelnes Objekt zur 3D-Szene hinzu. Ohne shading wird es ohne Licht gezeichnet. shading smooth: beleuchtet, Rundungen wirken glatt, Kanten schärfer als smoothAngle (Grad, Standard 35) bleiben scharf. shading flat: beleuchtet, jede Fläche eben. gloss 0 bis 100 setzt einen eigenen Glanz. edges: auto, all, none",
         },
-        example: 'addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], edges: true })',
+        example: 'addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], shading: "smooth", edges: "auto" })',
       },
       addSphere: {
         name: "addSphere",
         info: {
-          en: "Adds a sphere primitive to the 3D scene",
-          de: "Fügt eine Kugel als Grundobjekt zur 3D-Szene hinzu",
+          en: "Adds a sphere primitive to the 3D scene. edges: false draws it without edge lines",
+          de: "Fügt eine Kugel als Grundobjekt zur 3D-Szene hinzu. edges: false zeichnet sie ohne Kantenlinien",
         },
         example: 'addSphere("MeineKugel", { color: "#ff0000", radius: 0.5, position: [0, 1, 0] })',
       },

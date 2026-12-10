@@ -41,6 +41,10 @@ function debounce(func, wait) {
 
 function hasAnyTabWithCode() {
   for (const [tabName, content] of Object.entries(tabContents)) {
+    // Startvorlage (stage-view.js), unverändert: nichts zu verlieren
+    const current =
+      tabName === currentTabName && window.editor ? window.editor.getValue() : content;
+    if (window.__oalStartCode && current === window.__oalStartCode) continue;
     if (content && content.trim().length > 0) {
       return true;
     }

@@ -34,7 +34,7 @@
   const STORE = "scenes";
   const CHANNEL = "oal-3d";
   const PREFIX = "local:";
-  const VIEWER_VERSION = "20261201-1"; // bei neuem viewer.html erhöhen
+  const VIEWER_VERSION = "20261206-1"; // bei neuem viewer.html erhöhen
   const BIG_EXPORT_MB = 25;
 
   // ── Texte ──────────────────────────────────────────────────────────────

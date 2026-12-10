@@ -1,0 +1,409 @@
+/* ============================================
+   draw-tool.css – Zeichnen auf der Bühne (v5.0.0)
+   Leiste über der Vorschau (die Vorschau rückt um
+   --draw-band nach unten), Zeichenfläche genau über
+   der Bühne, Auswahlrahmen. Hausstil: neutrale Knöpfe,
+   Akzent Grün #17A03A nur als Linie/Symbol/Auswahl.
+   ============================================ */
+
+/* --- Platz für die Leiste: Vorschau rückt nach unten --- */
+body.draw-bar #preview {
+  margin-top: var(--draw-band, 0px);
+  height: calc(100% - var(--draw-band, 0px));
+  /* eigene Stapelebene: Zeichenfläche (10000) und Ladekreis (9999) bleiben
+     unter der unteren Leiste und ihren Menüs (z. B. Barrierecheck, 1000+) */
+  z-index: 1;
+}
+
+/* --- Knopf unten rechts (Leiste ein/aus) --- */
+.show-button.draw-toggle {
+  width: auto;
+  gap: 6px;
+  padding: 0 10px 0 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.draw-toggle .material-icons {
+  font-size: 18px;
+}
+.draw-toggle.draw-on .material-icons {
+  color: #17a03a;
+}
+
+/* --- Leiste --- */
+.draw-toolbar {
+  display: none;
+  position: absolute;
+  z-index: 50; /* über der Vorschau (1), unter Kopfleiste, Leisten-Menüs und Fenstern */
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 6px 8px 0;
+  background: var(--bg-light, #f5f5f5);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  color: var(--btn-text, #333);
+}
+.draw-toolbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 4px;
+  max-width: 100%;
+  padding: 3px 6px;
+  background: var(--btn-bg, #fff);
+  border: 1px solid var(--btn-border, #c4c4c4);
+  border-radius: 6px;
+}
+.draw-group {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.draw-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--btn-border, #c4c4c4);
+}
+.draw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--btn-text, #333);
+  font: inherit;
+  cursor: pointer;
+}
+.draw-btn:hover {
+  background: var(--btn-bg-hover, #f2f2f2);
+  border-color: var(--btn-border, #c4c4c4);
+}
+.draw-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.draw-btn .material-icons {
+  font-size: 19px;
+}
+.draw-btn.draw-active {
+  background: var(--btn-bg-active, #e6e6e6);
+  border-color: var(--btn-border, #c4c4c4);
+  box-shadow: inset 0 -2px 0 #17a03a;
+}
+.draw-btn.draw-active svg,
+.draw-btn.draw-active .material-icons {
+  color: #17a03a;
+}
+.draw-close .material-icons {
+  font-size: 17px;
+  opacity: 0.7;
+}
+
+/* Farbfelder */
+.draw-swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #8c8c8c;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.draw-swatch-none,
+.draw-pal-none {
+  background: linear-gradient(to top right, #fff calc(50% - 1px), #c0392b calc(50% - 1px), #c0392b calc(50% + 1px), #fff calc(50% + 1px)) !important;
+}
+.draw-thick-line {
+  display: inline-block;
+  width: 18px;
+  max-height: 8px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+/* Klappfenster für Farben und Linienstärke */
+.draw-popover {
+  position: absolute;
+  z-index: 10003;
+  padding: 6px;
+  background: var(--btn-bg, #fff);
+  border: 1px solid var(--btn-border, #c4c4c4);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.draw-palette {
+  display: grid;
+  grid-template-columns: repeat(7, 24px);
+  gap: 4px;
+}
+.draw-pal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #8c8c8c;
+  border-radius: 4px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.draw-pal.selected-color {
+  outline: 2px solid #17a03a;
+  outline-offset: 1px;
+}
+.draw-pal-own {
+  background: var(--btn-bg, #fff);
+  color: var(--btn-text, #333);
+}
+.draw-pal-own .material-icons {
+  font-size: 16px;
+}
+.draw-pal-own input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.draw-thick-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--btn-text, #333);
+  font: inherit;
+  cursor: pointer;
+}
+.draw-thick-opt:hover {
+  background: var(--btn-bg-hover, #f2f2f2);
+}
+.draw-thick-opt.selected-thick {
+  box-shadow: inset 2px 0 0 #17a03a;
+}
+
+/* --- Zeichenfläche (nur bei gewähltem Werkzeug) --- */
+.draw-overlay {
+  display: none;
+  position: absolute;
+  z-index: 10000; /* über dem Ladekreis der Bühne (9999), der nach jedem Lauf kurz erscheint */
+  cursor: default;
+}
+.draw-overlay.draw-drawing {
+  cursor: crosshair;
+  outline: 1px dashed rgba(23, 160, 58, 0.6);
+}
+.draw-overlay.draw-cursor-text {
+  cursor: text;
+}
+.draw-overlay.draw-cursor-select.draw-cursor-pointer {
+  cursor: pointer;
+}
+.draw-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  overflow: visible;
+}
+.draw-grid {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.09);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.draw-help {
+  stroke: #17a03a;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.draw-point {
+  fill: #fff;
+  stroke: #17a03a;
+}
+.draw-point-first {
+  fill: #17a03a;
+}
+.draw-text-input {
+  position: absolute;
+  min-width: 140px;
+  padding: 0 2px;
+  margin: 0;
+  border: 1px dashed #17a03a;
+  background: rgba(255, 255, 255, 0.9);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.2;
+  outline: none;
+}
+
+/* Auswahlrahmen */
+.draw-frame {
+  display: none;
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.draw-frame-hover {
+  border: 1px dashed #17a03a;
+}
+.draw-frame-selected {
+  border: 2px solid #17a03a;
+}
+.draw-flash {
+  position: absolute;
+  max-width: 260px;
+  padding: 4px 8px;
+  background: #333;
+  color: #fff;
+  border-radius: 4px;
+  font: 12.5px Arial, Helvetica, sans-serif;
+  pointer-events: none;
+  white-space: normal;
+}
+
+/* Neu eingefügter Code kurz hervorheben */
+.draw-new-code {
+  background: rgba(23, 160, 58, 0.18);
+}
+
+/* Formular: feste Werte aus Zeilen unter dem Konstruktor (Form.js, v5.0.0) */
+.code-line-inputs {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.code-line-inputs .code-line-input {
+  flex: 1 1 0;
+  min-width: 60px;
+}
+.code-line-color {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--btn-border, #c4c4c4);
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+/* Griffe zum Ziehen (Auswählen) */
+.draw-handles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.draw-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -6px 0 0 -6px;
+  background: #fff;
+  border: 2px solid #17a03a;
+  border-radius: 2px;
+  pointer-events: auto;
+  touch-action: none;
+}
+.draw-handle:hover {
+  background: #17a03a;
+}
+.draw-info {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #4caf50;
+  color: #fff;
+  font: italic bold 12px Georgia, serif;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.draw-overlay.draw-cursor-select.draw-cursor-move {
+  cursor: move;
+}
+
+/* Klappmenüs: weitere Formen · Bedienelemente · Bilder */
+.draw-menu {
+  padding: 0 6px 0 5px;
+  gap: 4px;
+}
+.draw-menu-label {
+  font-size: 13px;
+}
+.draw-caret {
+  font-size: 9px;
+  opacity: 0.65;
+}
+.draw-menu-list {
+  min-width: 250px;
+  padding: 4px;
+}
+.draw-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--btn-text, #333);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.draw-menu-item:hover {
+  background: var(--btn-bg-hover, #f2f2f2);
+}
+.draw-menu-item.draw-active {
+  box-shadow: inset 2px 0 0 #17a03a;
+}
+.draw-menu-item svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.draw-menu-name {
+  flex: 1;
+}
+.draw-menu-cls {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  color: #888;
+}
+
+/* Umriss beim Aufziehen bzw. Ziehen von Objekten ohne Sofort-Vorschau */
+.draw-ghost {
+  fill: rgba(23, 160, 58, 0.06);
+  stroke: #17a03a;
+  stroke-width: 1px;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}

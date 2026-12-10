@@ -108,6 +108,118 @@ class I18nManager {
         de: "Vorschau-Vollbild umschalten",
       },
 
+      // Ansicht „Nur Bühne“ (v5.0.0)
+      code_show: { en: "Show code", de: "Code zeigen" },
+      code_hide: { en: "Hide code", de: "Code ausblenden" },
+      code_show_tooltip: { en: "Show the code next to the stage", de: "Den Code neben der Bühne zeigen" },
+      code_hide_tooltip: { en: "Hide the code – only the stage is shown", de: "Code ausblenden – nur die Bühne ist zu sehen" },
+
+      // Zeichnen auf der Bühne (v5.0.0)
+      draw_button: { en: "Draw", de: "Zeichnen" },
+      draw_tooltip: {
+        en: "Show the drawing bar: draw on the stage – the code appears in the editor",
+        de: "Zeichenleiste zeigen: auf der Bühne zeichnen – der Code erscheint im Editor",
+      },
+      draw_tooltip_hide: { en: "Hide the drawing bar", de: "Zeichenleiste ausblenden" },
+      draw_close: {
+        en: "Hide the bar (the button “Draw” below brings it back)",
+        de: "Leiste ausblenden (der Knopf „Zeichnen“ unten holt sie zurück)",
+      },
+      draw_tool_select: { en: "Select", de: "Auswählen" },
+      draw_tool_rect: { en: "Rectangle (Rectangle)", de: "Rechteck (Rectangle)" },
+      draw_tool_circle: { en: "Circle (Circle)", de: "Kreis (Circle)" },
+      draw_tool_ellipse: { en: "Ellipse (Ellipse)", de: "Ellipse (Ellipse)" },
+      draw_tool_line: { en: "Line (Line)", de: "Linie (Line)" },
+      draw_tool_arrow: { en: "Arrow (Arrow)", de: "Pfeil (Arrow)" },
+      draw_tool_path: { en: "Polyline or shape (LinePath)", de: "Linienzug oder Fläche (LinePath)" },
+      draw_tool_text: { en: "Text (Text)", de: "Text (Text)" },
+      draw_hint_select: {
+        en: "click an object, then drag it or its handles; double-click: change text or open the form",
+        de: "Objekt anklicken, dann ziehen oder an den Griffen die Größe ändern; Doppelklick: Text ändern bzw. Formular",
+      },
+      draw_hint_rect: {
+        en: "drag; Shift: square, Alt: off the grid",
+        de: "ziehen; Umschalt: Quadrat, Alt: ohne Raster",
+      },
+      draw_hint_circle: {
+        en: "press at the centre, drag outwards",
+        de: "am Mittelpunkt drücken, nach außen ziehen",
+      },
+      draw_hint_ellipse: {
+        en: "press at the centre, drag; Shift: circle",
+        de: "am Mittelpunkt drücken, ziehen; Umschalt: Kreis",
+      },
+      draw_hint_line: {
+        en: "drag from start to end; Shift: steps of 15°",
+        de: "vom Anfang zum Ende ziehen; Umschalt: 15°-Schritte",
+      },
+      draw_hint_arrow: {
+        en: "drag from start to tip; Shift: steps of 15°",
+        de: "vom Anfang zur Spitze ziehen; Umschalt: 15°-Schritte",
+      },
+      draw_hint_path: {
+        en: "click points; back to the first point: filled shape; double-click or Enter: done",
+        de: "Punkte klicken; zurück zum ersten Punkt: Fläche; Doppelklick oder Enter: fertig",
+      },
+      draw_hint_text: { en: "click, type, Enter", de: "klicken, tippen, Enter" },
+      draw_no_form: {
+        en: "This object has no name of its own in the code – no form.",
+        de: "Dieses Objekt hat im Code keinen eigenen Namen – kein Formular.",
+      },
+      draw_open_form: { en: "Open the form (double-click works too)", de: "Formular öffnen (geht auch mit Doppelklick)" },
+      draw_no_move: {
+        en: "The position is calculated in the code – it cannot be dragged here.",
+        de: "Die Lage wird im Code berechnet – hier nicht verschiebbar.",
+      },
+      draw_group_more: { en: "More shapes, labels and maths", de: "Weitere Formen, Beschriftung und Mathe" },
+      draw_group_more_short: { en: "More", de: "Mehr" },
+      draw_group_gui: { en: "Controls (buttons, sliders …)", de: "Bedienelemente (Knöpfe, Regler …)" },
+      draw_group_gui_short: { en: "Controls", de: "Bedienelemente" },
+      draw_group_image: { en: "Image from a file (PNG, JPG, SVG)", de: "Bild aus einer Datei (PNG, JPG, SVG)" },
+      draw_group_image_short: { en: "Image", de: "Bild" },
+      draw_item_polygon: { en: "Regular polygon", de: "Vieleck" },
+      draw_item_arc: { en: "Arc / turning arrow", de: "Bogen / Drehpfeil" },
+      draw_item_spring: { en: "Spring", de: "Feder" },
+      draw_item_dimension: { en: "Dimension line", de: "Bemaßung" },
+      draw_item_plot: { en: "Diagram", de: "Diagramm" },
+      draw_item_formula: { en: "Formula", de: "Formel" },
+      draw_item_button: { en: "Button", de: "Knopf" },
+      draw_item_play: { en: "Start/pause with timer", de: "Start/Pause mit Timer" },
+      draw_item_slider: { en: "Slider", de: "Regler" },
+      draw_item_checkbox: { en: "Checkbox", de: "Häkchen" },
+      draw_item_radio: { en: "Option (one of several)", de: "Option (eine von mehreren)" },
+      draw_item_stepper: { en: "Number field with + / −", de: "Zahlenfeld mit + / −" },
+      draw_item_dropdown: { en: "Drop-down list", de: "Auswahlliste" },
+      draw_item_png: { en: "Photo or picture (PNG, JPG …)", de: "Foto oder Bild (PNG, JPG …)" },
+      draw_item_svg: { en: "Vector graphic (SVG)", de: "Vektorgrafik (SVG)" },
+      draw_hint_click: { en: "click on the stage: it is placed there", de: "auf die Bühne klicken: dort einsetzen" },
+      draw_hint_file: { en: "choose a file – the image goes in the middle", de: "Datei wählen – das Bild kommt in die Mitte" },
+      draw_big_image: {
+        en: "Large image – the code gets long. A smaller file is better.",
+        de: "Großes Bild – der Code wird lang. Eine kleinere Datei ist besser.",
+      },
+      draw_text_placeholder: { en: "Type, then Enter", de: "Tippen, dann Enter" },
+      draw_fill: { en: "Fill", de: "Füllung" },
+      draw_line: { en: "Line", de: "Linie" },
+      draw_fill_tooltip: { en: "Fill colour", de: "Füllfarbe" },
+      draw_line_tooltip: {
+        en: "Line colour – also for lines, arrows and text",
+        de: "Linienfarbe – auch für Linien, Pfeile und Text",
+      },
+      draw_none: { en: "none", de: "keine" },
+      draw_own_color: { en: "Own colour", de: "Eigene Farbe" },
+      draw_thickness: { en: "Line thickness", de: "Linienstärke" },
+      draw_grid: {
+        en: "Grid: points snap to 10 px (hold Alt: free)",
+        de: "Raster: Punkte rasten auf 10 px ein (Alt gedrückt: frei)",
+      },
+      draw_undo: { en: "Undo (Ctrl+Z)", de: "Rückgängig (Strg+Z)" },
+      form_code_lines: { en: "Set further down in the code", de: "Weiter unten im Code gesetzt" },
+      form_code_lines_hint: {
+        en: "Fixed values from lines like circle1.x = 500; – change them here.",
+        de: "Feste Werte aus Zeilen wie kreis1.x = 500; – hier änderbar.",
+      },
+
       // Barrierecheck (v4.6.0)
       cvd_button: { en: "Accessibility check", de: "Barrierecheck" },
       cvd_tooltip: {

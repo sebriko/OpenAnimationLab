@@ -1,0 +1,36 @@
+/* ============================================
+   stage-view.css – Ansicht „Nur Bühne“ (v5.0.0)
+   Code-Bereich und Splitter ausgeblendet, die Vorschau
+   nimmt die ganze Breite. Kein Vollbild.
+   ============================================ */
+
+body.code-hidden #editorArea,
+body.code-hidden .splitter {
+  display: none !important;
+}
+
+body.code-hidden #preview {
+  width: 100% !important;
+  flex: 1 1 auto;
+}
+
+/* Code-Werkzeuge unten links ausblenden, solange kein Code zu sehen ist */
+body.code-hidden #search-btn,
+body.code-hidden #copy-btn {
+  display: none !important;
+}
+
+/* Knopf „Code zeigen / Code ausblenden“ */
+.show-button.stage-view-btn {
+  width: auto;
+  gap: 6px;
+  padding: 0 10px 0 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.stage-view-btn .material-icons {
+  font-size: 18px;
+}
+.stage-view-btn.stage-view-hidden .material-icons {
+  color: #17a03a;
+}

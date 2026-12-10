@@ -1139,6 +1139,42 @@ function updateConstructorLine(jsonInput) {
   }
 }
 
+// ===== Feste Werte in Zeilen unter dem Konstruktor (v5.0.0) =====
+// Das Zeichenwerkzeug schreibt z. B. „kreis1.x = 500;“ und „kreis1.setBorder(0x444444, 2);“.
+// Solche Zeilen mit festen Werten (Zahl, 0x-Farbe, true/false, Text) zeigt das
+// Formular unter den Konstruktor-Parametern zum Ändern an. Nur Zeilen ohne Einrückung
+// (oberste Ebene); gilt ein Wert mehrfach, die letzte. Berechnete Werte bleiben im Code.
+const CODE_LINE_LITERAL = String.raw`0x[0-9a-fA-F]+|-?\d+(?:\.\d+)?|true|false|"[^"\\\n]*"|'[^'\\\n]*'`;
+
+function findLiteralCodeLines(code, name, setterKeys, methodKeys) {
+  if (!name || !/^[A-Za-z_$][\w$]*$/.test(name)) return [];
+  const L = CODE_LINE_LITERAL;
+  const esc = name.replace(/\$/g, "\\$");
+  const propRe = new RegExp("^" + esc + "\\.(\\w+)\\s*=\\s*(" + L + ")\\s*;?\\s*(//.*)?$");
+  const methRe = new RegExp("^" + esc + "\\.(set\\w*)\\(\\s*((?:" + L + ")(?:\\s*,\\s*(?:" + L + "))*)\\s*\\)\\s*;?\\s*(//.*)?$");
+  const found = new Map();
+  code.split("\n").forEach((text, line) => {
+    const t = text.replace(/\r$/, "");
+    let m = t.match(propRe);
+    if (m && setterKeys.includes(m[1])) {
+      found.set("p:" + m[1], { line, text: t, kind: "prop", key: m[1], args: [m[2]], comment: m[3] || "" });
+      return;
+    }
+    m = t.match(methRe);
+    if (m && methodKeys.includes(m[1])) {
+      const args = m[2].match(new RegExp(L, "g")) || [];
+      found.set("m:" + m[1], { line, text: t, kind: "method", key: m[1], args, comment: m[3] || "" });
+    }
+  });
+  return [...found.values()].sort((a, b) => a.line - b.line);
+}
+
+function buildLiteralCodeLine(name, entry, values) {
+  const comment = entry.comment ? " " + entry.comment : "";
+  if (entry.kind === "prop") return `${name}.${entry.key} = ${values[0]};${comment}`;
+  return `${name}.${entry.key}(${values.join(", ")});${comment}`;
+}
+
 // ===== MAIN FORM CLASS =====
 
 class ParameterForm {
@@ -1217,6 +1253,7 @@ class ParameterForm {
 
   save() {
     const newData = this._generateJSONFromForm();
+    this._applyCodeLineEdits(); // vor dem Konstruktor: ändert keine Zeilenzahl
     updateConstructorLine(newData);
 
     editor.getWrapperElement().style.display = "block";
@@ -1333,6 +1370,7 @@ class ParameterForm {
     });
 
     if (groupTitle === "parameters") {
+      this._addCodeLineRows(fieldsContainer);
       this._addFormButtons(fieldsContainer);
     }
 
@@ -1496,6 +1534,89 @@ class ParameterForm {
     }
 
     return methodExample;
+  }
+
+  // Feste Werte aus Zeilen wie „name.x = 500;“ (v5.0.0)
+  _addCodeLineRows(fieldsContainer) {
+    this.codeLines = [];
+    if (!this.variableName) return;
+    const setterKeys = Object.keys(this.data.setter || {});
+    const methodKeys = Object.keys(this.data.methods || {});
+    const entries = findLiteralCodeLines(editor.getValue(), this.variableName, setterKeys, methodKeys);
+    if (!entries.length) return;
+    this.codeLines = entries;
+
+    const head = document.createElement("div");
+    head.className = "row-container code-lines-head";
+    const headLabel = document.createElement("div");
+    headLabel.className = "label-column";
+    const h = document.createElement("label");
+    h.textContent = getTranslation("form_code_lines");
+    headLabel.appendChild(h);
+    const hint = this._createInfoElement(getTranslation("form_code_lines_hint"));
+    headLabel.appendChild(hint);
+    head.appendChild(headLabel);
+    fieldsContainer.appendChild(head);
+
+    entries.forEach((entry, i) => {
+      const row = document.createElement("div");
+      row.className = "row-container code-line-row";
+      const labelColumn = document.createElement("div");
+      labelColumn.className = "label-column";
+      const label = document.createElement("label");
+      label.textContent = entry.kind === "prop" ? entry.key : entry.key + "(…)";
+      labelColumn.appendChild(label);
+      const map = entry.kind === "prop" ? this.data.setter : this.data.methods;
+      const meta = map && map[entry.key];
+      if (meta && typeof meta === "object" && meta.info) {
+        labelColumn.appendChild(this._createInfoElement(translateSerializationInfo(meta.info)));
+      }
+      const inputColumn = document.createElement("div");
+      inputColumn.className = "input-column code-line-inputs";
+      entry.args.forEach((arg, j) => {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "form-input code-line-input";
+        input.dataset.group = "codeline";
+        input.dataset.entry = String(i);
+        input.dataset.arg = String(j);
+        input.value = arg;
+        inputColumn.appendChild(input);
+        if (/^0x[0-9a-fA-F]{6}$/.test(arg)) {
+          const color = document.createElement("input");
+          color.type = "color";
+          color.className = "code-line-color";
+          color.value = "#" + arg.slice(2).toLowerCase();
+          color.addEventListener("input", () => {
+            input.value = "0x" + color.value.slice(1).toUpperCase();
+          });
+          input.addEventListener("input", () => {
+            if (/^0x[0-9a-fA-F]{6}$/.test(input.value.trim())) color.value = "#" + input.value.trim().slice(2).toLowerCase();
+          });
+          inputColumn.appendChild(color);
+        }
+      });
+      row.appendChild(labelColumn);
+      row.appendChild(inputColumn);
+      fieldsContainer.appendChild(row);
+    });
+  }
+
+  _applyCodeLineEdits() {
+    if (!this.codeLines || !this.codeLines.length || !this.formElement) return;
+    this.codeLines.forEach((entry, i) => {
+      const inputs = this.formElement.querySelectorAll(`.code-line-input[data-entry="${i}"]`);
+      const values = entry.args.map((arg, j) => {
+        const input = [...inputs].find((x) => x.dataset.arg === String(j));
+        const v = input ? input.value.trim() : "";
+        return v === "" ? arg : v;
+      });
+      if (values.every((v, j) => v === entry.args[j])) return;
+      const current = editor.getLine(entry.line);
+      if (current === undefined || current.replace(/\r$/, "") !== entry.text) return; // Code hat sich geändert
+      const text = buildLiteralCodeLine(this.variableName, entry, values);
+      editor.replaceRange(text, { line: entry.line, ch: 0 }, { line: entry.line, ch: current.length });
+    });
   }
 
   _addFormButtons(fieldsContainer) {
