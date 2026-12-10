@@ -1,6 +1,6 @@
 # Open Animation Lab – quick reference for AI assistants
 
-Version 4.4.0
+Version 5.1.0
 
 All commands of the Open Animation Lab (OAL) in short form. The OAL is a free JavaScript editor in the browser: https://www.educational-animation.org/oal/ – full reference: https://www.educational-animation.org/en/editor-reference/
 
@@ -389,6 +389,10 @@ Parameters: label (Label or text of the element (\n or <br> for line break)); wi
 Properties: x; y; visible
 Methods:
 - `obj.setText("Neuer Text")` – Sets the label text of the button (\n or <br> for line break)
+- `obj.onPress(start)` – Registers a callback for pressing the button down (mouse, finger, Space or Enter key). While it is held, the button looks pressed in. Together with onRelease for actions that last as long as the button is held, e.g. spraying
+- `obj.onRelease(stopp)` – Registers a callback for letting go of the button, also when the pointer leaves it while pressed or the window loses focus
+- `obj.setPressed(true)` – Shows the button pressed in (true) or normal (false), e.g. while a key on the keyboard does the same job. Calls no callback
+- `obj.isPressed()` – Returns true while the button is held down
 
 ### PlayButton – Play/pause button: starts, pauses and resumes a timer and shows ▶ Play or ❚❚ Pause (German ▶ Start)
 `let myPlayButton = new PlayButton(myTimer, 130, 40);`
@@ -486,11 +490,13 @@ Methods:
 - `obj.setGradient("linear", [{offset:0,color:"#fff"},{offset:1,color:"#000"}])` – Creates a linear or radial colour gradient. Parameters: type (linear or radial), a list of colour stops, each with offset (0 to 1) and color (#hex), optional angle in degrees for linear gradients
 
 ### Model3D – 3D model viewer as iframe with postMessage API
-`let myModel = new Model3D("https://example.com/model", 600, 400);`
-Parameters: url (URL of the 3D model viewer to embed); width (Width of the iframe in pixels); height (Height of the iframe in pixels)
+`let myModel = new Model3D(1280, 720);`
+Parameters: url (Optional. Without an address: an empty scene (blank scene) for objects created in the code with addMesh, addSphere and so on. Otherwise the address of a 3D scene on the website, or local:Name for a scene of your own (open it with the 3D editor button). Your own scenes are saved with the code as a ZIP and go into the export, which then also runs offline); width (Width of the iframe in pixels); height (Height of the iframe in pixels)
 Properties: x; y; visible; width (Width of the iframe in pixels); height (Height of the iframe in pixels)
 Methods:
 - `obj.setProperty("Zahnrad_1", "color", "#ff0000")` – Sets a property of an object in the 3D scene
+- `obj.setTexture("Dach", "/3d-scene-editor/textures/stroh.jpg", 12)` – Puts an image (texture) on an object of the 3D scene, e.g. straw, wood or brick. size = how many model units one image is wide, then it repeats (default 10). The image is tinted with the object colour – white shows it unchanged. Built-in: /3d-scene-editor/textures/stroh.jpg. An empty address removes the image
+- `obj.setSceneSettings({ lighting: "studio", edgeColor: "#999999", edgeThickness: 1.5 })` – Changes the look of the 3D scene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 to 100), lighting (classic or studio: light from above and in front, more depth), backgroundColor, clickableHighlightColor. Only the values given change. Useful for the blank scene
 - `obj.setCamera({ position: { x: 0, y: 5, z: 10 } })` – Controls the camera in the 3D scene
 - `obj.setMode("wireframe")` – Sets the viewer mode
 - `obj.setBackground("#ffffff")` – Sets the background of the 3D scene
@@ -503,8 +509,8 @@ Methods:
 - `obj.setLoadingText("Lade Getriebe")` – Text under the loading circle while the 3D scene loads. If the model is created at start, the start screen stays until the scene is ready. Default: One moment, please. Loading 3D models. An empty text shows only the circle
 - `obj.onReady(() => { getSceneInfo(); })` – Registers a callback that fires once the 3D viewer is fully loaded and ready to receive commands.
 - `obj.onObjectSelected((event) => { console.log(event.value); })` – Registers a callback that fires when a clickable object in the 3D scene is clicked. The callback receives an event object with a value property containing the object name.
-- `obj.addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], edges: true })` – Adds a mesh from an array of triangles (with per-face colors) as a single object to the 3D scene
-- `obj.addSphere("MeineKugel", { color: "#ff0000", radius: 0.5, position: [0, 1, 0] })` – Adds a sphere primitive to the 3D scene
+- `obj.addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], shading: "smooth", edges: "auto" })` – Adds a mesh from an array of triangles (with per-face colors) as a single object to the 3D scene. Without shading it is drawn without light. shading smooth: lit, curves look smooth, edges sharper than smoothAngle (degrees, default 35) stay sharp. shading flat: lit, every face flat. gloss 0 to 100 sets its own shine. edges: auto, all, none
+- `obj.addSphere("MeineKugel", { color: "#ff0000", radius: 0.5, position: [0, 1, 0] })` – Adds a sphere primitive to the 3D scene. edges: false draws it without edge lines
 - `obj.addTriangle("MeinDreieck", { vertices: [[-1,0,0],[1,0,0],[0,1,0]], color: "#00ff00" })` – Adds a triangle primitive to the 3D scene
 - `obj.addCylinder("MeinZylinder", { radiusTop: 0.3, radiusBottom: 0.3, height: 2 })` – Adds a cylinder primitive to the 3D scene
 - `obj.removeObject("MeineKugel")` – Removes an object from the 3D scene by name

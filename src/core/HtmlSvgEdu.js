@@ -6263,6 +6263,14 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
         },
         example: 'setProperty("Zahnrad_1", "color", "#ff0000")',
       },
+      setTexture: {
+        name: "setTexture",
+        info: {
+          en: "Puts an image (texture) on an object of the 3D scene, e.g. straw, wood or brick. size = how many model units one image is wide, then it repeats (default 10). The image is tinted with the object colour – white shows it unchanged. Built-in: /3d-scene-editor/textures/stroh.jpg. An empty address removes the image",
+          de: "Legt ein Bild (Textur) auf ein Objekt der 3D-Szene, z. B. Stroh, Holz oder Ziegel. size = so viele Modelleinheiten ist ein Bild breit, danach wiederholt es sich (Standard 10). Das Bild wird mit der Objektfarbe eingefärbt – Weiß zeigt es unverändert. Eingebaut: /3d-scene-editor/textures/stroh.jpg. Leere Adresse entfernt das Bild",
+        },
+        example: 'setTexture("Dach", "/3d-scene-editor/textures/stroh.jpg", 12)',
+      },
       setSceneSettings: {
         name: "setSceneSettings",
         info: {
@@ -6972,6 +6980,12 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
 
   setProperty(object, property, value) {
     this._postMessage({ action: "setProperty", object, property, value });
+  }
+
+  // Bild (Textur) auf ein Objekt legen (5.1.0): size = Bildbreite in Modelleinheiten, "" entfernt das Bild
+  setTexture(object, url, size) {
+    if (size != null) this._postMessage({ action: "setProperty", object, property: "textureScale", value: size });
+    this._postMessage({ action: "setProperty", object, property: "texture", value: url || "" });
   }
 
   setCamera(cameraData) {

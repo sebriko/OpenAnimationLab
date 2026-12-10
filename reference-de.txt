@@ -1,6 +1,6 @@
 # Open Animation Lab – Kurzreferenz für KI-Assistenten
 
-Version 4.4.0
+Version 5.1.0
 
 Alle Befehle des Open Animation Lab (OAL) in Kurzform. Das OAL ist ein kostenloser JavaScript-Editor im Browser: https://www.educational-animation.org/oal/ – ausführliche Referenz: https://www.educational-animation.org/de/referenz-fuer-den-editor/
 
@@ -389,6 +389,10 @@ Parameter: label (Bezeichner oder Text des Elements (\n oder <br> für Zeilenwec
 Eigenschaften: x; y; visible
 Methoden:
 - `obj.setText("Neuer Text")` – Setzt den Beschriftungstext des Buttons (\n oder <br> für Zeilenwechsel)
+- `obj.onPress(start)` – Registriert einen Callout für das Herunterdrücken des Buttons (Maus, Finger, Leertaste oder Eingabetaste). Solange er gehalten wird, sieht er eingedrückt aus. Zusammen mit onRelease für Vorgänge, die dauern, solange man drückt, z. B. Sprühen
+- `obj.onRelease(stopp)` – Registriert einen Callout für das Loslassen des Buttons, auch wenn der Zeiger beim Drücken hinausrutscht oder das Fenster den Fokus verliert
+- `obj.setPressed(true)` – Zeigt den Button eingedrückt (true) oder normal (false), z. B. während eine Taste auf der Tastatur dasselbe tut. Ruft keinen Callout auf
+- `obj.isPressed()` – Gibt true zurück, solange der Button gedrückt gehalten wird
 
 ### PlayButton – Start-/Pause-Knopf: startet, pausiert und setzt einen Timer fort und zeigt dabei ▶ Start oder ❚❚ Pause (englisch ▶ Play)
 `let myPlayButton = new PlayButton(myTimer, 130, 40);`
@@ -486,11 +490,13 @@ Methoden:
 - `obj.setGradient("linear", [{offset:0,color:"#fff"},{offset:1,color:"#000"}])` – Erstellt einen linearen oder radialen Farbverlauf. Parameter: Typ (linear oder radial), eine Liste von Farbstopps mit offset (0 bis 1) und color (#hex), optional der Winkel in Grad für lineare Verläufe
 
 ### Model3D – 3D-Modell-Viewer als iframe mit postMessage-API
-`let myModel = new Model3D("https://example.com/model", 600, 400);`
-Parameter: url (URL des einzubettenden 3D-Modell-Viewers); width (Breite des iframes in Pixeln); height (Höhe des iframes in Pixeln)
+`let myModel = new Model3D(1280, 720);`
+Parameter: url (Optional. Ohne Adresse: eine leere Szene (Blanko-Szene) für Objekte, die der Code mit addMesh, addSphere usw. selbst baut. Sonst die Adresse einer 3D-Szene der Website oder local:Name für eine eigene Szene (öffnen mit dem Knopf 3D-Editor). Eigene Szenen werden mit dem Code als ZIP gespeichert und kommen in den Export, der dann auch offline läuft); width (Breite des iframes in Pixeln); height (Höhe des iframes in Pixeln)
 Eigenschaften: x; y; visible; width (Breite des iframes in Pixeln); height (Höhe des iframes in Pixeln)
 Methoden:
 - `obj.setProperty("Zahnrad_1", "color", "#ff0000")` – Setzt eine Eigenschaft eines Objekts in der 3D-Szene
+- `obj.setTexture("Dach", "/3d-scene-editor/textures/stroh.jpg", 12)` – Legt ein Bild (Textur) auf ein Objekt der 3D-Szene, z. B. Stroh, Holz oder Ziegel. size = so viele Modelleinheiten ist ein Bild breit, danach wiederholt es sich (Standard 10). Das Bild wird mit der Objektfarbe eingefärbt – Weiß zeigt es unverändert. Eingebaut: /3d-scene-editor/textures/stroh.jpg. Leere Adresse entfernt das Bild
+- `obj.setSceneSettings({ lighting: "studio", edgeColor: "#999999", edgeThickness: 1.5 })` – Ändert das Aussehen der 3D-Szene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 bis 100), lighting (classic oder studio: Licht von oben und vorn, mehr Tiefe), backgroundColor, clickableHighlightColor. Nur die angegebenen Werte ändern sich. Nützlich für die Blanko-Szene
 - `obj.setCamera({ position: { x: 0, y: 5, z: 10 } })` – Steuert die Kamera in der 3D-Szene
 - `obj.setMode("wireframe")` – Setzt den Viewer-Modus
 - `obj.setBackground("#ffffff")` – Setzt den Hintergrund der 3D-Szene
@@ -503,8 +509,8 @@ Methoden:
 - `obj.setLoadingText("Lade Getriebe")` – Text unter dem Ladekreis, solange die 3D-Szene lädt. Wird das Modell beim Start erzeugt, bleibt der Startbildschirm stehen, bis die Szene bereit ist. Standard: Moment bitte. Lade 3D-Modelle. Leerer Text zeigt nur den Kreis
 - `obj.onReady(() => { getSceneInfo(); })` – Registriert einen Callback, der ausgelöst wird, sobald der 3D-Viewer vollständig geladen und bereit ist, Befehle zu empfangen.
 - `obj.onObjectSelected((event) => { console.log(event.value); })` – Registriert einen Callback, der ausgelöst wird, wenn ein anklickbares Objekt in der 3D-Szene angeklickt wird. Der Callback erhält ein Event-Objekt mit der Eigenschaft value, die den Objektnamen enthält.
-- `obj.addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], edges: true })` – Fügt ein Mesh aus einem Array von Dreiecken (mit Farbe pro Fläche) als einzelnes Objekt zur 3D-Szene hinzu
-- `obj.addSphere("MeineKugel", { color: "#ff0000", radius: 0.5, position: [0, 1, 0] })` – Fügt eine Kugel als Grundobjekt zur 3D-Szene hinzu
+- `obj.addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], shading: "smooth", edges: "auto" })` – Fügt ein Mesh aus einem Array von Dreiecken (mit Farbe pro Fläche) als einzelnes Objekt zur 3D-Szene hinzu. Ohne shading wird es ohne Licht gezeichnet. shading smooth: beleuchtet, Rundungen wirken glatt, Kanten schärfer als smoothAngle (Grad, Standard 35) bleiben scharf. shading flat: beleuchtet, jede Fläche eben. gloss 0 bis 100 setzt einen eigenen Glanz. edges: auto, all, none
+- `obj.addSphere("MeineKugel", { color: "#ff0000", radius: 0.5, position: [0, 1, 0] })` – Fügt eine Kugel als Grundobjekt zur 3D-Szene hinzu. edges: false zeichnet sie ohne Kantenlinien
 - `obj.addTriangle("MeinDreieck", { vertices: [[-1,0,0],[1,0,0],[0,1,0]], color: "#00ff00" })` – Fügt ein Dreieck als Grundobjekt zur 3D-Szene hinzu
 - `obj.addCylinder("MeinZylinder", { radiusTop: 0.3, radiusBottom: 0.3, height: 2 })` – Fügt einen Zylinder als Grundobjekt zur 3D-Szene hinzu
 - `obj.removeObject("MeineKugel")` – Entfernt ein Objekt anhand seines Namens aus der 3D-Szene
