@@ -19,8 +19,8 @@
           id: 2,
           title: "Code-Vorlagen verwenden",
           paragraphs: [
-            "Nutzen Sie die integrierten Projektvorlagen für einen schnellen Start.",
-            "Die Vorlagen enthalten bewährte Strukturen und Beispielcode.",
+            "Ein neuer Tab (+ links oben) zeigt die Vorlagen-Galerie – zu jedem Objekt gibt es eine Vorlage.",
+            "Die Vorlagen enthalten bewährte Strukturen und Beispielcode. Den Code sehen Sie mit „Code zeigen“ unten links.",
             "Sie können eigene Vorlagen erstellen und speichern.",
           ],
           image: null,
@@ -95,6 +95,35 @@
           ],
           image: null,
         },
+        {
+          id: 10,
+          title: "Zeichnen statt tippen",
+          paragraphs: [
+            "Die Zeichenleiste über der Bühne setzt Formen, Knöpfe, Regler und Bilder mit der Maus – unter „Mehr“, „Bedienelemente“ und „Bild“ steckt noch mehr.",
+            "Jede Form steht danach als Code im Editor. Klicken Sie unten links auf „Code zeigen“ und schauen Sie nach: So lernen Sie das Programmieren nebenbei.",
+            "Umschalt beim Ziehen: Quadrat, Kreis oder Linien in 15°-Schritten. Esc legt das Werkzeug wieder weg.",
+          ],
+          image: null,
+        },
+        {
+          id: 11,
+          title: "Mit der Maus nachbessern",
+          paragraphs: [
+            "Wählen Sie den Pfeil ganz links in der Zeichenleiste und klicken Sie ein Objekt an.",
+            "Ziehen verschiebt es, die grünen Griffe ändern Größe oder Punkte. Ein Doppelklick auf einen Text ändert ihn direkt.",
+            "Ein Doppelklick auf andere Objekte – oder das kleine „i“ am Rahmen – öffnet das Formular mit allen Einstellungen.",
+          ],
+          image: null,
+        },
+        {
+          id: 12,
+          title: "Nur die Bühne – oder mit Code",
+          paragraphs: [
+            "Das Lab öffnet mit der Bühne allein. „Code zeigen“ unten links holt den Code dazu, „Code ausblenden“ schickt ihn wieder weg.",
+            "Ändern Sie im Code eine Zahl und klicken Sie auf ►. Was Sie mit der Maus zeichnen, kommt ohne Neustart auf die Bühne.",
+          ],
+          image: null,
+        },
       ],
     },
     en: {
@@ -114,8 +143,8 @@
           id: 2,
           title: "Use Code Templates",
           paragraphs: [
-            "Use the integrated project templates for a quick start.",
-            "Templates contain proven structures and example code.",
+            "A new tab (+ at the top left) shows the template gallery – there is a template for every object.",
+            "Templates contain proven structures and example code. Click “Show code” at the bottom left to see the code.",
             "You can create and save your own templates.",
           ],
           image: null,
@@ -187,6 +216,35 @@
             "What looks big on your laptop is often tiny on the classroom screen from eight metres away.",
             "Click “Accessibility check ▼” at the bottom right → “Check font size …”. Enter how far away the back row sits and what you show it on – you get the right font size in pixels.",
             "Text that is too small gets a red outline in the preview. The fix: write bigger – or invite the back row to move forward.",
+          ],
+          image: null,
+        },
+        {
+          id: 10,
+          title: "Draw instead of typing",
+          paragraphs: [
+            "The drawing bar above the stage places shapes, buttons, sliders and images with the mouse – “More”, “Controls” and “Image” hold even more.",
+            "Every shape then appears as code in the editor. Click “Show code” at the bottom left and have a look: you learn programming along the way.",
+            "Shift while dragging: square, circle or lines in steps of 15°. Esc puts the tool away.",
+          ],
+          image: null,
+        },
+        {
+          id: 11,
+          title: "Touch up with the mouse",
+          paragraphs: [
+            "Choose the arrow on the far left of the drawing bar and click an object.",
+            "Dragging moves it, the green handles change its size or points. Double-click a text to change it right there.",
+            "Double-clicking other objects – or the small “i” on the frame – opens the form with all settings.",
+          ],
+          image: null,
+        },
+        {
+          id: 12,
+          title: "Just the stage – or with code",
+          paragraphs: [
+            "The lab opens with just the stage. “Show code” at the bottom left brings the code in, “Hide code” sends it away again.",
+            "Change a number in the code and click ►. Whatever you draw with the mouse appears on the stage without a restart.",
           ],
           image: null,
         },
@@ -569,7 +627,7 @@
           title: "Willkommen beim Open Animation Lab!",
           paragraphs: [
             "Mit dem Open Animation Lab können Sie interaktive Animationen erstellen.",
-            "Nutzen Sie die Projektvorlagen für einen schnellen Start.",
+            "Zeichnen Sie mit der Leiste über der Bühne – oder holen Sie sich eine Vorlage in einem neuen Tab.",
           ],
           image: null,
         },
