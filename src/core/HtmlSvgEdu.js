@@ -6266,10 +6266,18 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       setTexture: {
         name: "setTexture",
         info: {
-          en: "Puts an image (texture) on an object of the 3D scene, e.g. straw, wood or brick. size = how many model units one image is wide, then it repeats (default 10). The image is tinted with the object colour – white shows it unchanged. Built-in: /3d-scene-editor/textures/stroh.jpg. An empty address removes the image",
-          de: "Legt ein Bild (Textur) auf ein Objekt der 3D-Szene, z. B. Stroh, Holz oder Ziegel. size = so viele Modelleinheiten ist ein Bild breit, danach wiederholt es sich (Standard 10). Das Bild wird mit der Objektfarbe eingefärbt – Weiß zeigt es unverändert. Eingebaut: /3d-scene-editor/textures/stroh.jpg. Leere Adresse entfernt das Bild",
+          en: "Puts an image (texture) on an object of the 3D scene, e.g. straw, wood or brick. size = how many model units one image is wide, then it repeats (default 10). The image is tinted with the object colour – white shows it unchanged. Built-in: /3d-scene-editor/textures/stroh.jpg. An empty address removes the image. Optional fourth value \"cylinder\": once all the way round like a label (around the y axis, bottom to top; size is ignored) – for cans, batteries, bottles",
+          de: "Legt ein Bild (Textur) auf ein Objekt der 3D-Szene, z. B. Stroh, Holz oder Ziegel. size = so viele Modelleinheiten ist ein Bild breit, danach wiederholt es sich (Standard 10). Das Bild wird mit der Objektfarbe eingefärbt – Weiß zeigt es unverändert. Eingebaut: /3d-scene-editor/textures/stroh.jpg. Leere Adresse entfernt das Bild. Optionaler vierter Wert \"cylinder\": einmal rundherum wie ein Etikett (um die y-Achse, von unten bis oben; size gilt dann nicht) – für Dosen, Batterien, Flaschen",
         },
         example: 'setTexture("Dach", "/3d-scene-editor/textures/stroh.jpg", 12)',
+      },
+      fadeTo: {
+        name: "fadeTo",
+        info: {
+          en: "Fades one or more objects (name or list of names) smoothly to an opacity from 0 to 1, in ms milliseconds (default 500). Hidden objects appear from 0; at 0 they are hidden at the end and get full opacity back – a later setVisible(name, true) shows them fully. Runs inside the scene: no Timer needed",
+          de: "Blendet ein oder mehrere Objekte (Name oder Liste von Namen) weich auf eine Deckkraft von 0 bis 1, in ms Millisekunden (Standard 500). Ausgeblendete Objekte erscheinen ab 0; bei 0 werden sie am Ende ausgeblendet und haben danach wieder volle Deckkraft – ein späteres setVisible(name, true) zeigt sie ganz. Läuft in der Szene: kein Timer nötig",
+        },
+        example: 'fadeTo(["Gehaeuse", "Deckel"], 0, 600)',
       },
       setSceneSettings: {
         name: "setSceneSettings",
@@ -6983,9 +6991,19 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
   }
 
   // Bild (Textur) auf ein Objekt legen (5.1.0): size = Bildbreite in Modelleinheiten, "" entfernt das Bild
-  setTexture(object, url, size) {
-    if (size != null) this._postMessage({ action: "setProperty", object, property: "textureScale", value: size });
+  // 5.2.0: mapping "cylinder" = Etikett rundherum, "box" = Würfel, "" = automatisch
+  setTexture(object, url, size, mapping) {
+    if (size != null && size > 0) this._postMessage({ action: "setProperty", object, property: "textureScale", value: size });
+    if (mapping != null) this._postMessage({ action: "setProperty", object, property: "textureMapping", value: String(mapping) });
     this._postMessage({ action: "setProperty", object, property: "texture", value: url || "" });
+  }
+
+  // Weich überblenden (5.2.0): objects = Name oder Liste, opacity 0–1, ms Dauer
+  fadeTo(objects, opacity, ms = 500) {
+    const list = Array.isArray(objects) ? objects.map(String) : [String(objects)];
+    const op = Math.max(0, Math.min(1, Number(opacity)));
+    if (!isFinite(op)) return;
+    this._postMessage({ action: "fadeTo", objects: list, opacity: op, duration: Math.max(0, Number(ms) || 0) });
   }
 
   setCamera(cameraData) {
