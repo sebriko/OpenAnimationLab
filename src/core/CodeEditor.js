@@ -439,8 +439,10 @@ function resizeEditor() {
 
     const formElement = document.querySelector(".form-container");
     if (formElement) {
-      formElement.style.height = h - 30 + "px";
-      formElement.style.minHeight = h - 30 + "px";
+      // Höhe kommt aus dem Flex-Layout (style.css: flex 1, min-height 0).
+      // Feste Pixel aus offsetHeight waren bei Bruchteil-Pixeln (Opera) 1-2 px zu hoch -> zweiter Scrollbalken (5.2.1)
+      formElement.style.height = "";
+      formElement.style.minHeight = "";
     }
   }
 

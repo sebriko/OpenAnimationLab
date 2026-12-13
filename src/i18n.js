@@ -134,8 +134,8 @@ class I18nManager {
       draw_tool_path: { en: "Polyline or shape (LinePath)", de: "Linienzug oder Fläche (LinePath)" },
       draw_tool_text: { en: "Text (Text)", de: "Text (Text)" },
       draw_hint_select: {
-        en: "click an object, then drag it or its handles; double-click: change text or open the form",
-        de: "Objekt anklicken, dann ziehen oder an den Griffen die Größe ändern; Doppelklick: Text ändern bzw. Formular",
+        en: "on by default: click an object, then drag it or its handles; double-click: change text or open the form; click this button again to operate the animation",
+        de: "standardmäßig an: Objekt anklicken, dann ziehen oder an den Griffen die Größe ändern; Doppelklick: Text ändern bzw. Formular; Knopf nochmal anklicken, um die Animation zu bedienen",
       },
       draw_hint_rect: {
         en: "drag; Shift: square, Alt: off the grid",

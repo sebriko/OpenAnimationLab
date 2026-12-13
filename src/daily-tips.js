@@ -109,7 +109,7 @@
           id: 11,
           title: "Mit der Maus nachbessern",
           paragraphs: [
-            "Wählen Sie den Pfeil ganz links in der Zeichenleiste und klicken Sie ein Objekt an.",
+            "Der Pfeil ganz links in der Zeichenleiste ist schon gewählt: Klicken Sie einfach ein Objekt an. Zum Bedienen der Animation den Pfeil abwählen.",
             "Ziehen verschiebt es, die grünen Griffe ändern Größe oder Punkte. Ein Doppelklick auf einen Text ändert ihn direkt.",
             "Ein Doppelklick auf andere Objekte – oder das kleine „i“ am Rahmen – öffnet das Formular mit allen Einstellungen.",
           ],
@@ -233,7 +233,7 @@
           id: 11,
           title: "Touch up with the mouse",
           paragraphs: [
-            "Choose the arrow on the far left of the drawing bar and click an object.",
+            "The arrow on the far left of the drawing bar is already on: just click an object. To use the animation, switch the arrow off.",
             "Dragging moves it, the green handles change its size or points. Double-click a text to change it right there.",
             "Double-clicking other objects – or the small “i” on the frame – opens the form with all settings.",
           ],

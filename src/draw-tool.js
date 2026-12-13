@@ -139,7 +139,7 @@
 
   const state = {
     bar: true, // Leiste sichtbar
-    tool: null, // null = kein Werkzeug, die Animation ist bedienbar
+    tool: "select", // Standard: Auswählen (5.3.0); null = kein Werkzeug, die Animation ist bedienbar
     fill: 0x9fc5e8,
     line: 0x444444,
     thick: 2,
@@ -158,6 +158,7 @@
   } catch (e) {
     // ohne Speicher: Leiste sichtbar
   }
+  if (!state.bar) state.tool = null;
 
   let overlay, svg, gridLayer, liveLayer, toolbar, toggleBtn, popover, hoverFrame, selFrame, handleLayer;
   let markTimer = null;
@@ -450,6 +451,24 @@
     const vb = `0 0 ${b.width} ${b.height}`;
     if (svg.getAttribute("viewBox") !== vb) svg.setAttribute("viewBox", vb);
     drawGrid();
+    refreshFrames();
+  }
+
+  // Auswahlrahmen und Griffe folgen der Bühne (Formular, Fenstergröße, Leiste …).
+  // Das Board skaliert verzögert (resizeCanvas wartet 16 ms) – darum gleich,
+  // im nächsten Bild und nach kurzer Zeit noch einmal.
+  let _refreshTimer = null;
+  function refreshFrames() {
+    if (hoverFrame) hoverFrame.style.display = "none";
+    if (!state.selected) return;
+    drawSelection();
+    requestAnimationFrame(() => {
+      if (state.selected) drawSelection();
+    });
+    clearTimeout(_refreshTimer);
+    _refreshTimer = setTimeout(() => {
+      if (state.selected) drawSelection();
+    }, 120);
   }
 
   function toBoard(e, snap) {
@@ -1489,7 +1508,8 @@
     if (e.key === "Escape") {
       if (popover) closePopover();
       else if (state.drag || state.path) cancelCurrent();
-      else selectTool(null);
+      else if (drawing()) selectTool("select");
+      else if (state.selected) clearFrames();
       e.preventDefault();
     } else if (e.key === "Enter" && state.path) {
       finishPath(false);
@@ -1587,7 +1607,7 @@
     tools.className = "draw-group";
     TOOLS.forEach((tool) => {
       const b = button("draw-tool", '<svg viewBox="0 0 24 24" aria-hidden="true">' + tool.icon + "</svg>", () =>
-        selectTool(state.tool === tool.id ? null : tool.id),
+        selectTool(state.tool !== tool.id ? tool.id : tool.id === "select" ? null : "select"),
       );
       b.dataset.tool = tool.id;
       tools.appendChild(b);
@@ -1650,8 +1670,13 @@
     const cc = document.getElementById("canvas-container");
     if (cc) {
       new MutationObserver(syncLayout).observe(cc, { attributes: true, attributeFilter: ["style"] });
-      new MutationObserver(() => {
-        clearFrames(); // neuer Lauf: alte Objekte gibt es nicht mehr
+      // Ladekreis ein-/ausblenden ist kein neuer Lauf (sonst ginge die Auswahl verloren)
+      const onlyPreloader = (list) =>
+        list.every((m) =>
+          [...m.addedNodes, ...m.removedNodes].every((n) => n.nodeType === 1 && /preloader/.test(n.className || "")),
+        );
+      new MutationObserver((list) => {
+        if (!onlyPreloader(list)) clearFrames(); // neuer Lauf: alte Objekte gibt es nicht mehr
         setTimeout(syncLayout, 0);
       }).observe(cc, { childList: true });
     }
@@ -1758,7 +1783,7 @@
       b.addEventListener("click", () => {
         closePopover();
         if (it.mode === "file") {
-          selectTool(null);
+          selectTool("select");
           if (ensureBoard()) chooseImage(it.id);
           return;
         }
@@ -1848,8 +1873,7 @@
     } catch (e) {
       // ohne Speicher
     }
-    if (!on) selectTool(null);
-    updateUI();
+    selectTool(on ? "select" : null);
     syncLayout();
   }
 

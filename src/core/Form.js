@@ -1196,7 +1196,7 @@ class ParameterForm {
     this.formElement.style.display = "flex";
     this.formElement.style.flexDirection = "column";
     this.formElement.style.height = "100%";
-    this.formElement.style.overflow = "auto";
+    this.formElement.style.overflow = "hidden"; // nur .form-container scrollt (5.2.1)
 
     editor.getWrapperElement().style.display = "none";
 
