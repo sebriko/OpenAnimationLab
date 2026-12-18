@@ -1,6 +1,6 @@
 # Open Animation Lab – Kurzreferenz für KI-Assistenten
 
-Version 5.1.0
+Version 5.4.1
 
 Alle Befehle des Open Animation Lab (OAL) in Kurzform. Das OAL ist ein kostenloser JavaScript-Editor im Browser: https://www.educational-animation.org/oal/ – ausführliche Referenz: https://www.educational-animation.org/de/referenz-fuer-den-editor/
 
@@ -498,8 +498,12 @@ Methoden:
 - `obj.setTexture("Dach", "/3d-scene-editor/textures/stroh.jpg", 12)` – Legt ein Bild (Textur) auf ein Objekt der 3D-Szene, z. B. Stroh, Holz oder Ziegel. size = so viele Modelleinheiten ist ein Bild breit, danach wiederholt es sich (Standard 10). Das Bild wird mit der Objektfarbe eingefärbt – Weiß zeigt es unverändert. Eingebaut: /3d-scene-editor/textures/stroh.jpg. Leere Adresse entfernt das Bild
 - `obj.setTexture("Mantel", "/web-animations/meine-dose/etikett.png", 0, "cylinder")` – Vierter Wert "cylinder": Das Bild geht einmal rundherum wie ein Etikett (um die y-Achse des Objekts, von unten bis oben, Naht hinten) – für Dosen, Batterien, Flaschen. size gilt dann nicht. "box" = immer wiederholen, "" = automatisch
 - `obj.fadeTo(["Gehaeuse", "Deckel"], 0, 600)` – Blendet ein oder mehrere Objekte (Name oder Liste von Namen) weich auf eine Deckkraft von 0 bis 1, in ms Millisekunden (Standard 500). Ausgeblendete Objekte erscheinen ab 0; bei 0 werden sie am Ende ausgeblendet und haben danach wieder volle Deckkraft – ein späteres setVisible(name, true) zeigt sie ganz. Läuft in der Szene: kein Timer nötig
+- `obj.setExplode(0.6, 800)` – Explosionsansicht: zieht die Teile der 3D-Szene auseinander, weg von ihrer Mitte. 0 = zusammengebaut, 1 = doppelt so weit von der Mitte; zweiter Wert = Dauer in ms (weich). Nur Ansicht: Positionen, setPosition und Klicks bleiben richtig
+- `obj.setExplode(0.8, 600, "y")` – Dritter Wert: nur entlang einer Achse ("x", "y", "z") oder eine Liste von Namen, die stehen bleiben, z. B. `["Gehaeuse"]`
+- `obj.setSection("x", 0.5)` – Schnittansicht: schneidet die Szene quer zur Achse x, y oder z auf, Schnittflächen schraffiert wie in einer technischen Zeichnung. 0,5 = Mitte der Szene; weggenommen wird die Seite zur positiven Achse. `setSection("")` schaltet aus. Angeklickt werden nur sichtbare Teile
+- `obj.setSection("z", 0.4, 600, { flip: true, keep: ["Rotor"] })` – Dritter Wert Dauer in ms, vierter Optionen: flip nimmt die andere Seite weg, keep = Namen, die ganz bleiben (z. B. Läufer, Welle). Schnittflächen gelingen bei geschlossenen Körpern
 - `obj.setSceneSettings({ lighting: "studio", edgeColor: "#999999", edgeThickness: 1.5 })` – Ändert das Aussehen der 3D-Szene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 bis 100), lighting (classic oder studio: Licht von oben und vorn, mehr Tiefe), backgroundColor, clickableHighlightColor. Nur die angegebenen Werte ändern sich. Nützlich für die Blanko-Szene
-- `obj.setCamera({ position: { x: 0, y: 5, z: 10 } })` – Steuert die Kamera in der 3D-Szene
+- `obj.setCamera({ position: [6, 4, 9], target: [0, 2, 0], duration: 900 })` – Bewegt die Kamera: position = wo sie steht, target = wohin sie schaut, je als Liste [x, y, z] (die Schreibweise { x, y, z } wirkt nicht). duration = weiche Fahrt in ms; ohne duration springt sie
 - `obj.setMode("wireframe")` – Setzt den Viewer-Modus
 - `obj.setBackground("#ffffff")` – Setzt den Hintergrund der 3D-Szene
 - `obj.hideObject("Zahnrad_1")` – Versteckt ein Objekt in der 3D-Szene
@@ -509,9 +513,9 @@ Methoden:
 - `obj.getSceneInfo()` – Fordert Szeneninformationen vom 3D-Viewer an
 - `obj.onMessage((data) => { console.log(data); })` – Registriert einen Callback für Nachrichten vom 3D-Viewer (objectSelected, propertyChanged, usw.)
 - `obj.setLoadingText("Lade Getriebe")` – Text unter dem Ladekreis, solange die 3D-Szene lädt. Wird das Modell beim Start erzeugt, bleibt der Startbildschirm stehen, bis die Szene bereit ist. Standard: Moment bitte. Lade 3D-Modelle. Leerer Text zeigt nur den Kreis
-- `obj.onReady(() => { getSceneInfo(); })` – Registriert einen Callback, der ausgelöst wird, sobald der 3D-Viewer vollständig geladen und bereit ist, Befehle zu empfangen.
+- `obj.onReady(() => { myModel.setVisible("Deckel", false); })` – Registriert einen Callback, der ausgelöst wird, sobald der 3D-Viewer vollständig geladen und bereit ist, Befehle zu empfangen.
 - `obj.onObjectSelected((event) => { console.log(event.value); })` – Registriert einen Callback, der ausgelöst wird, wenn ein anklickbares Objekt in der 3D-Szene angeklickt wird. Der Callback erhält ein Event-Objekt mit der Eigenschaft value, die den Objektnamen enthält.
-- `obj.addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], shading: "smooth", edges: "auto" })` – Fügt ein Mesh aus einem Array von Dreiecken (mit Farbe pro Fläche) als einzelnes Objekt zur 3D-Szene hinzu. Ohne shading wird es ohne Licht gezeichnet. shading smooth: beleuchtet, Rundungen wirken glatt, Kanten schärfer als smoothAngle (Grad, Standard 35) bleiben scharf. shading flat: beleuchtet, jede Fläche eben. gloss 0 bis 100 setzt einen eigenen Glanz. edges: auto, all, none
+- `obj.addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], shading: "smooth", edges: "auto" })` – Fügt ein Mesh aus einer Liste von Dreiecken als einzelnes Objekt zur 3D-Szene hinzu. Jedes Dreieck hat vertices (drei Punkte aus x, y und z) und color. Ohne shading wird es ohne Licht gezeichnet. shading smooth: beleuchtet, Rundungen wirken glatt, Kanten schärfer als smoothAngle (Grad, Standard 35) bleiben scharf. shading flat: beleuchtet, jede Fläche eben. gloss 0 bis 100 setzt einen eigenen Glanz. edges: auto, all, none
 - `obj.addSphere("MeineKugel", { color: "#ff0000", radius: 0.5, position: [0, 1, 0] })` – Fügt eine Kugel als Grundobjekt zur 3D-Szene hinzu. edges: false zeichnet sie ohne Kantenlinien
 - `obj.addTriangle("MeinDreieck", { vertices: [[-1,0,0],[1,0,0],[0,1,0]], color: "#00ff00" })` – Fügt ein Dreieck als Grundobjekt zur 3D-Szene hinzu
 - `obj.addCylinder("MeinZylinder", { radiusTop: 0.3, radiusBottom: 0.3, height: 2 })` – Fügt einen Zylinder als Grundobjekt zur 3D-Szene hinzu

@@ -19,7 +19,7 @@
           id: 2,
           title: "Code-Vorlagen verwenden",
           paragraphs: [
-            "Ein neuer Tab (+ links oben) zeigt die Vorlagen-Galerie – zu jedem Objekt gibt es eine Vorlage.",
+            "Ein neuer Tab (+ links oben) zeigt die Vorlagen-Galerie. Zu jedem Objekt gibt es eine Vorlage.",
             "Die Vorlagen enthalten bewährte Strukturen und Beispielcode. Den Code sehen Sie mit „Code zeigen“ unten links.",
             "Sie können eigene Vorlagen erstellen und speichern.",
           ],
@@ -81,7 +81,7 @@
           paragraphs: [
             "Etwa jeder 12. Mann hat eine Rot-Grün-Schwäche. Für ihn sehen ein roter und ein grüner Pfeil oft gleich aus.",
             "Klicken Sie unten rechts auf „Barrierecheck ▼“ und wählen Sie eine Farbsehschwäche. Die Vorschau zeigt Ihre Animation dann mit deren Augen.",
-            "Verschwindet ein Unterschied? Dann helfen Beschriftung, Form oder Linienart – Farbe allein reicht nicht.",
+            "Verschwindet ein Unterschied? Dann helfen Beschriftung, Form oder Linienart. Farbe allein reicht nicht.",
           ],
           image: null,
         },
@@ -90,8 +90,8 @@
           title: "Schriftgröße: Kann die letzte Reihe das lesen?",
           paragraphs: [
             "Was am Laptop groß wirkt, ist an der Tafel aus acht Metern oft winzig.",
-            "Klicken Sie unten rechts auf „Barrierecheck ▼“ → „Schriftgröße prüfen …“. Geben Sie ein, wie weit die letzte Reihe sitzt und worauf Sie zeigen – Sie erhalten die passende Schriftgröße in Pixeln.",
-            "Zu kleine Texte werden in der Vorschau rot umrandet. Dann hilft: größer schreiben – oder die letzte Reihe nach vorn bitten.",
+            "Klicken Sie unten rechts auf „Barrierecheck ▼“ → „Schriftgröße prüfen …“. Geben Sie ein, wie weit die letzte Reihe sitzt und worauf Sie zeigen. Sie erhalten die passende Schriftgröße in Pixeln.",
+            "Zu kleine Texte werden in der Vorschau rot umrandet. Dann hilft: größer schreiben (oder die letzte Reihe nach vorn bitten).",
           ],
           image: null,
         },
@@ -99,7 +99,7 @@
           id: 10,
           title: "Zeichnen statt tippen",
           paragraphs: [
-            "Die Zeichenleiste über der Bühne setzt Formen, Knöpfe, Regler und Bilder mit der Maus – unter „Mehr“, „Bedienelemente“ und „Bild“ steckt noch mehr.",
+            "Die Zeichenleiste über der Bühne setzt Formen, Knöpfe, Regler und Bilder mit der Maus. Unter „Mehr“, „Bedienelemente“ und „Bild“ steckt noch mehr.",
             "Jede Form steht danach als Code im Editor. Klicken Sie unten links auf „Code zeigen“ und schauen Sie nach: So lernen Sie das Programmieren nebenbei.",
             "Umschalt beim Ziehen: Quadrat, Kreis oder Linien in 15°-Schritten. Esc legt das Werkzeug wieder weg.",
           ],
@@ -111,16 +111,46 @@
           paragraphs: [
             "Der Pfeil ganz links in der Zeichenleiste ist schon gewählt: Klicken Sie einfach ein Objekt an. Zum Bedienen der Animation den Pfeil abwählen.",
             "Ziehen verschiebt es, die grünen Griffe ändern Größe oder Punkte. Ein Doppelklick auf einen Text ändert ihn direkt.",
-            "Ein Doppelklick auf andere Objekte – oder das kleine „i“ am Rahmen – öffnet das Formular mit allen Einstellungen.",
+            "Ein Doppelklick auf andere Objekte (oder das kleine „i“ am Rahmen) öffnet das Formular mit allen Einstellungen.",
           ],
           image: null,
         },
         {
           id: 12,
-          title: "Nur die Bühne – oder mit Code",
+          title: "Nur die Bühne oder mit Code",
           paragraphs: [
             "Das Lab öffnet mit der Bühne allein. „Code zeigen“ unten links holt den Code dazu, „Code ausblenden“ schickt ihn wieder weg.",
             "Ändern Sie im Code eine Zahl und klicken Sie auf ►. Was Sie mit der Maus zeichnen, kommt ohne Neustart auf die Bühne.",
+          ],
+          image: null,
+        },
+        {
+          id: 13,
+          title: "Hineinschauen: Explosion und Schnitt",
+          paragraphs: [
+            "In SceneForge, dem 3D-Szenen-Editor, steht unten links der Knopf „Explosion & Schnitt“. Ein Regler zieht die Teile auseinander, ein zweiter schneidet die Szene auf, wie in einer technischen Zeichnung.",
+            "Im Lab geht das per Code: modell.setExplode(0.6, 800) zieht die Teile in 0,8 Sekunden auseinander, modell.setSection(\"x\", 0.5) schneidet in der Mitte.",
+            "Beides ist nur Ansicht, kein Teil verrutscht wirklich. Ein Wasserkocher, aufgeschnitten und trotzdem ohne Garantieverlust.",
+          ],
+          image: null,
+        },
+        {
+          id: 14,
+          title: "Kamerafahrt statt Sprung",
+          paragraphs: [
+            "modell.setCamera({ position: [6, 4, 9], target: [0, 2, 0], duration: 900 }) fährt die Kamera in 0,9 Sekunden weich an einen neuen Platz.",
+            "position ist der Ort der Kamera, target der Punkt, auf den sie schaut. Beides schreiben Sie als Liste aus x, y und z.",
+            "Ein Knopf je Ansicht, und Ihr Publikum reist mit wie bei einer Führung.",
+          ],
+          image: null,
+        },
+        {
+          id: 15,
+          title: "3D ohne eigene Datei",
+          paragraphs: [
+            "new Model3D(1280, 720) ohne Adresse öffnet eine leere 3D-Szene.",
+            "In onReady bauen Sie mit Grundformen: modell.addCylinder(\"Turm\", { radiusTop: 0.15, radiusBottom: 0.3, height: 4, position: [0, 2, 0] }) und modell.addSphere(\"Nabe\", { radius: 0.35, position: [0, 4, 0.3] }).",
+            "Mehr Tiefe bringt modell.setSceneSettings({ lighting: \"studio\" }).",
           ],
           image: null,
         },
@@ -143,7 +173,7 @@
           id: 2,
           title: "Use Code Templates",
           paragraphs: [
-            "A new tab (+ at the top left) shows the template gallery – there is a template for every object.",
+            "A new tab (+ at the top left) shows the template gallery. There is a template for every object.",
             "Templates contain proven structures and example code. Click “Show code” at the bottom left to see the code.",
             "You can create and save your own templates.",
           ],
@@ -205,7 +235,7 @@
           paragraphs: [
             "About 1 in 12 men has red-green colour blindness. A red arrow and a green arrow often look the same to them.",
             "Click “Accessibility check ▼” at the bottom right and choose a type of colour vision deficiency. The preview then shows your animation through their eyes.",
-            "Does a difference disappear? Add a label, a shape or a line style – colour alone is not enough.",
+            "Does a difference disappear? Add a label, a shape or a line style. Colour alone is not enough.",
           ],
           image: null,
         },
@@ -214,8 +244,8 @@
           title: "Font size: can the back row read it?",
           paragraphs: [
             "What looks big on your laptop is often tiny on the classroom screen from eight metres away.",
-            "Click “Accessibility check ▼” at the bottom right → “Check font size …”. Enter how far away the back row sits and what you show it on – you get the right font size in pixels.",
-            "Text that is too small gets a red outline in the preview. The fix: write bigger – or invite the back row to move forward.",
+            "Click “Accessibility check ▼” at the bottom right → “Check font size …”. Enter how far away the back row sits and what you show it on. You get the right font size in pixels.",
+            "Text that is too small gets a red outline in the preview. The fix: write bigger (or invite the back row to move forward).",
           ],
           image: null,
         },
@@ -223,7 +253,7 @@
           id: 10,
           title: "Draw instead of typing",
           paragraphs: [
-            "The drawing bar above the stage places shapes, buttons, sliders and images with the mouse – “More”, “Controls” and “Image” hold even more.",
+            "The drawing bar above the stage places shapes, buttons, sliders and images with the mouse. “More”, “Controls” and “Image” hold even more.",
             "Every shape then appears as code in the editor. Click “Show code” at the bottom left and have a look: you learn programming along the way.",
             "Shift while dragging: square, circle or lines in steps of 15°. Esc puts the tool away.",
           ],
@@ -235,16 +265,46 @@
           paragraphs: [
             "The arrow on the far left of the drawing bar is already on: just click an object. To use the animation, switch the arrow off.",
             "Dragging moves it, the green handles change its size or points. Double-click a text to change it right there.",
-            "Double-clicking other objects – or the small “i” on the frame – opens the form with all settings.",
+            "Double-clicking other objects (or the small “i” on the frame) opens the form with all settings.",
           ],
           image: null,
         },
         {
           id: 12,
-          title: "Just the stage – or with code",
+          title: "Just the stage or with code",
           paragraphs: [
             "The lab opens with just the stage. “Show code” at the bottom left brings the code in, “Hide code” sends it away again.",
             "Change a number in the code and click ►. Whatever you draw with the mouse appears on the stage without a restart.",
+          ],
+          image: null,
+        },
+        {
+          id: 13,
+          title: "Look inside: exploded and section view",
+          paragraphs: [
+            "In SceneForge, the 3D scene editor, the button “Explode & section” sits at the bottom left. One slider pulls the parts apart, the other cuts the scene open, like a technical drawing.",
+            "In the lab you can do it in code: model.setExplode(0.6, 800) pulls the parts apart in 0.8 seconds, model.setSection(\"x\", 0.5) cuts through the middle.",
+            "Both are view only, no part really moves. A kettle, cut open, and the warranty still holds.",
+          ],
+          image: null,
+        },
+        {
+          id: 14,
+          title: "A camera flight instead of a jump",
+          paragraphs: [
+            "model.setCamera({ position: [6, 4, 9], target: [0, 2, 0], duration: 900 }) flies the camera smoothly to a new place in 0.9 seconds.",
+            "position is where the camera stands, target the point it looks at. Write both as a list of x, y and z.",
+            "One button per view, and your audience travels along as on a guided tour.",
+          ],
+          image: null,
+        },
+        {
+          id: 15,
+          title: "3D without a file of your own",
+          paragraphs: [
+            "new Model3D(1280, 720) without an address opens an empty 3D scene.",
+            "In onReady you build it from basic shapes: model.addCylinder(\"Tower\", { radiusTop: 0.15, radiusBottom: 0.3, height: 4, position: [0, 2, 0] }) and model.addSphere(\"Hub\", { radius: 0.35, position: [0, 4, 0.3] }).",
+            "For more depth, use model.setSceneSettings({ lighting: \"studio\" }).",
           ],
           image: null,
         },
@@ -627,7 +687,7 @@
           title: "Willkommen beim Open Animation Lab!",
           paragraphs: [
             "Mit dem Open Animation Lab können Sie interaktive Animationen erstellen.",
-            "Zeichnen Sie mit der Leiste über der Bühne – oder holen Sie sich eine Vorlage in einem neuen Tab.",
+            "Zeichnen Sie mit der Leiste über der Bühne, oder holen Sie sich eine Vorlage in einem neuen Tab.",
           ],
           image: null,
         },

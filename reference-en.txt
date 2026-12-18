@@ -1,6 +1,6 @@
 # Open Animation Lab – quick reference for AI assistants
 
-Version 5.1.0
+Version 5.4.1
 
 All commands of the Open Animation Lab (OAL) in short form. The OAL is a free JavaScript editor in the browser: https://www.educational-animation.org/oal/ – full reference: https://www.educational-animation.org/en/editor-reference/
 
@@ -498,8 +498,12 @@ Methods:
 - `obj.setTexture("Dach", "/3d-scene-editor/textures/stroh.jpg", 12)` – Puts an image (texture) on an object of the 3D scene, e.g. straw, wood or brick. size = how many model units one image is wide, then it repeats (default 10). The image is tinted with the object colour – white shows it unchanged. Built-in: /3d-scene-editor/textures/stroh.jpg. An empty address removes the image
 - `obj.setTexture("Mantel", "/web-animations/meine-dose/etikett.png", 0, "cylinder")` – Fourth value "cylinder": the image goes once all the way round the object like a label (around its y axis, from bottom to top, seam at the back) – for cans, batteries, bottles. size is then ignored. "box" = always repeat, "" = automatic
 - `obj.fadeTo(["Gehaeuse", "Deckel"], 0, 600)` – Fades one or more objects (name or list of names) smoothly to an opacity from 0 to 1, in ms milliseconds (default 500). Hidden objects appear from 0; at 0 they are hidden at the end and get full opacity back – a later setVisible(name, true) shows them fully. Runs inside the scene: no Timer needed
+- `obj.setExplode(0.6, 800)` – Exploded view: pulls the parts of the 3D scene apart, away from its centre. 0 = assembled, 1 = twice as far from the centre; second value = duration in ms (smooth). View only: positions, setPosition and clicks stay correct
+- `obj.setExplode(0.8, 600, "y")` – Third value: only along one axis ("x", "y", "z") or a list of names that stay where they are, e.g. `["Housing"]`
+- `obj.setSection("x", 0.5)` – Section view: cuts the scene open across the x, y or z axis, cut faces hatched like a technical drawing. 0.5 = middle of the scene; the side towards the positive axis is removed. `setSection("")` switches it off. Only visible parts can be clicked
+- `obj.setSection("z", 0.4, 600, { flip: true, keep: ["Rotor"] })` – Third value duration in ms, fourth options: flip removes the other side, keep = names that stay whole (e.g. rotor, shaft). Cut faces work best with closed bodies
 - `obj.setSceneSettings({ lighting: "studio", edgeColor: "#999999", edgeThickness: 1.5 })` – Changes the look of the 3D scene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 to 100), lighting (classic or studio: light from above and in front, more depth), backgroundColor, clickableHighlightColor. Only the values given change. Useful for the blank scene
-- `obj.setCamera({ position: { x: 0, y: 5, z: 10 } })` – Controls the camera in the 3D scene
+- `obj.setCamera({ position: [6, 4, 9], target: [0, 2, 0], duration: 900 })` – Moves the camera: position = where it stands, target = where it looks, each as a list [x, y, z] (the form { x, y, z } has no effect). duration = smooth flight in ms; without duration it jumps
 - `obj.setMode("wireframe")` – Sets the viewer mode
 - `obj.setBackground("#ffffff")` – Sets the background of the 3D scene
 - `obj.hideObject("Zahnrad_1")` – Hides an object in the 3D scene
@@ -509,9 +513,9 @@ Methods:
 - `obj.getSceneInfo()` – Requests scene information from the 3D viewer
 - `obj.onMessage((data) => { console.log(data); })` – Registers a callback for messages from the 3D viewer (objectSelected, propertyChanged, etc.)
 - `obj.setLoadingText("Lade Getriebe")` – Text under the loading circle while the 3D scene loads. If the model is created at start, the start screen stays until the scene is ready. Default: One moment, please. Loading 3D models. An empty text shows only the circle
-- `obj.onReady(() => { getSceneInfo(); })` – Registers a callback that fires once the 3D viewer is fully loaded and ready to receive commands.
+- `obj.onReady(() => { myModel.setVisible("Deckel", false); })` – Registers a callback that fires once the 3D viewer is fully loaded and ready to receive commands.
 - `obj.onObjectSelected((event) => { console.log(event.value); })` – Registers a callback that fires when a clickable object in the 3D scene is clicked. The callback receives an event object with a value property containing the object name.
-- `obj.addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], shading: "smooth", edges: "auto" })` – Adds a mesh from an array of triangles (with per-face colors) as a single object to the 3D scene. Without shading it is drawn without light. shading smooth: lit, curves look smooth, edges sharper than smoothAngle (degrees, default 35) stay sharp. shading flat: lit, every face flat. gloss 0 to 100 sets its own shine. edges: auto, all, none
+- `obj.addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], shading: "smooth", edges: "auto" })` – Adds a mesh from a list of triangles as a single object to the 3D scene. Each triangle has vertices (three points of x, y and z) and color. Without shading it is drawn without light. shading smooth: lit, curves look smooth, edges sharper than smoothAngle (degrees, default 35) stay sharp. shading flat: lit, every face flat. gloss 0 to 100 sets its own shine. edges: auto, all, none
 - `obj.addSphere("MeineKugel", { color: "#ff0000", radius: 0.5, position: [0, 1, 0] })` – Adds a sphere primitive to the 3D scene. edges: false draws it without edge lines
 - `obj.addTriangle("MeinDreieck", { vertices: [[-1,0,0],[1,0,0],[0,1,0]], color: "#00ff00" })` – Adds a triangle primitive to the 3D scene
 - `obj.addCylinder("MeinZylinder", { radiusTop: 0.3, radiusBottom: 0.3, height: 2 })` – Adds a cylinder primitive to the 3D scene

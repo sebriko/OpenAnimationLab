@@ -5099,6 +5099,12 @@ SvgJSEdu.Arrow = class Arrow extends SvgJSElement {
     this._arrowWidth = arrowWidth;
     this._lineElement = null;
     this._headElement = null;
+    this._dashPattern = null;
+    this._outlineEnabled = false;
+    this._outlineThickness = 0.5;
+    this._outlineColor = 0xffffff;
+    this._outlineLine = null;
+    this._outlineHead = null;
 
     this._draw();
     BoardSVG[INSTANCE_KEY].addChild(this);
@@ -5106,6 +5112,8 @@ SvgJSEdu.Arrow = class Arrow extends SvgJSElement {
 
   _draw() {
     if (!this._group) return;
+    if (this._outlineLine) { this._outlineLine.remove(); this._outlineLine = null; }
+    if (this._outlineHead) { this._outlineHead.remove(); this._outlineHead = null; }
     if (this._lineElement) this._lineElement.remove();
     if (this._headElement) this._headElement.remove();
 
@@ -5120,13 +5128,6 @@ SvgJSEdu.Arrow = class Arrow extends SvgJSElement {
     const lineEndX = this._endX - ux * this._arrowLength;
     const lineEndY = this._endY - uy * this._arrowLength;
 
-    this._lineElement = this._group
-      .line(this._startX, this._startY, lineEndX, lineEndY)
-      .stroke({
-        color: colorToHex(this._color),
-        width: this._thickness,
-      });
-
     const halfWidth = this._arrowWidth / 2;
     const perpX = -uy * halfWidth;
     const perpY = ux * halfWidth;
@@ -5137,10 +5138,55 @@ SvgJSEdu.Arrow = class Arrow extends SvgJSElement {
       [lineEndX - perpX, lineEndY - perpY],
     ];
 
+    // Kontur (wie PixiJS): breitere Linie und umrandete Spitze in der Konturfarbe, darunter
+    if (this._outlineEnabled) {
+      const t = this._outlineThickness;
+      const oc = colorToHex(this._outlineColor);
+      this._outlineLine = this._group
+        .line(this._startX, this._startY, lineEndX + ux * t, lineEndY + uy * t)
+        .stroke({ color: oc, width: this._thickness + 2 * t });
+      this._outlineHead = this._group
+        .polygon(points.flat())
+        .fill(oc)
+        .stroke({ color: oc, width: 2 * t, linejoin: "miter", miterlimit: 10 });
+    }
+
+    this._lineElement = this._group
+      .line(this._startX, this._startY, lineEndX, lineEndY)
+      .stroke({
+        color: colorToHex(this._color),
+        width: this._thickness,
+      });
+    if (this._dashPattern) {
+      this._lineElement.attr("stroke-dasharray", this._dashPattern.join(","));
+    }
+
     this._headElement = this._group
       .polygon(points.flat())
       .fill(colorToHex(this._color))
       .stroke("none");
+  }
+
+  // Gestrichelte Linie, z. B. setStrokeDash([5, 5]); null oder [] = durchgehend.
+  // Die Spitze bleibt voll. (18.12.2026, Martin: stand in der Referenz, fehlte)
+  setStrokeDash(pattern) {
+    this._dashPattern = Array.isArray(pattern) && pattern.length ? pattern : null;
+    this._draw();
+    return this;
+  }
+
+  setOutline(thickness = 0.5, color = 0xffffff) {
+    this._outlineEnabled = true;
+    this._outlineThickness = thickness;
+    this._outlineColor = color;
+    this._draw();
+    return this;
+  }
+
+  removeOutline() {
+    this._outlineEnabled = false;
+    this._draw();
+    return this;
   }
 
   get startX() {
@@ -5525,16 +5571,18 @@ SvgJSEdu.Parallelogram = class Parallelogram extends SvgJSElement {
   }
 
   _updateVectorArrows() {
+    // Arrow hat kein remove(), sondern destroy() (wie DimensionArrows).
+    // Vorher: TypeError beim zweiten Zeichnen mit showVectors/showResultant (18.12.2026, Martin)
     if (this._vector1Arrow) {
-      this._vector1Arrow.remove();
+      this._vector1Arrow.destroy();
       this._vector1Arrow = null;
     }
     if (this._vector2Arrow) {
-      this._vector2Arrow.remove();
+      this._vector2Arrow.destroy();
       this._vector2Arrow = null;
     }
     if (this._resultantArrow) {
-      this._resultantArrow.remove();
+      this._resultantArrow.destroy();
       this._resultantArrow = null;
     }
 
@@ -9651,8 +9699,8 @@ SvgJSEdu.Timer = class Timer {
         example:
           'onUpdate(handleProgress);\nfunction handleProgress() { console.log("Progress"); }',
         info: {
-          en: "Registers a callback function that is called on every frame and receives the progress (0 to 1). With an endless timer the progress always stays 0 – use getElapsedTime() instead",
-          de: "Registriert eine Callback-Funktion, die bei jedem Frame aufgerufen wird und den Fortschritt (0 bis 1) erhält. Beim Endlos-Timer bleibt der Fortschritt immer 0 – dann getElapsedTime() verwenden",
+          en: "Registers a callback function that is called on every frame and receives the progress (0 to 1). With an endless timer the progress always stays 0, so use getElapsedTime() instead",
+          de: "Registriert eine Callback-Funktion, die bei jedem Frame aufgerufen wird und den Fortschritt (0 bis 1) erhält. Beim Endlos-Timer bleibt der Fortschritt immer 0, dann getElapsedTime() verwenden",
         },
       },
       setProgress: {
@@ -11372,8 +11420,8 @@ SvgJSEdu.Spring = class Spring extends SvgJSElement {
       setEnds: {
         example: "setEnds(640, 100, 640, 450)",
         info: {
-          en: "Sets start and end point at once (x1, y1, x2, y2) – the usual way to move a spring in a timer",
-          de: "Setzt Anfangs- und Endpunkt auf einmal (x1, y1, x2, y2) – so bewegt man eine Feder im Timer",
+          en: "Sets start and end point at once (x1, y1, x2, y2). That is the usual way to move a spring in a timer",
+          de: "Setzt Anfangs- und Endpunkt auf einmal (x1, y1, x2, y2). So bewegt man eine Feder im Timer",
         },
       },
       setStart: {

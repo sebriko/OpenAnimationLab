@@ -4781,8 +4781,24 @@ PixiJSEdu.Arrow = class Arrow extends PIXI.Container {
     this.lineGraphics.clear();
     this.lineGraphics.lineStyle(pixiEffectiveStrokeWidth(this, this._thickness), this._color);
     this.lineGraphics.beginFill();
-    this.lineGraphics.moveTo(0, 0);
-    this.lineGraphics.lineTo(length - this._arrowHeadLength, 0);
+    const shaftLength = length - this._arrowHeadLength;
+    if (this._dashPattern && this._dashPattern.length) {
+      // Gestrichelt wie Line._drawDashedLine (18.12.2026, Martin: stand in der Referenz, fehlte)
+      let d = 0, i = 0, on = true;
+      while (d < shaftLength) {
+        const seg = Math.min(Math.max(0.5, Number(this._dashPattern[i]) || 0), shaftLength - d);
+        if (on) {
+          this.lineGraphics.moveTo(d, 0);
+          this.lineGraphics.lineTo(d + seg, 0);
+        }
+        d += seg;
+        i = (i + 1) % this._dashPattern.length;
+        on = !on;
+      }
+    } else {
+      this.lineGraphics.moveTo(0, 0);
+      this.lineGraphics.lineTo(shaftLength, 0);
+    }
     this.lineGraphics.endFill();
     this.lineGraphics.x = this._startX;
     this.lineGraphics.y = this._startY;
@@ -4843,6 +4859,11 @@ PixiJSEdu.Arrow = class Arrow extends PIXI.Container {
     this._outlineEnabled = true;
     this._outlineThickness = thickness;
     this._outlineColor = color;
+    this._draw();
+    return this;
+  }
+  setStrokeDash(pattern) {
+    this._dashPattern = Array.isArray(pattern) && pattern.length ? pattern : null;
     this._draw();
     return this;
   }
@@ -8914,6 +8935,8 @@ PixiJSEdu.SimpleSVG = class SimpleSVG extends PIXI.Container {
   _onDragStart(event) {
     if (!this._draggable) return;
     event.stopPropagation();
+    // Zwei pointerdown-Lauscher rufen hier an; onDragStart nur einmal melden
+    const firstStart = !this._isDragging;
     this._isDragging = true;
     this._dragData = event.data;
 
@@ -8925,6 +8948,7 @@ PixiJSEdu.SimpleSVG = class SimpleSVG extends PIXI.Container {
     if (this.sprite) {
       this.sprite.cursor = "grabbing";
     }
+    if (firstStart && this._dragStartCallback) this._dragStartCallback(this);
 
     const stage = this._findStage();
     if (stage) {
@@ -9004,6 +9028,7 @@ PixiJSEdu.SimpleSVG = class SimpleSVG extends PIXI.Container {
     if (this.sprite) {
       this.sprite.cursor = "grab";
     }
+    if (this._dragEndCallback) this._dragEndCallback(this);
 
     if (this._clickHandler && event && event.data) {
       const globalPosition = event.data.global;
@@ -9535,8 +9560,9 @@ PixiJSEdu.SimpleSVG = class SimpleSVG extends PIXI.Container {
 
     this.sprite.removeAllListeners("pointerdown");
 
-    if (this._clickHandler || this._draggable) {
+    if (this._clickHandler || this._draggable || this._mouseDownHandler) {
       this.sprite.on("pointerdown", (event) => {
+        if (this._mouseDownHandler) this._mouseDownHandler(event);
         if (this._draggable) {
           this._onDragStart(event);
         } else if (
@@ -9547,6 +9573,42 @@ PixiJSEdu.SimpleSVG = class SimpleSVG extends PIXI.Container {
         }
       });
     }
+    this._setupMouseHandlers();
+  }
+
+  // onMouseUp/Over/Out wie im SVG-Renderer (18.12.2026, Martin: standen in der Referenz, fehlten)
+  _setupMouseHandlers() {
+    if (!this.sprite) return;
+    const map = { pointerup: "_mouseUpHandler", pointerover: "_mouseOverHandler", pointerout: "_mouseOutHandler" };
+    for (const ev of Object.keys(map)) {
+      this.sprite.removeAllListeners(ev);
+      if (this[map[ev]]) this.sprite.on(ev, (event) => this[map[ev]] && this[map[ev]](event));
+    }
+    if (this._mouseDownHandler || this._mouseUpHandler || this._mouseOverHandler || this._mouseOutHandler) {
+      this.sprite.eventMode = "static";
+    }
+  }
+
+  _setMouseHandler(key, handler) {
+    if (typeof handler !== "function") return this;
+    this[key] = handler;
+    if (this.sprite) this._setupClickHandler();
+    return this;
+  }
+
+  onMouseDown(handler) { return this._setMouseHandler("_mouseDownHandler", handler); }
+  onMouseUp(handler) { return this._setMouseHandler("_mouseUpHandler", handler); }
+  onMouseOver(handler) { return this._setMouseHandler("_mouseOverHandler", handler); }
+  onMouseOut(handler) { return this._setMouseHandler("_mouseOutHandler", handler); }
+
+  onDragStart(handler) {
+    if (typeof handler === "function") this._dragStartCallback = handler;
+    return this;
+  }
+
+  onDragEnd(handler) {
+    if (typeof handler === "function") this._dragEndCallback = handler;
+    return this;
   }
 
   _updateBorder() {

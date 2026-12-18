@@ -283,6 +283,7 @@ if (document.readyState === "loading") {
           ? "Tipp: Groß- und Kleinschreibung prüfen – gemeint ist wohl „" + cls + "“."
           : "Tipp: „" + n + "“ ist unbekannt – Tippfehler, oder die Variable wurde nicht mit let angelegt.",
       undefinedProp: "Tipp: Dieses Objekt gibt es an dieser Stelle (noch) nicht – wurde es vorher mit new erzeugt und richtig geschrieben?",
+      noBoard: "Tipp: Ganz oben fehlt die Bühne: const board = new Board(1280, 720);",
       syntax: "Tipp: Klammern und Anführungszeichen prüfen. Backslashes sind außer \\n nicht erlaubt; Umlaute und Sonderzeichen direkt schreiben.",
       stack: "Tipp: Eine Funktion ruft sich ohne Ende selbst auf.",
       loop: (line) =>
@@ -300,6 +301,7 @@ if (document.readyState === "loading") {
           ? "Hint: check upper and lower case – you probably mean “" + cls + "”."
           : "Hint: “" + n + "” is unknown – a typo, or the variable was not declared with let.",
       undefinedProp: "Hint: this object does not exist (yet) at this point – was it created with new and spelled correctly?",
+      noBoard: "Hint: the stage is missing at the top: const board = new Board(1280, 720);",
       syntax: "Hint: check brackets and quotation marks. Backslashes are not allowed except \\n; write special characters directly.",
       stack: "Hint: a function keeps calling itself.",
       loop: (line) =>
@@ -325,6 +327,8 @@ if (document.readyState === "loading") {
       return t.notDefined(name, cls);
     }
     if (/Cannot read propert(y|ies) of (undefined|null)|Cannot set propert(y|ies) of (undefined|null)/.test(message)) {
+      // Ohne Bühne scheitert schon das erste new Button/Model3D/... (18.12.2026, Martin)
+      if (typeof window.getBoardInstance === "function" && !window.getBoardInstance()) return t.noBoard;
       return t.undefinedProp;
     }
     if (/Unexpected token|Unterminated|Invalid or unexpected token|missing \) after|Unexpected end of input|Unexpected identifier/.test(message)) {

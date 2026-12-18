@@ -67,8 +67,8 @@ HtmlSvgEdu.Component = class Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -749,8 +749,8 @@ HtmlSvgEdu.Button = class Button extends HtmlSvgEdu.Component {
       label: {
         name: "label",
         info: {
-          en: "Label or text of the element (\\n or <br> for line break)",
-          de: "Bezeichner oder Text des Elements (\\n oder <br> für Zeilenwechsel)",
+          en: "Label or text of the element (<br> or backslash-n for a line break)",
+          de: "Bezeichner oder Text des Elements (<br> oder Backslash-n für Zeilenwechsel)",
         },
       },
       width: {
@@ -812,8 +812,8 @@ HtmlSvgEdu.Button = class Button extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -829,8 +829,8 @@ HtmlSvgEdu.Button = class Button extends HtmlSvgEdu.Component {
       setText: {
         name: "setText",
         info: {
-          en: "Sets the label text of the button (\\n or <br> for line break)",
-          de: "Setzt den Beschriftungstext des Buttons (\\n oder <br> für Zeilenwechsel)",
+          en: "Sets the label text of the button (<br> or backslash-n for a line break)",
+          de: "Setzt den Beschriftungstext des Buttons (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setText("Neuer Text")',
       },
@@ -1078,8 +1078,8 @@ HtmlSvgEdu.Checkbox = class Checkbox extends HtmlSvgEdu.Component {
       label: {
         name: "label",
         info: {
-          en: "Label or text of the element (\\n or <br> for line break, <sub></sub> and <sup></sup> for subscript/superscript possible)",
-          de: "Bezeichner oder Text des Elements (\\n oder <br> für Zeilenwechsel, <sub></sub> und <sup></sup> für tiefgestellt/hochgestellt möglich)",
+          en: "Label or text of the element (<br> or backslash-n for a line break, <sub></sub> and <sup></sup> for subscript/superscript possible)",
+          de: "Bezeichner oder Text des Elements (<br> oder Backslash-n für Zeilenwechsel, <sub></sub> und <sup></sup> für tiefgestellt/hochgestellt möglich)",
         },
       },
       font: {
@@ -1142,8 +1142,8 @@ HtmlSvgEdu.Checkbox = class Checkbox extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -1550,8 +1550,8 @@ HtmlSvgEdu.RadioButton = class RadioButton extends HtmlSvgEdu.Component {
       label: {
         name: "label",
         info: {
-          en: "Label or text of the element (\\n or <br> for line break, <sub></sub> and <sup></sup> for subscript/superscript possible)",
-          de: "Bezeichner oder Text des Elements (\\n oder <br> für Zeilenwechsel, <sub></sub> und <sup></sup> für tiefgestellt/hochgestellt möglich)",
+          en: "Label or text of the element (<br> or backslash-n for a line break, <sub></sub> and <sup></sup> for subscript/superscript possible)",
+          de: "Bezeichner oder Text des Elements (<br> oder Backslash-n für Zeilenwechsel, <sub></sub> und <sup></sup> für tiefgestellt/hochgestellt möglich)",
         },
       },
       font: {
@@ -1606,8 +1606,8 @@ HtmlSvgEdu.RadioButton = class RadioButton extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -2172,8 +2172,8 @@ HtmlSvgEdu.NumericStepper = class NumericStepper extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -2574,8 +2574,8 @@ HtmlSvgEdu.Dropdown = class Dropdown extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -3059,8 +3059,8 @@ HtmlSvgEdu.ButtonSlider = class ButtonSlider extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -4057,8 +4057,8 @@ HtmlSvgEdu.MathForm = class MathForm extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -4375,8 +4375,8 @@ HtmlSvgEdu.Hyphenator = {
 HtmlSvgEdu.Text = class Text extends HtmlSvgEdu.Component {
   static serializationMap = {
     description: {
-      de: "Text-Element mit Formatierung. Bezugspunkt (x, y) ist die linke OBERE Ecke der Textbox – nicht die Grundlinie unten links wie in vielen Grafikprogrammen. Die Box hat 10 px Innenabstand: Der Text beginnt bei x + 10, eine einzelne Zeile liegt mittig bei y + 0,7 × Schriftgröße + 10. Bei Ausrichtung center ist x die Mitte, bei right die rechte Kante. Mit Textbox (setSize) beginnt die erste Zeile direkt an der Oberkante.",
-      en: "Text element with formatting. The reference point (x, y) is the TOP-left corner of the text box – not the bottom-left baseline used by many graphics programs. The box has 10 px padding: the text starts at x + 10, and a single line is centred at y + 0.7 × font size + 10. With alignment center, x is the middle; with right, the right edge. With a text box (setSize), the first line starts directly at the top edge.",
+      de: "Text-Element mit Formatierung. Bezugspunkt (x, y) ist die linke OBERE Ecke der Textbox, nicht die Grundlinie unten links wie in vielen Grafikprogrammen. Die Box hat 10 px Innenabstand: Der Text beginnt bei x + 10, eine einzelne Zeile liegt mittig bei y + 0,7 × Schriftgröße + 10. Bei Ausrichtung center ist x die Mitte, bei right die rechte Kante. Mit Textbox (setSize) beginnt die erste Zeile direkt an der Oberkante.",
+      en: "Text element with formatting. The reference point (x, y) is the TOP-left corner of the text box, not the bottom-left baseline used by many graphics programs. The box has 10 px padding: the text starts at x + 10, and a single line is centred at y + 0.7 × font size + 10. With alignment center, x is the middle; with right, the right edge. With a text box (setSize), the first line starts directly at the top edge.",
     },
     weblink: {
       de: "https://www.educational-animation.org",
@@ -4388,8 +4388,8 @@ HtmlSvgEdu.Text = class Text extends HtmlSvgEdu.Component {
       text: {
         name: "text",
         info: {
-          en: "Text content to display (\\n or <br> for line break; <b></b> bold, <i></i> italic, <sub></sub> subscript, <sup></sup> superscript, <span style=color:#c0392b></span> coloured – also combined and nested)",
-          de: "Anzuzeigender Textinhalt (\\n oder <br> für Zeilenwechsel; <b></b> fett, <i></i> kursiv, <sub></sub> tiefgestellt, <sup></sup> hochgestellt, <span style=color:#c0392b></span> farbig – auch kombiniert und verschachtelt)",
+          en: "Text content to display (<br> or backslash-n for a line break; <b></b> bold, <i></i> italic, <sub></sub> subscript, <sup></sup> superscript, <span style=color:#c0392b></span> coloured; also combined and nested)",
+          de: "Anzuzeigender Textinhalt (<br> oder Backslash-n für Zeilenwechsel; <b></b> fett, <i></i> kursiv, <sub></sub> tiefgestellt, <sup></sup> hochgestellt, <span style=color:#c0392b></span> farbig; auch kombiniert und verschachtelt)",
         },
       },
       font: {
@@ -4433,8 +4433,8 @@ HtmlSvgEdu.Text = class Text extends HtmlSvgEdu.Component {
       y: {
         name: "y",
         info: {
-          en: "TOP edge of the text box – not the baseline. Without a text box, a single line is centred at y + 0.7 × font size + 10",
-          de: "OBERKANTE der Textbox – nicht die Grundlinie. Ohne Textbox liegt eine einzelne Zeile mittig bei y + 0,7 × Schriftgröße + 10",
+          en: "TOP edge of the text box, not the baseline. Without a text box, a single line is centred at y + 0.7 × font size + 10",
+          de: "OBERKANTE der Textbox, nicht die Grundlinie. Ohne Textbox liegt eine einzelne Zeile mittig bei y + 0,7 × Schriftgröße + 10",
         },
         example: "y = 200",
       },
@@ -4467,8 +4467,8 @@ HtmlSvgEdu.Text = class Text extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -4532,8 +4532,8 @@ HtmlSvgEdu.Text = class Text extends HtmlSvgEdu.Component {
       setHyphenation: {
         name: "setHyphenation",
         info: {
-          en: "Switches automatic hyphenation on or off (only with a text box, see setSize). Language de or en (British); without it, the language of the page. Breaks follow the hyphenation patterns of the language, come after hyphens and at soft hyphens written as &shy; in the text – these take priority. Words under 5 letters are never split. Other languages: only hyphens and &shy;",
-          de: "Schaltet die automatische Silbentrennung ein oder aus (nur mit Textbox, siehe setSize). Sprache de oder en (britisch); ohne Angabe die Sprache der Seite. Getrennt wird nach den Trennmustern der Sprache, hinter Bindestrichen und an weichen Trennstrichen, die als &shy; im Text stehen – diese haben Vorrang. Wörter unter 5 Buchstaben bleiben ganz. Andere Sprachen: nur Bindestriche und &shy;",
+          en: "Switches automatic hyphenation on or off (only with a text box, see setSize). Language de or en (British); without it, the language of the page. Breaks follow the hyphenation patterns of the language, come after hyphens and at soft hyphens written as &shy; in the text; these take priority. Words under 5 letters are never split. Other languages: only hyphens and &shy;",
+          de: "Schaltet die automatische Silbentrennung ein oder aus (nur mit Textbox, siehe setSize). Sprache de oder en (britisch); ohne Angabe die Sprache der Seite. Getrennt wird nach den Trennmustern der Sprache, hinter Bindestrichen und an weichen Trennstrichen, die als &shy; im Text stehen; diese haben Vorrang. Wörter unter 5 Buchstaben bleiben ganz. Andere Sprachen: nur Bindestriche und &shy;",
         },
         example: 'setHyphenation(true, "de")',
       },
@@ -5552,8 +5552,8 @@ HtmlSvgEdu.ParameterTable = class ParameterTable extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -6250,8 +6250,8 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -6266,18 +6266,34 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       setTexture: {
         name: "setTexture",
         info: {
-          en: "Puts an image (texture) on an object of the 3D scene, e.g. straw, wood or brick. size = how many model units one image is wide, then it repeats (default 10). The image is tinted with the object colour – white shows it unchanged. Built-in: /3d-scene-editor/textures/stroh.jpg. An empty address removes the image. Optional fourth value \"cylinder\": once all the way round like a label (around the y axis, bottom to top; size is ignored) – for cans, batteries, bottles",
-          de: "Legt ein Bild (Textur) auf ein Objekt der 3D-Szene, z. B. Stroh, Holz oder Ziegel. size = so viele Modelleinheiten ist ein Bild breit, danach wiederholt es sich (Standard 10). Das Bild wird mit der Objektfarbe eingefärbt – Weiß zeigt es unverändert. Eingebaut: /3d-scene-editor/textures/stroh.jpg. Leere Adresse entfernt das Bild. Optionaler vierter Wert \"cylinder\": einmal rundherum wie ein Etikett (um die y-Achse, von unten bis oben; size gilt dann nicht) – für Dosen, Batterien, Flaschen",
+          en: "Puts an image (texture) on an object of the 3D scene, e.g. straw, wood or brick. size = how many model units one image is wide, then it repeats (default 10). The image is tinted with the object colour, white shows it unchanged. Built-in: /3d-scene-editor/textures/stroh.jpg. An empty address removes the image. Optional fourth value cylinder: once all the way round like a label (around the y axis, bottom to top; size is ignored), for cans, batteries, bottles",
+          de: "Legt ein Bild (Textur) auf ein Objekt der 3D-Szene, z. B. Stroh, Holz oder Ziegel. size = so viele Modelleinheiten ist ein Bild breit, danach wiederholt es sich (Standard 10). Das Bild wird mit der Objektfarbe eingefärbt, Weiß zeigt es unverändert. Eingebaut: /3d-scene-editor/textures/stroh.jpg. Leere Adresse entfernt das Bild. Optionaler vierter Wert cylinder: einmal rundherum wie ein Etikett (um die y-Achse, von unten bis oben; size gilt dann nicht), für Dosen, Batterien, Flaschen",
         },
         example: 'setTexture("Dach", "/3d-scene-editor/textures/stroh.jpg", 12)',
       },
       fadeTo: {
         name: "fadeTo",
         info: {
-          en: "Fades one or more objects (name or list of names) smoothly to an opacity from 0 to 1, in ms milliseconds (default 500). Hidden objects appear from 0; at 0 they are hidden at the end and get full opacity back – a later setVisible(name, true) shows them fully. Runs inside the scene: no Timer needed",
-          de: "Blendet ein oder mehrere Objekte (Name oder Liste von Namen) weich auf eine Deckkraft von 0 bis 1, in ms Millisekunden (Standard 500). Ausgeblendete Objekte erscheinen ab 0; bei 0 werden sie am Ende ausgeblendet und haben danach wieder volle Deckkraft – ein späteres setVisible(name, true) zeigt sie ganz. Läuft in der Szene: kein Timer nötig",
+          en: "Fades one or more objects (name or list of names) smoothly to an opacity from 0 to 1, in ms milliseconds (default 500). Hidden objects appear from 0; at 0 they are hidden at the end and get full opacity back, so a later setVisible(name, true) shows them fully. Runs inside the scene: no Timer needed",
+          de: "Blendet ein oder mehrere Objekte (Name oder Liste von Namen) weich auf eine Deckkraft von 0 bis 1, in ms Millisekunden (Standard 500). Ausgeblendete Objekte erscheinen ab 0; bei 0 werden sie am Ende ausgeblendet und haben danach wieder volle Deckkraft, ein späteres setVisible(name, true) zeigt sie ganz. Läuft in der Szene: kein Timer nötig",
         },
         example: 'fadeTo(["Gehaeuse", "Deckel"], 0, 600)',
+      },
+      setExplode: {
+        name: "setExplode",
+        info: {
+          en: "Exploded view: pulls the parts of the 3D scene apart, away from its centre. amount 0 = assembled, 1 = twice as far from the centre. Optional: ms for a smooth movement, then the axis x, y or z (only along this axis) or a list of names that stay where they are. View only, the positions do not change",
+          de: "Explosionsansicht: zieht die Teile der 3D-Szene auseinander, weg von ihrer Mitte. amount 0 = zusammengebaut, 1 = doppelt so weit von der Mitte. Optional: ms für eine weiche Bewegung, danach die Achse x, y oder z (nur entlang dieser Achse) oder eine Liste von Namen, die stehen bleiben. Nur Ansicht, die Positionen ändern sich nicht",
+        },
+        example: 'setExplode(0.6, 800)',
+      },
+      setSection: {
+        name: "setSection",
+        info: {
+          en: "Section view: cuts the 3D scene open across the axis x, y or z, like a technical drawing (cut faces hatched). position 0 to 1 = where along the scene (0.5 = middle); the side towards the positive axis is removed. An empty axis (empty text) switches the section off. Optional: ms for a smooth movement and options: flip true removes the other side, keep = list of names that stay whole (e.g. the rotor)",
+          de: "Schnittansicht: schneidet die 3D-Szene quer zur Achse x, y oder z auf wie in einer technischen Zeichnung (Schnittflächen schraffiert). position 0 bis 1 = wo in der Szene (0,5 = Mitte); weggenommen wird die Seite zur positiven Achse. Eine leere Achse (leerer Text) schaltet den Schnitt aus. Optional: ms für eine weiche Bewegung und Optionen: flip true nimmt die andere Seite weg, keep = Liste von Namen, die ganz bleiben (z. B. der Läufer)",
+        },
+        example: 'setSection("x", 0.5)',
       },
       setSceneSettings: {
         name: "setSceneSettings",
@@ -6290,10 +6306,10 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       setCamera: {
         name: "setCamera",
         info: {
-          en: "Controls the camera in the 3D scene",
-          de: "Steuert die Kamera in der 3D-Szene",
+          en: "Moves the camera of the 3D scene. position = where the camera stands, target = the point it looks at, each as a list of x, y and z. duration = length of a smooth flight in milliseconds (900 works well); without duration the camera jumps. If the user turns the view by hand, the flight stops",
+          de: "Bewegt die Kamera der 3D-Szene. position = wo die Kamera steht, target = der Punkt, auf den sie schaut, je als Liste aus x, y und z. duration = Dauer einer weichen Fahrt in Millisekunden (900 passt gut); ohne duration springt die Kamera. Dreht der Nutzer die Ansicht selbst, endet die Fahrt",
         },
-        example: 'setCamera({ position: { x: 0, y: 5, z: 10 } })',
+        example: 'setCamera({ position: [6, 4, 9], target: [0, 2, 0], duration: 900 })',
       },
       setMode: {
         name: "setMode",
@@ -6373,7 +6389,7 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
           en: "Registers a callback that fires once the 3D viewer is fully loaded and ready to receive commands.",
           de: "Registriert einen Callback, der ausgelöst wird, sobald der 3D-Viewer vollständig geladen und bereit ist, Befehle zu empfangen.",
         },
-        example: "onReady(() => { getSceneInfo(); })",
+        example: 'onReady(() => { myModel.setVisible("Deckel", false); })',
       },
       onObjectSelected: {
         name: "onObjectSelected",
@@ -6386,10 +6402,10 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       addMesh: {
         name: "addMesh",
         info: {
-          en: "Adds a mesh from an array of triangles (with per-face colors) as a single object to the 3D scene. Without shading it is drawn without light. shading smooth: lit, curves look smooth, edges sharper than smoothAngle (degrees, default 35) stay sharp. shading flat: lit, every face flat. gloss 0 to 100 sets its own shine. edges: auto, all, none",
-          de: "Fügt ein Mesh aus einem Array von Dreiecken (mit Farbe pro Fläche) als einzelnes Objekt zur 3D-Szene hinzu. Ohne shading wird es ohne Licht gezeichnet. shading smooth: beleuchtet, Rundungen wirken glatt, Kanten schärfer als smoothAngle (Grad, Standard 35) bleiben scharf. shading flat: beleuchtet, jede Fläche eben. gloss 0 bis 100 setzt einen eigenen Glanz. edges: auto, all, none",
+          en: "Adds a mesh from a list of triangles as a single object to the 3D scene. Each triangle has vertices (three points of x, y and z) and color. Without shading it is drawn without light. shading smooth: lit, curves look smooth, edges sharper than smoothAngle (degrees, default 35) stay sharp. shading flat: lit, every face flat. gloss 0 to 100 sets its own shine. edges: auto, all, none",
+          de: "Fügt ein Mesh aus einer Liste von Dreiecken als einzelnes Objekt zur 3D-Szene hinzu. Jedes Dreieck hat vertices (drei Punkte aus x, y und z) und color. Ohne shading wird es ohne Licht gezeichnet. shading smooth: beleuchtet, Rundungen wirken glatt, Kanten schärfer als smoothAngle (Grad, Standard 35) bleiben scharf. shading flat: beleuchtet, jede Fläche eben. gloss 0 bis 100 setzt einen eigenen Glanz. edges: auto, all, none",
         },
-        example: 'addMesh("Flügel", { triangles: [{vertices: [[0,0,0],[1,0,0],[0,1,0]], color: "#ff0000"}], shading: "smooth", edges: "auto" })',
+        example: 'addMesh("Flügel", { triangles: dreiecke, shading: "smooth", edges: "auto" })',
       },
       addSphere: {
         name: "addSphere",
@@ -6572,6 +6588,16 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
   _handleMessage(event) {
     const data = event.data;
     if (!data || data.type !== "sceneEditor") return;
+    // Modell aus einem früheren Lauf (iframe schon weg): still abmelden.
+    // Sonst meldete jedes alte Modell beim "ready" des neuen
+    // "Cannot read properties of null (reading 'postMessage')" (18.12.2026, Martin).
+    if (!this._element || !this._element.contentWindow) {
+      window.removeEventListener("message", this._boundMessageHandler);
+      HtmlSvgEdu.Model3D._instances.delete(this);
+      return;
+    }
+    // Nur Nachrichten des eigenen 3D-Fensters (mehrere Model3D auf einer Bühne)
+    if (event.source !== this._element.contentWindow) return;
     if (data.action === "needScene") {
       if ((this._localName !== null || this._blank) && this._element && event.source === this._element.contentWindow) {
         this._sendLocalScene();
@@ -7006,6 +7032,45 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
     this._postMessage({ action: "fadeTo", objects: list, opacity: op, duration: Math.max(0, Number(ms) || 0) });
   }
 
+  // Explosionsansicht (5.4.0): amount 0–1, ms Dauer, dritter Wert Achse ("x"|"y"|"z")
+  // oder Liste von Namen, die stehen bleiben, oder { axis, keep }
+  setExplode(amount, ms = 0, options) {
+    const v = Number(amount);
+    if (!isFinite(v)) return;
+    const msg = { action: "setExplode", value: Math.max(0, Math.min(2, v)), duration: Math.max(0, Number(ms) || 0) };
+    const o = HtmlSvgEdu.Model3D._viewOptions(options);
+    if (o.axis !== undefined) msg.axis = o.axis;
+    if (o.keep !== undefined) msg.keep = o.keep;
+    this._postMessage(msg);
+  }
+
+  // Schnittansicht (5.4.0): axis "x"|"y"|"z" ("" = aus), position 0–1, ms Dauer,
+  // options { flip, keep } (keep = Namen, die ganz bleiben)
+  setSection(axis, position = 0.5, ms = 0, options) {
+    const a = String(axis || "").toLowerCase();
+    const msg = { action: "setSection", axis: ["x", "y", "z"].includes(a) ? a : "" };
+    const p = Number(position);
+    if (isFinite(p)) msg.position = Math.max(0, Math.min(1, p));
+    msg.duration = Math.max(0, Number(ms) || 0);
+    const o = HtmlSvgEdu.Model3D._viewOptions(options);
+    if (o.flip !== undefined) msg.flip = !!o.flip;
+    if (o.keep !== undefined) msg.keep = o.keep;
+    this._postMessage(msg);
+  }
+
+  // Optionen für setExplode/setSection: Achse als Text, Namen als Liste oder Objekt
+  static _viewOptions(options) {
+    const out = {};
+    if (typeof options === "string") out.axis = options;
+    else if (Array.isArray(options)) out.keep = options.map(String);
+    else if (options && typeof options === "object") {
+      if (options.axis !== undefined) out.axis = String(options.axis);
+      if (options.flip !== undefined) out.flip = !!options.flip;
+      if (options.keep !== undefined) out.keep = (Array.isArray(options.keep) ? options.keep : [options.keep]).map(String);
+    }
+    return out;
+  }
+
   setCamera(cameraData) {
     this._postMessage({ action: "setCamera", ...cameraData });
   }
@@ -7250,8 +7315,8 @@ HtmlSvgEdu.HtmlRectangle = class HtmlRectangle extends HtmlSvgEdu.Component {
       setTooltip: {
         name: "setTooltip",
         info: {
-          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (\\n or <br> for line break)",
-          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (\\n oder <br> für Zeilenwechsel)",
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
         },
         example: 'setTooltip("Startet die Animation")',
       },
@@ -8015,8 +8080,8 @@ HtmlSvgEdu.SimpleMP3 = class SimpleMP3 extends HtmlSvgEdu.Component {
 
   static serializationMap = {
     description: {
-      de: "Ton (MP3) als Objekt – Geräusche und kurze Klänge für Animationen und Spiele",
-      en: "Sound (MP3) as object – noises and short sounds for animations and games",
+      de: "Ton (MP3) als Objekt: Geräusche und kurze Klänge für Animationen und Spiele",
+      en: "Sound (MP3) as object: noises and short sounds for animations and games",
     },
     weblink: {
       de: "https://www.educational-animation.org",
@@ -8052,8 +8117,8 @@ HtmlSvgEdu.SimpleMP3 = class SimpleMP3 extends HtmlSvgEdu.Component {
       muted: {
         name: "muted",
         info: {
-          en: "Mute the sound (true/false) – the sound keeps running silently",
-          de: "Ton stummschalten (true/false) – der Ton läuft lautlos weiter",
+          en: "Mute the sound (true/false); the sound keeps running silently",
+          de: "Ton stummschalten (true/false); der Ton läuft lautlos weiter",
         },
         example: "muted = true",
       },
@@ -8079,16 +8144,16 @@ HtmlSvgEdu.SimpleMP3 = class SimpleMP3 extends HtmlSvgEdu.Component {
         name: "play",
         example: "play()",
         info: {
-          en: "Plays the sound – after pause() it continues where it stopped. Browsers only play sound after the first click or key press on the page",
-          de: "Spielt den Ton ab – nach pause() geht es an derselben Stelle weiter. Browser spielen Ton erst nach dem ersten Klick oder Tastendruck auf der Seite",
+          en: "Plays the sound; after pause() it continues where it stopped. Browsers only play sound after the first click or key press on the page",
+          de: "Spielt den Ton ab; nach pause() geht es an derselben Stelle weiter. Browser spielen Ton erst nach dem ersten Klick oder Tastendruck auf der Seite",
         },
       },
       restart: {
         name: "restart",
         example: "restart()",
         info: {
-          en: "Plays the sound from the beginning, even if it is still playing – good for game sounds",
-          de: "Spielt den Ton von vorn, auch wenn er gerade läuft – gut für Spielgeräusche",
+          en: "Plays the sound from the beginning, even if it is still playing. Good for game sounds",
+          de: "Spielt den Ton von vorn, auch wenn er gerade läuft. Gut für Spielgeräusche",
         },
       },
       pause: {

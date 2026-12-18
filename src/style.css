@@ -2060,3 +2060,11 @@ body[data-theme="dark"] {
 #filebar > * {
   margin: 0 !important;
 }
+
+/* Handy hochkant (18.12.2026, Martin): Kopf- und Fußleiste brechen um, die Höhe wächst mit;
+   sonst verdeckt die Kopfleiste die Zeichenleiste und die Fußleiste ragt aus dem Bild. */
+@media (max-width: 768px), (orientation: portrait) and (max-width: 1024px) {
+  .header { height: auto; min-height: 40px; flex-wrap: wrap; }
+  .actions { height: auto; flex-wrap: wrap; }
+  .content-container { padding-bottom: 96px; }
+}
