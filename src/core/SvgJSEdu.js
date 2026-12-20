@@ -10469,8 +10469,8 @@ SvgJSEdu.Plot = class Plot extends SvgJSElement {
       width: {
         name: "width",
         info: {
-          en: "Width of the chart area in pixels (the arrow and the axis title are drawn to the right of it)",
-          de: "Breite der Diagrammfläche in Pixeln (Pfeil und Achsentitel stehen rechts daneben)",
+          en: "Width of the chart area in pixels (the arrow is drawn to the right of it, the axis title below the arrow, under the numbers)",
+          de: "Breite der Diagrammfläche in Pixeln (rechts daneben der Pfeil, der Achsentitel darunter, unter den Zahlen)",
         },
       },
       height: {
@@ -10596,8 +10596,8 @@ SvgJSEdu.Plot = class Plot extends SvgJSElement {
       setAxisLabels: {
         example: 'setAxisLabels("<i>t</i> in s", "<i>s</i> in m")',
         info: {
-          en: "Sets the axis titles next to the arrowheads (supports <b>, <i>, <sub> and <sup>)",
-          de: "Setzt die Achsentitel neben den Pfeilspitzen (unterstützt <b>, <i>, <sub> und <sup>)",
+          en: "Sets the axis titles: x axis below the arrowhead under the numbers, right-aligned; y axis next to the arrowhead (supports <b>, <i>, <sub> and <sup>)",
+          de: "Setzt die Achsentitel: x-Achse unter der Pfeilspitze unter den Zahlen, rechtsbündig; y-Achse neben der Pfeilspitze (unterstützt <b>, <i>, <sub> und <sup>)",
         },
       },
       setColor: {
@@ -10850,7 +10850,8 @@ SvgJSEdu.Plot = class Plot extends SvgJSElement {
     const ax = this._axisX();
     const fs = this._fontSize;
     const color = colorToHex(this._color);
-    const ext = this._arrows ? 14 : 0;
+    // Achsen ragen 15 px über die Fläche, dann folgt die 14 px lange Spitze (5.5.0)
+    const ext = this._arrows ? 27 : 0;
     const stroke = { color: color, width: this._axisThickness, linecap: "butt" };
 
     const xTicks = this._tickValues(this._xMin, this._xMax, this._xStep);
@@ -10877,8 +10878,8 @@ SvgJSEdu.Plot = class Plot extends SvgJSElement {
       .fill("none")
       .stroke(stroke);
     if (this._arrows) {
-      const L = 12;
-      const B = 4.5;
+      const L = 14;
+      const B = 4;
       this._axisLayer
         .path(
           `M ${w + ext + 2},${ay} L ${w + ext + 2 - L},${ay - B} L ${w + ext + 2 - L},${ay + B} Z ` +
@@ -10916,9 +10917,10 @@ SvgJSEdu.Plot = class Plot extends SvgJSElement {
     }
     if (d) this._axisLayer.path(d.trim()).fill("none").stroke(stroke);
 
-    // Achsentitel neben den Pfeilspitzen
+    // Achsentitel: x unter der Pfeilspitze (unter den Zahlen, rechtsbündig), y neben der Pfeilspitze (5.5.0)
     if (this._xLabel !== "") {
-      this._text(this._axisLayer, this._xLabel, w + ext + 10, ay + fs * 0.35, "start");
+      const below = xTicks.length > 0 ? fs * 1.3 : 0;   // ohne Zahlen direkt unter den Pfeil
+      this._text(this._axisLayer, this._xLabel, w + ext + 2, ay + tickLen + 3 + fs * 0.85 + below, "end");
     }
     if (this._yLabel !== "") {
       this._text(this._axisLayer, this._yLabel, ax + 12, -ext + fs * 0.35, "start");

@@ -306,7 +306,7 @@ Methoden:
 
 ### Plot – Diagramm mit Wertebereich: zeichnet Achsen mit Pfeilen, Striche mit Zahlen, Gitter, Funktionen, Messkurven und wandernde Punkte. Die Kurven werden in Werten angegeben, nicht in Pixeln
 `let myPlot = new Plot(100, 100, 600, 400, 0, 10, -5, 5);`
-Parameter: x (X-Koordinate der linken oberen Ecke der Diagrammfläche in Pixeln); y (Y-Koordinate der linken oberen Ecke der Diagrammfläche in Pixeln); width (Breite der Diagrammfläche in Pixeln (Pfeil und Achsentitel stehen rechts daneben)); height (Höhe der Diagrammfläche in Pixeln (Pfeil und Achsentitel stehen darüber)); xMin (Kleinster Wert auf der waagerechten Achse); xMax (Größter Wert auf der waagerechten Achse); yMin (Kleinster Wert auf der senkrechten Achse); yMax (Größter Wert auf der senkrechten Achse)
+Parameter: x (X-Koordinate der linken oberen Ecke der Diagrammfläche in Pixeln); y (Y-Koordinate der linken oberen Ecke der Diagrammfläche in Pixeln); width (Breite der Diagrammfläche in Pixeln (rechts daneben der Pfeil, der Achsentitel darunter, unter den Zahlen)); height (Höhe der Diagrammfläche in Pixeln (Pfeil und Achsentitel stehen darüber)); xMin (Kleinster Wert auf der waagerechten Achse); xMax (Größter Wert auf der waagerechten Achse); yMin (Kleinster Wert auf der senkrechten Achse); yMax (Größter Wert auf der senkrechten Achse)
 Eigenschaften: x; y; visible; alpha
 Methoden:
 - `obj.addFunction(x => Math.sin(x), 0xc0392b, 3)` – Zeichnet eine Funktion y = f(x) über den ganzen Bereich und gibt die Kurve zurück. Verwendet die Funktion eine Variable (zum Beispiel von einem Regler), danach update() aufrufen
@@ -316,7 +316,7 @@ Methoden:
 - `obj.setRange(0, 20, -10, 10)` – Ändert den Wertebereich (xMin, xMax, yMin, yMax). Achsen, Striche, Kurven und Punkte passen sich an
 - `obj.setTicks(1, 2)` – Zeichnet Striche mit Zahlen im Abstand xStep und yStep. 0 oder null schaltet die Striche einer Achse aus. Zahlen in deutschen Animationen mit Dezimalkomma
 - `obj.setGrid(true, 0xdddddd)` – Zeigt oder verbirgt Gitterlinien an den Strichen. Optional mit Farbe
-- `obj.setAxisLabels("<i>t</i> in s", "<i>s</i> in m")` – Setzt die Achsentitel neben den Pfeilspitzen (unterstützt <b>, <i>, <sub> und <sup>)
+- `obj.setAxisLabels("<i>t</i> in s", "<i>s</i> in m")` – Setzt die Achsentitel: x-Achse unter der Pfeilspitze unter den Zahlen, rechtsbündig; y-Achse neben der Pfeilspitze (unterstützt <b>, <i>, <sub> und <sup>)
 - `obj.setColor(0x444444)` – Farbe der Achsen und Striche
 - `obj.setTextColor(0x444444)` – Farbe der Zahlen und Achsentitel
 - `obj.setFont("Arial", 18)` – Schriftart und -größe der Zahlen und Achsentitel

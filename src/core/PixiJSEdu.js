@@ -10797,8 +10797,8 @@ PixiJSEdu.Plot = class Plot extends PixiJSElement {
       width: {
         name: "width",
         info: {
-          en: "Width of the chart area in pixels (the arrow and the axis title are drawn to the right of it)",
-          de: "Breite der Diagrammfläche in Pixeln (Pfeil und Achsentitel stehen rechts daneben)",
+          en: "Width of the chart area in pixels (the arrow is drawn to the right of it, the axis title below the arrow, under the numbers)",
+          de: "Breite der Diagrammfläche in Pixeln (rechts daneben der Pfeil, der Achsentitel darunter, unter den Zahlen)",
         },
       },
       height: {
@@ -10924,8 +10924,8 @@ PixiJSEdu.Plot = class Plot extends PixiJSElement {
       setAxisLabels: {
         example: 'setAxisLabels("<i>t</i> in s", "<i>s</i> in m")',
         info: {
-          en: "Sets the axis titles next to the arrowheads (supports <b>, <i>, <sub> and <sup>)",
-          de: "Setzt die Achsentitel neben den Pfeilspitzen (unterstützt <b>, <i>, <sub> und <sup>)",
+          en: "Sets the axis titles: x axis below the arrowhead under the numbers, right-aligned; y axis next to the arrowhead (supports <b>, <i>, <sub> and <sup>)",
+          de: "Setzt die Achsentitel: x-Achse unter der Pfeilspitze unter den Zahlen, rechtsbündig; y-Achse neben der Pfeilspitze (unterstützt <b>, <i>, <sub> und <sup>)",
         },
       },
       setColor: {
@@ -11178,7 +11178,8 @@ PixiJSEdu.Plot = class Plot extends PixiJSElement {
     const ay = this._axisY();
     const ax = this._axisX();
     const fs = this._fontSize;
-    const ext = this._arrows ? 14 : 0;
+    // Achsen ragen 15 px über die Fläche, dann folgt die 14 px lange Spitze (5.5.0)
+    const ext = this._arrows ? 27 : 0;
     const lw = pixiEffectiveStrokeWidth(this, this._axisThickness);
     const xTicks = this._tickValues(this._xMin, this._xMax, this._xStep);
     const yTicks = this._tickValues(this._yMin, this._yMax, this._yStep);
@@ -11208,8 +11209,8 @@ PixiJSEdu.Plot = class Plot extends PixiJSElement {
     });
     g.stroke({ width: lw, color: this._color, cap: "butt" });
     if (this._arrows) {
-      const L = 12;
-      const B = 4.5;
+      const L = 14;
+      const B = 4;
       g.poly([w + ext + 2, ay, w + ext + 2 - L, ay - B, w + ext + 2 - L, ay + B]).fill(this._color);
       g.poly([ax, -ext - 2, ax - B, -ext - 2 + L, ax + B, -ext - 2 + L]).fill(this._color);
     }
@@ -11233,7 +11234,9 @@ PixiJSEdu.Plot = class Plot extends PixiJSElement {
     if (origin0 && (this._xStep || this._yStep)) {
       this._text("0", ax - tickLen - 2, ay + tickLen + 3 + fs * 0.85, "end");
     }
-    if (this._xLabel !== "") this._text(this._xLabel, w + ext + 10, ay + fs * 0.35, "start");
+    // Achsentitel: x unter der Pfeilspitze (unter den Zahlen, rechtsbündig), y neben der Pfeilspitze (5.5.0)
+    const below = xTicks.length > 0 ? fs * 1.3 : 0;   // ohne Zahlen direkt unter den Pfeil
+    if (this._xLabel !== "") this._text(this._xLabel, w + ext + 2, ay + tickLen + 3 + fs * 0.85 + below, "end");
     if (this._yLabel !== "") this._text(this._yLabel, ax + 12, -ext + fs * 0.35, "start");
 
     this._maskGraphics.clear();

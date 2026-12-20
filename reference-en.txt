@@ -306,7 +306,7 @@ Methods:
 
 ### Plot – Chart with a value range: draws axes with arrows, ticks with numbers, a grid, functions, measured curves and moving points. Curves are given in values, not in pixels
 `let myPlot = new Plot(100, 100, 600, 400, 0, 10, -5, 5);`
-Parameters: x (X coordinate of the top left corner of the chart area in pixels); y (Y coordinate of the top left corner of the chart area in pixels); width (Width of the chart area in pixels (the arrow and the axis title are drawn to the right of it)); height (Height of the chart area in pixels (the arrow and the axis title are drawn above it)); xMin (Smallest value on the horizontal axis); xMax (Largest value on the horizontal axis); yMin (Smallest value on the vertical axis); yMax (Largest value on the vertical axis)
+Parameters: x (X coordinate of the top left corner of the chart area in pixels); y (Y coordinate of the top left corner of the chart area in pixels); width (Width of the chart area in pixels (the arrow is drawn to the right of it, the axis title below the arrow, under the numbers)); height (Height of the chart area in pixels (the arrow and the axis title are drawn above it)); xMin (Smallest value on the horizontal axis); xMax (Largest value on the horizontal axis); yMin (Smallest value on the vertical axis); yMax (Largest value on the vertical axis)
 Properties: x; y; visible; alpha
 Methods:
 - `obj.addFunction(x => Math.sin(x), 0xc0392b, 3)` – Draws a function y = f(x) over the whole range and returns the curve. If the function uses a variable (for example from a slider), call update() after changing it
@@ -316,7 +316,7 @@ Methods:
 - `obj.setRange(0, 20, -10, 10)` – Changes the value range (xMin, xMax, yMin, yMax). Axes, ticks, curves and points follow
 - `obj.setTicks(1, 2)` – Draws ticks with numbers every xStep and yStep. 0 or null switches the ticks of an axis off. Numbers use a decimal comma in German animations
 - `obj.setGrid(true, 0xdddddd)` – Shows or hides grid lines at the ticks. Optional colour
-- `obj.setAxisLabels("<i>t</i> in s", "<i>s</i> in m")` – Sets the axis titles next to the arrowheads (supports <b>, <i>, <sub> and <sup>)
+- `obj.setAxisLabels("<i>t</i> in s", "<i>s</i> in m")` – Sets the axis titles: x axis below the arrowhead under the numbers, right-aligned; y axis next to the arrowhead (supports <b>, <i>, <sub> and <sup>)
 - `obj.setColor(0x444444)` – Colour of the axes and ticks
 - `obj.setTextColor(0x444444)` – Colour of the numbers and axis titles
 - `obj.setFont("Arial", 18)` – Font family and size of the numbers and axis titles
