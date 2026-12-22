@@ -80,7 +80,7 @@ function getActiveRendererType() {
 // Klassen ab 3.27.0 werden nur nach "new" ersetzt ("new Spring(" →
 // "new SvgJSEdu.Spring("). So bleiben Kommentare wie "// Spring (gedämpft)" in
 // älteren Animationen unberührt und ihre Exporte byte-gleich.
-const REPLACER_NEW_ONLY = ["Plot", "Spring", "Arc", "PlayButton"];
+const REPLACER_NEW_ONLY = ["Plot", "Spring", "Arc", "PlayButton", "TextInput"];
 
 function replaceAfterNew(code, word, ns) {
   const regex = new RegExp(`(\\bnew\\s+)(${word})\\b(?=\\s*\\()`, "g");

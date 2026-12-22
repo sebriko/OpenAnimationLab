@@ -190,6 +190,7 @@ class I18nManager {
       draw_item_radio: { en: "Option (one of several)", de: "Option (eine von mehreren)" },
       draw_item_stepper: { en: "Number field with + / −", de: "Zahlenfeld mit + / −" },
       draw_item_dropdown: { en: "Drop-down list", de: "Auswahlliste" },
+      draw_item_input: { en: "Input field for text", de: "Eingabefeld für Text" },
       draw_item_png: { en: "Photo or picture (PNG, JPG …)", de: "Foto oder Bild (PNG, JPG …)" },
       draw_item_svg: { en: "Vector graphic (SVG)", de: "Vektorgrafik (SVG)" },
       draw_hint_click: { en: "click on the stage: it is placed there", de: "auf die Bühne klicken: dort einsetzen" },

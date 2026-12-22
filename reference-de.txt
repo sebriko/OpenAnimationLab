@@ -1,6 +1,6 @@
 # Open Animation Lab – Kurzreferenz für KI-Assistenten
 
-Version 5.4.1
+Version 5.7.0
 
 Alle Befehle des Open Animation Lab (OAL) in Kurzform. Das OAL ist ein kostenloser JavaScript-Editor im Browser: https://www.educational-animation.org/oal/ – ausführliche Referenz: https://www.educational-animation.org/de/referenz-fuer-den-editor/
 
@@ -10,7 +10,7 @@ Benutze nur Befehle, die hier stehen. Klassen werden ohne Namensraum geschrieben
 
 - Jede Animation beginnt mit `let board = new Board(1280, 720);`. Koordinaten in Pixeln, (0 | 0) ist oben links, y wächst nach unten. Winkel in Grad, positive Drehung im Uhrzeigersinn.
 - Bezugspunkte: Rectangle = Ecke oben links; Circle, Ellipse, Polygon, Arc = Mitte; Line, Arrow, LinePath = die angegebenen Punkte.
-- Grafiken liegen in der Reihenfolge übereinander, in der sie erzeugt werden. Bedienelemente (Text, Button, ButtonSlider, Checkbox, RadioButton, NumericStepper, Dropdown, MathForm, ParameterTable, Model3D, HtmlRectangle, PlayButton) liegen immer über allen Grafiken, lassen sich nicht drehen und nicht in eine Group packen.
+- Grafiken liegen in der Reihenfolge übereinander, in der sie erzeugt werden. Bedienelemente (Text, Button, ButtonSlider, Checkbox, RadioButton, NumericStepper, TextInput, Dropdown, MathForm, ParameterTable, Model3D, HtmlRectangle, PlayButton) liegen immer über allen Grafiken, lassen sich nicht drehen und nicht in eine Group packen.
 - Text: (x, y) ist die linke obere Ecke eines Kastens mit 10 px Innenabstand. Formatierung: <b>, <i>, <sub>, <sup>, Farbe mit <span style="color:#c0392b">…</span>. Zeilenwechsel mit \n oder <br>.
 - Keine Backslashes außer \n (sie werden vor dem Ausführen verdoppelt). Umlaute und Sonderzeichen direkt schreiben. In MathForm (LaTeX) nur ein Backslash.
 - Gesperrt, auch als Namen: window, document, fetch, eval, globalThis. Eigene Namen nie wie Klassen (Line, Text, Group, Timer …).
@@ -443,6 +443,28 @@ Methoden:
 - `obj.setDecimalSeparator(",")` – Setzt das Dezimaltrennzeichen: Punkt oder Komma. Ohne Angabe: Komma in deutschen, Punkt in englischen Animationen
 - `obj.onChange(handleChange)` – Fügt einen Event-Listener für Wertänderungen hinzu
 
+### TextInput – Eingabefeld für Text oder Programmcode, einzeilig oder mehrzeilig
+`let myInput = new TextInput("", 300);`
+Parameter: text (Text am Anfang); width (Breite des Elements in Pixeln); height (Höhe in Pixeln. Ohne Höhe hat das Feld eine Zeile, mit größerer Höhe mehrere Zeilen); font (Schriftart des Textes); fontSize (Schriftgröße in Pixeln)
+Eigenschaften: x; y; visible; value (Der Text im Feld. Setzen ruft onChange nicht auf)
+Methoden:
+- `obj.setValue("Hallo")` – Setzt den Text (ruft onChange nicht auf)
+- `obj.getValue()` – Gibt den Text im Feld zurück
+- `obj.getLines()` – Gibt die Zeilen des Textes als Liste zurück
+- `obj.getCursorLine()` – Gibt die Nummer der Zeile mit der Schreibmarke zurück, gezählt ab 1
+- `obj.onChange(e => console.log(e.value))` – Ruft die Funktion bei jeder Änderung durch Tippen auf. Der neue Text ist e.value
+- `obj.onEnter(e => console.log(e.value))` – Ruft die Funktion auf, wenn Enter gedrückt wird. Im mehrzeiligen Feld: Strg und Enter. Der Text ist e.value
+- `obj.setCodeMode(true)` – Feld für Programmcode: Festbreitenschrift, Zeilennummern, keine Rechtschreibprüfung, kein Zeilenumbruch, Tab-Taste rückt ein. Esc verlässt das Feld
+- `obj.setLineNumbers(true)` – Zeigt oder verbirgt Zeilennummern am linken Rand (mehrzeilige Felder)
+- `obj.markLine(3, 0xfff1cc)` – Hinterlegt eine Zeile farbig, gezählt ab 1, etwa die laufende Programmzeile oder eine Zeile mit Fehler. Ohne Farbe: hellgelb
+- `obj.clearMarks()` – Entfernt alle farbigen Zeilen
+- `obj.setPlaceholder("Dein Programm")` – Grauer Hinweistext, der erscheint, solange das Feld leer ist
+- `obj.setReadOnly(true)` – true: Der Text lässt sich lesen und markieren, aber nicht ändern
+- `obj.setMaxLength(200)` – Höchstzahl der Zeichen
+- `obj.setSize(400, 300)` – Setzt Breite und Höhe in Pixeln
+- `obj.setFont("Courier New")`, `obj.setFontSize(20)`, `obj.setTextColor(0x1d2733)`, `obj.setBackgroundColor(0xffffff)`, `obj.focus()`
+Tasten im Feld gehen nicht an board.onKeyDown. Zeilen im Text am besten mit getLines() trennen.
+
 ### Dropdown – Dropdown-Menü für die Auswahl aus einer Liste von Optionen
 `let myDropdown = new Dropdown(["Option 1", "Option 2"], 200, 40);`
 Parameter: options (Array von Optionen, die im Dropdown angezeigt werden); width (Breite des Elements in Pixeln); height (Höhe des Elements in Pixeln); font (Schriftart des Textes); fontSize (Schriftgröße in Pixeln)
@@ -502,6 +524,7 @@ Methoden:
 - `obj.setExplode(0.8, 600, "y")` – Dritter Wert: nur entlang einer Achse ("x", "y", "z") oder eine Liste von Namen, die stehen bleiben, z. B. `["Gehaeuse"]`
 - `obj.setSection("x", 0.5)` – Schnittansicht: schneidet die Szene quer zur Achse x, y oder z auf, Schnittflächen schraffiert wie in einer technischen Zeichnung. 0,5 = Mitte der Szene; weggenommen wird die Seite zur positiven Achse. `setSection("")` schaltet aus. Angeklickt werden nur sichtbare Teile
 - `obj.setSection("z", 0.4, 600, { flip: true, keep: ["Rotor"] })` – Dritter Wert Dauer in ms, vierter Optionen: flip nimmt die andere Seite weg, keep = Namen, die ganz bleiben (z. B. Läufer, Welle). Schnittflächen gelingen bei geschlossenen Körpern
+- `obj.setBehindGraphics(true)` – Legt das 3D-Fenster unter die Grafiken: Plot, Rectangle, Linien und Texte erscheinen über der 3D-Szene, z. B. ein halbtransparentes Bedienfeld über einem Model3D in voller Bühnengröße. Gedreht und angeklickt wird die 3D-Szene überall dort, wo keine Grafik liegt. Der Bühnenhintergrund wird dafür durchsichtig. `setBehindGraphics(false)` legt das Fenster wieder nach oben
 - `obj.setSceneSettings({ lighting: "studio", edgeColor: "#999999", edgeThickness: 1.5 })` – Ändert das Aussehen der 3D-Szene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 bis 100), lighting (classic oder studio: Licht von oben und vorn, mehr Tiefe), backgroundColor, clickableHighlightColor. Nur die angegebenen Werte ändern sich. Nützlich für die Blanko-Szene
 - `obj.setCamera({ position: [6, 4, 9], target: [0, 2, 0], duration: 900 })` – Bewegt die Kamera: position = wo sie steht, target = wohin sie schaut, je als Liste [x, y, z] (die Schreibweise { x, y, z } wirkt nicht). duration = weiche Fahrt in ms; ohne duration springt sie
 - `obj.setMode("wireframe")` – Setzt den Viewer-Modus

@@ -1,6 +1,6 @@
 # Open Animation Lab – quick reference for AI assistants
 
-Version 5.4.1
+Version 5.7.0
 
 All commands of the Open Animation Lab (OAL) in short form. The OAL is a free JavaScript editor in the browser: https://www.educational-animation.org/oal/ – full reference: https://www.educational-animation.org/en/editor-reference/
 
@@ -10,7 +10,7 @@ Only use commands listed here. Classes are written without a namespace: new Rect
 
 - Every animation starts with `let board = new Board(1280, 720);`. Coordinates in pixels, (0 | 0) is top left, y grows downwards. Angles in degrees, positive rotation is clockwise.
 - Reference points: Rectangle = top-left corner; Circle, Ellipse, Polygon, Arc = centre; Line, Arrow, LinePath = the given points.
-- Graphics stack in the order they are created. UI components (Text, Button, ButtonSlider, Checkbox, RadioButton, NumericStepper, Dropdown, MathForm, ParameterTable, Model3D, HtmlRectangle, PlayButton) always lie above all graphics, cannot be rotated and cannot be put into a Group.
+- Graphics stack in the order they are created. UI components (Text, Button, ButtonSlider, Checkbox, RadioButton, NumericStepper, TextInput, Dropdown, MathForm, ParameterTable, Model3D, HtmlRectangle, PlayButton) always lie above all graphics, cannot be rotated and cannot be put into a Group.
 - Text: (x, y) is the top-left corner of a box with 10 px padding. Formatting: <b>, <i>, <sub>, <sup>, colour with <span style="color:#c0392b">…</span>. Line break with \n or <br>.
 - No backslashes except \n (they are doubled before the code runs). Write special characters directly. In MathForm (LaTeX) use a single backslash.
 - Blocked, also as names: window, document, fetch, eval, globalThis. Never name your own variables like classes (Line, Text, Group, Timer …).
@@ -443,6 +443,28 @@ Methods:
 - `obj.setDecimalSeparator(",")` – Sets the decimal separator: point or comma. Default: comma in German, point in English animations
 - `obj.onChange(handleChange)` – Adds an event listener for value changes
 
+### TextInput – Input field for text or program code, single line or multi-line
+`let myInput = new TextInput("", 300);`
+Parameters: text (Text at the start); width (Width of the element in pixels); height (Height in pixels. Without a height the field has one line, with a larger height it has several lines); font (Font family of the text); fontSize (Font size in pixels)
+Properties: x; y; visible; value (The text in the field. Setting it does not call onChange)
+Methods:
+- `obj.setValue("Hello")` – Sets the text (does not call onChange)
+- `obj.getValue()` – Returns the text in the field
+- `obj.getLines()` – Returns the lines of the text as a list
+- `obj.getCursorLine()` – Returns the number of the line with the text cursor, counted from 1
+- `obj.onChange(e => console.log(e.value))` – Calls the function on every change by typing. The new text is e.value
+- `obj.onEnter(e => console.log(e.value))` – Calls the function when Enter is pressed. In a field with several lines: Ctrl and Enter. The text is e.value
+- `obj.setCodeMode(true)` – Field for program code: fixed-width font, line numbers, no spell check, no line wrap, Tab key indents. Esc leaves the field
+- `obj.setLineNumbers(true)` – Shows or hides line numbers on the left (fields with several lines)
+- `obj.markLine(3, 0xfff1cc)` – Gives a line a coloured background, counted from 1, for example the line being run or a line with an error. Without a colour: light yellow
+- `obj.clearMarks()` – Removes all coloured line backgrounds
+- `obj.setPlaceholder("Type your program here")` – Grey hint text that is shown while the field is empty
+- `obj.setReadOnly(true)` – true: the text can be read and selected but not changed
+- `obj.setMaxLength(200)` – Largest number of characters
+- `obj.setSize(400, 300)` – Sets width and height in pixels
+- `obj.setFont("Courier New")`, `obj.setFontSize(20)`, `obj.setTextColor(0x1d2733)`, `obj.setBackgroundColor(0xffffff)`, `obj.focus()`
+Keys typed in the field do not reach board.onKeyDown. Split the text into lines with getLines().
+
 ### Dropdown – Dropdown menu for selecting from a list of options
 `let myDropdown = new Dropdown(["Option 1", "Option 2"], 200, 40);`
 Parameters: options (Array of options to display in the dropdown); width (Width of the element in pixels); height (Height of the element in pixels); font (Font family of the text); fontSize (Font size in pixels)
@@ -502,6 +524,7 @@ Methods:
 - `obj.setExplode(0.8, 600, "y")` – Third value: only along one axis ("x", "y", "z") or a list of names that stay where they are, e.g. `["Housing"]`
 - `obj.setSection("x", 0.5)` – Section view: cuts the scene open across the x, y or z axis, cut faces hatched like a technical drawing. 0.5 = middle of the scene; the side towards the positive axis is removed. `setSection("")` switches it off. Only visible parts can be clicked
 - `obj.setSection("z", 0.4, 600, { flip: true, keep: ["Rotor"] })` – Third value duration in ms, fourth options: flip removes the other side, keep = names that stay whole (e.g. rotor, shaft). Cut faces work best with closed bodies
+- `obj.setBehindGraphics(true)` – Puts the 3D window below the graphics: Plot, Rectangle, lines and texts appear above the 3D scene, e.g. a semi-transparent control panel over a full-stage Model3D. The 3D scene can be rotated and clicked wherever no graphic lies on top. The stage background becomes transparent for this. `setBehindGraphics(false)` puts the window back on top
 - `obj.setSceneSettings({ lighting: "studio", edgeColor: "#999999", edgeThickness: 1.5 })` – Changes the look of the 3D scene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 to 100), lighting (classic or studio: light from above and in front, more depth), backgroundColor, clickableHighlightColor. Only the values given change. Useful for the blank scene
 - `obj.setCamera({ position: [6, 4, 9], target: [0, 2, 0], duration: 900 })` – Moves the camera: position = where it stands, target = where it looks, each as a list [x, y, z] (the form { x, y, z } has no effect). duration = smooth flight in ms; without duration it jumps
 - `obj.setMode("wireframe")` – Sets the viewer mode

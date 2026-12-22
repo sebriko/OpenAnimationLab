@@ -86,6 +86,12 @@ HtmlSvgEdu.Component = class Component {
       container.style.transform = "scale(" + scaleValue + ")";
       container.style.transformOrigin = "top left";
     }
+    // Ebene unter der Grafik für Model3D.setBehindGraphics (5.6.0)
+    const under = document.getElementById("oal-model3d-underlay");
+    if (under) {
+      under.style.transform = "scale(" + scaleValue + ")";
+      under.style.transformOrigin = "top left";
+    }
   }
   _createElement(type) {
     const element = document.createElement(type);
@@ -2485,6 +2491,530 @@ HtmlSvgEdu.NumericStepper = class NumericStepper extends HtmlSvgEdu.Component {
     if (super.destroy) {
       super.destroy();
     }
+  }
+};
+// 5.7.0: Eingabefeld für Text und Code (Wunsch Sebastian: CNC-Spiel, in dem man kleine Programme schreibt).
+// Einzeilig (ohne Höhe) oder mehrzeilig (mit Höhe). Code-Modus: Festbreitenschrift, Zeilennummern,
+// keine Rechtschreibprüfung, Tab rückt ein. markLine() hinterlegt Zeilen farbig (z. B. die laufende
+// Programmzeile). Tasten im Feld gehen nicht an board.onKeyDown – sonst steuert Tippen die Animation.
+HtmlSvgEdu.TextInput = class TextInput extends HtmlSvgEdu.Component {
+  static serializationMap = {
+    description: {
+      de: "Eingabefeld für Text oder Programmcode, einzeilig oder mehrzeilig",
+      en: "Input field for text or program code, single line or multi-line",
+    },
+    weblink: {
+      de: "https://www.educational-animation.org",
+      en: "https://www.educational-animation.org",
+    },
+    example: 'let myInput = new TextInput("", 300);',
+    constructor: {
+      text: {
+        name: "text",
+        info: {
+          en: "Text at the start",
+          de: "Text am Anfang",
+        },
+      },
+      width: {
+        name: "width",
+        info: {
+          en: "Width of the element in pixels",
+          de: "Breite des Elements in Pixeln",
+        },
+      },
+      height: {
+        name: "height",
+        info: {
+          en: "Height in pixels. Without a height the field has one line, with a larger height it has several lines",
+          de: "Höhe in Pixeln. Ohne Höhe hat das Feld eine Zeile, mit größerer Höhe mehrere Zeilen",
+        },
+      },
+      font: {
+        name: "font",
+        info: {
+          en: "Font family of the text",
+          de: "Schriftart des Textes",
+        },
+      },
+      fontSize: {
+        name: "fontSize",
+        info: {
+          en: "Font size in pixels",
+          de: "Schriftgröße in Pixeln",
+        },
+      },
+    },
+    setter: {
+      x: {
+        name: "x",
+        info: {
+          en: "Horizontal position of the element",
+          de: "Horizontale Position des Elements",
+        },
+        example: "x = 100",
+      },
+      y: {
+        name: "y",
+        info: {
+          en: "Vertical position of the element",
+          de: "Vertikale Position des Elements",
+        },
+        example: "y = 200",
+      },
+      visible: {
+        name: "visible",
+        info: {
+          en: "Visibility of the element (true/false)",
+          de: "Sichtbarkeit des Elements (true/false)",
+        },
+        example: "visible = true",
+      },
+      value: {
+        name: "value",
+        info: {
+          en: "The text in the field. Setting it does not call onChange",
+          de: "Der Text im Feld. Setzen ruft onChange nicht auf",
+        },
+        example: 'value = "G01 X50"',
+      },
+    },
+    methods: {
+      setValue: {
+        name: "setValue",
+        info: {
+          en: "Sets the text (does not call onChange)",
+          de: "Setzt den Text (ruft onChange nicht auf)",
+        },
+        example: 'setValue("Hello")',
+      },
+      getValue: {
+        name: "getValue",
+        info: {
+          en: "Returns the text in the field",
+          de: "Gibt den Text im Feld zurück",
+        },
+        example: "getValue()",
+      },
+      getLines: {
+        name: "getLines",
+        info: {
+          en: "Returns the lines of the text as a list",
+          de: "Gibt die Zeilen des Textes als Liste zurück",
+        },
+        example: "getLines()",
+      },
+      getCursorLine: {
+        name: "getCursorLine",
+        info: {
+          en: "Returns the number of the line with the text cursor, counted from 1",
+          de: "Gibt die Nummer der Zeile mit der Schreibmarke zurück, gezählt ab 1",
+        },
+        example: "getCursorLine()",
+      },
+      onChange: {
+        name: "onChange",
+        info: {
+          en: "Calls the function on every change by typing. The new text is e.value",
+          de: "Ruft die Funktion bei jeder Änderung durch Tippen auf. Der neue Text ist e.value",
+        },
+        example: "onChange(e => console.log(e.value))",
+      },
+      onEnter: {
+        name: "onEnter",
+        info: {
+          en: "Calls the function when Enter is pressed. In a field with several lines: Ctrl and Enter. The text is e.value",
+          de: "Ruft die Funktion auf, wenn Enter gedrückt wird. Im mehrzeiligen Feld: Strg und Enter. Der Text ist e.value",
+        },
+        example: "onEnter(e => console.log(e.value))",
+      },
+      setCodeMode: {
+        name: "setCodeMode",
+        info: {
+          en: "Field for program code: fixed-width font, line numbers, no spell check, no line wrap, Tab key indents. Esc leaves the field",
+          de: "Feld für Programmcode: Festbreitenschrift, Zeilennummern, keine Rechtschreibprüfung, kein Zeilenumbruch, Tab-Taste rückt ein. Esc verlässt das Feld",
+        },
+        example: "setCodeMode(true)",
+      },
+      setLineNumbers: {
+        name: "setLineNumbers",
+        info: {
+          en: "Shows or hides line numbers on the left (fields with several lines)",
+          de: "Zeigt oder verbirgt Zeilennummern am linken Rand (mehrzeilige Felder)",
+        },
+        example: "setLineNumbers(true)",
+      },
+      markLine: {
+        name: "markLine",
+        info: {
+          en: "Gives a line a coloured background, counted from 1, for example the line being run or a line with an error. Without a colour: light yellow",
+          de: "Hinterlegt eine Zeile farbig, gezählt ab 1, etwa die laufende Programmzeile oder eine Zeile mit Fehler. Ohne Farbe: hellgelb",
+        },
+        example: "markLine(3, 0xfff1cc)",
+      },
+      clearMarks: {
+        name: "clearMarks",
+        info: {
+          en: "Removes all coloured line backgrounds",
+          de: "Entfernt alle farbigen Zeilen",
+        },
+        example: "clearMarks()",
+      },
+      setPlaceholder: {
+        name: "setPlaceholder",
+        info: {
+          en: "Grey hint text that is shown while the field is empty",
+          de: "Grauer Hinweistext, der erscheint, solange das Feld leer ist",
+        },
+        example: 'setPlaceholder("Type your program here")',
+      },
+      setReadOnly: {
+        name: "setReadOnly",
+        info: {
+          en: "true: the text can be read and selected but not changed",
+          de: "true: Der Text lässt sich lesen und markieren, aber nicht ändern",
+        },
+        example: "setReadOnly(true)",
+      },
+      setMaxLength: {
+        name: "setMaxLength",
+        info: {
+          en: "Largest number of characters",
+          de: "Höchstzahl der Zeichen",
+        },
+        example: "setMaxLength(200)",
+      },
+      setSize: {
+        name: "setSize",
+        info: {
+          en: "Sets width and height in pixels",
+          de: "Setzt Breite und Höhe in Pixeln",
+        },
+        example: "setSize(400, 300)",
+      },
+      setFont: {
+        name: "setFont",
+        info: {
+          en: "Sets the font family",
+          de: "Setzt die Schriftart",
+        },
+        example: 'setFont("Courier New")',
+      },
+      setFontSize: {
+        name: "setFontSize",
+        info: {
+          en: "Sets the font size in pixels",
+          de: "Setzt die Schriftgröße in Pixeln",
+        },
+        example: "setFontSize(20)",
+      },
+      setTextColor: {
+        name: "setTextColor",
+        info: {
+          en: "Sets the text colour",
+          de: "Setzt die Textfarbe",
+        },
+        example: "setTextColor(0x1d2733)",
+      },
+      setBackgroundColor: {
+        name: "setBackgroundColor",
+        info: {
+          en: "Sets the background colour of the field",
+          de: "Setzt die Hintergrundfarbe des Feldes",
+        },
+        example: "setBackgroundColor(0xffffff)",
+      },
+      focus: {
+        name: "focus",
+        info: {
+          en: "Puts the text cursor into the field",
+          de: "Setzt die Schreibmarke in das Feld",
+        },
+        example: "focus()",
+      },
+      setTooltip: {
+        name: "setTooltip",
+        info: {
+          en: "Shows a short hint when the mouse rests on the element, when it is selected with the Tab key or after a long tap. Optional position: top, bottom, left or right. An empty text removes the hint (<br> or backslash-n for a line break)",
+          de: "Zeigt einen kurzen Hinweistext, wenn die Maus auf dem Element ruht, wenn es mit der Tab-Taste ausgewählt oder lange angetippt wird. Optionale Position: top, bottom, left oder right. Leerer Text entfernt den Hinweis (<br> oder Backslash-n für Zeilenwechsel)",
+        },
+        example: 'setTooltip("Dein Programm")',
+      },
+    },
+  };
+  constructor(text, width, height, font, fontSize) {
+    super();
+    this._value = HtmlSvgEdu.TextInput._clean(text);
+    this._width = width || 200;
+    this._font = font || "Arial";
+    this._fontGiven = !!font;
+    this._fontSize = fontSize || 16;
+    this._multiline = !!height && height > this._singleHeight() * 1.5;
+    this._height = height || this._singleHeight();
+    this._codeMode = false;
+    this._lineNumbers = false;
+    this._marks = {};
+    this._textColor = "#333333";
+    this._background = "#ffffff";
+    HtmlSvgEdu.TextInput._injectStyles();
+
+    this._container = this._createElement("div");
+    this._container.className = "pixi-html-ui oal-textinput";
+    this._gutter = document.createElement("div");
+    this._gutter.className = "oal-textinput-gutter";
+    this._gutter.setAttribute("aria-hidden", "true");
+    this._gutterInner = document.createElement("div");
+    this._gutter.appendChild(this._gutterInner);
+    this._backdrop = document.createElement("div");
+    this._backdrop.className = "oal-textinput-backdrop";
+    this._backdrop.setAttribute("aria-hidden", "true");
+    this._field = document.createElement(this._multiline ? "textarea" : "input");
+    if (!this._multiline) this._field.type = "text";
+    this._field.className = "oal-textinput-field";
+    this._field.value = this._value;
+    this._field.setAttribute("autocomplete", "off");
+    this._container.appendChild(this._gutter);
+    this._container.appendChild(this._backdrop);
+    this._container.appendChild(this._field);
+    this._element = this._container;
+    this._applyStyles();
+    this._setupEvents();
+  }
+  static _injectStyles() {
+    if (document.getElementById("oal-textinput-styles")) return;
+    const st = document.createElement("style");
+    st.id = "oal-textinput-styles";
+    st.textContent =
+      ".oal-textinput{position:absolute;pointer-events:auto;border:1px solid #c4c4c4;border-radius:6px;overflow:hidden;box-sizing:border-box;}" +
+      ".oal-textinput:focus-within{border-color:#17A03A;box-shadow:0 0 0 2px rgba(23,160,58,0.25);}" +
+      ".oal-textinput-field{position:absolute;top:0;bottom:0;right:0;margin:0;border:0;outline:none;background:transparent;resize:none;box-sizing:border-box;overflow:auto;}" +
+      ".oal-textinput-field::placeholder{color:#8a949e;opacity:1;}" +
+      ".oal-textinput-backdrop{position:absolute;top:0;bottom:0;right:0;overflow:hidden;pointer-events:none;}" +
+      ".oal-textinput-mark{position:absolute;left:0;right:0;}" +
+      ".oal-textinput-gutter{position:absolute;top:0;bottom:0;left:0;overflow:hidden;background:#f2f4f6;border-right:1px solid #dde1e5;color:#8a949e;text-align:right;box-sizing:border-box;pointer-events:none;}";
+    document.head.appendChild(st);
+  }
+  _singleHeight() {
+    return Math.round(this._fontSize * 1.9);
+  }
+  _lineHeight() {
+    return Math.round(this._fontSize * 1.4);
+  }
+  _padding() {
+    return Math.round(this._fontSize * 0.4);
+  }
+  _gutterWidth() {
+    if (!this._lineNumbers || !this._multiline) return 0;
+    const digits = String(Math.max(9, this._lineCount())).length;
+    return Math.round(this._fontSize * 0.62 * digits + this._fontSize * 1.1);
+  }
+  _lineCount() {
+    return this._field ? this._field.value.split("\n").length : 1;
+  }
+  // Im Lab werden Backslashes vor dem Ausführen verdoppelt: "\n" kommt als Backslash + n an (wie bei Text)
+  static _clean(text) {
+    if (text === undefined || text === null) return "";
+    return String(text).replace(/\\n/g, "\n");
+  }
+  static _css(color, fallback) {
+    if (color === undefined || color === null) return fallback;
+    if (typeof color === "number") return "#" + color.toString(16).padStart(6, "0");
+    return String(color);
+  }
+  _applyStyles() {
+    if (!this._container) return;
+    const c = this._container.style;
+    c.width = this._width + "px";
+    c.height = this._height + "px";
+    c.background = this._background;
+    const font = this._codeMode && !this._fontGiven ? "'Courier New', Courier, monospace" : this._font;
+    const pad = this._padding();
+    const gw = this._gutterWidth();
+    const f = this._field.style;
+    f.fontFamily = font;
+    f.fontSize = this._fontSize + "px";
+    f.color = this._textColor;
+    f.left = gw + "px";
+    f.width = this._width - 2 - gw + "px";
+    if (this._multiline) {
+      f.lineHeight = this._lineHeight() + "px";
+      f.padding = pad + "px " + pad + "px";
+      f.whiteSpace = this._codeMode ? "pre" : "pre-wrap";
+      this._field.setAttribute("wrap", this._codeMode ? "off" : "soft");
+    } else {
+      f.lineHeight = "normal";
+      f.padding = "0 " + pad + "px";
+    }
+    this._field.spellcheck = !this._codeMode;
+    this._field.setAttribute("autocapitalize", this._codeMode ? "off" : "sentences");
+    this._field.setAttribute("autocorrect", this._codeMode ? "off" : "on");
+    this._backdrop.style.left = gw + "px";
+    this._backdrop.style.display = this._multiline ? "block" : "none";
+    const g = this._gutter.style;
+    g.display = gw > 0 ? "block" : "none";
+    g.width = gw + "px";
+    g.fontFamily = font;
+    g.fontSize = this._fontSize + "px";
+    g.lineHeight = this._lineHeight() + "px";
+    g.paddingTop = pad + "px";
+    g.paddingRight = Math.round(this._fontSize * 0.45) + "px";
+    this._updateGutter();
+    this._drawMarks();
+  }
+  _updateGutter() {
+    if (!this._gutter || this._gutter.style.display === "none") return;
+    const n = this._lineCount();
+    if (this._gutterLines !== n) {
+      this._gutterLines = n;
+      const nums = [];
+      for (let i = 1; i <= n; i++) nums.push(i);
+      this._gutterInner.textContent = nums.join("\n");
+      this._gutterInner.style.whiteSpace = "pre";
+    }
+    this._gutterInner.style.transform = "translateY(" + -this._field.scrollTop + "px)";
+  }
+  _drawMarks() {
+    if (!this._backdrop) return;
+    this._backdrop.textContent = "";
+    if (!this._multiline) return;
+    const lh = this._lineHeight();
+    const top = this._padding() - this._field.scrollTop;
+    Object.keys(this._marks).forEach((key) => {
+      const line = Number(key);
+      const bar = document.createElement("div");
+      bar.className = "oal-textinput-mark";
+      bar.style.top = top + (line - 1) * lh + "px";
+      bar.style.height = lh + "px";
+      bar.style.background = this._marks[key];
+      this._backdrop.appendChild(bar);
+    });
+  }
+  _dispatch(type) {
+    const event = new CustomEvent(type, { detail: { component: this, value: this._value } });
+    event.value = this._value;
+    this._element.dispatchEvent(event);
+  }
+  _setupEvents() {
+    const field = this._field;
+    field.addEventListener("input", () => {
+      this._value = field.value;
+      const before = this._gutterWidth();
+      this._updateGutter();
+      if (this._gutterWidth() !== before) this._applyStyles();
+      this._dispatch("textinput-change");
+    });
+    field.addEventListener("scroll", () => {
+      this._updateGutter();
+      this._drawMarks();
+    });
+    // Tippen gehört dem Feld: nicht an board.onKeyDown/onKeyUp und Tastenkürzel der Seite weitergeben
+    field.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Escape") {
+        field.blur();
+        return;
+      }
+      if (e.key === "Tab" && this._codeMode && this._multiline && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        e.preventDefault();
+        if (!field.readOnly) {
+          field.setRangeText("  ", field.selectionStart, field.selectionEnd, "end");
+          field.dispatchEvent(new Event("input"));
+        }
+        return;
+      }
+      if (e.key === "Enter" && (!this._multiline || e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        this._dispatch("textinput-enter");
+      }
+    });
+    field.addEventListener("keyup", (e) => e.stopPropagation());
+    field.addEventListener("keypress", (e) => e.stopPropagation());
+  }
+  setValue(text) {
+    this._value = HtmlSvgEdu.TextInput._clean(text);
+    if (this._field) this._field.value = this._value;
+    this._applyStyles();
+  }
+  getValue() {
+    return this._field ? this._field.value : this._value;
+  }
+  get value() {
+    return this.getValue();
+  }
+  set value(text) {
+    this.setValue(text);
+  }
+  getLines() {
+    return this.getValue().split("\n");
+  }
+  getCursorLine() {
+    if (!this._field) return 1;
+    return this._field.value.substring(0, this._field.selectionStart).split("\n").length;
+  }
+  onChange(callback) {
+    if (this._element && typeof callback === "function") this._element.addEventListener("textinput-change", callback);
+  }
+  onEnter(callback) {
+    if (this._element && typeof callback === "function") this._element.addEventListener("textinput-enter", callback);
+  }
+  setCodeMode(on) {
+    this._codeMode = on !== false;
+    if (this._multiline) this._lineNumbers = this._codeMode;
+    this._applyStyles();
+  }
+  setLineNumbers(on) {
+    this._lineNumbers = on !== false;
+    this._gutterLines = 0;
+    this._applyStyles();
+  }
+  markLine(line, color) {
+    const n = Math.round(Number(line));
+    if (!(n >= 1)) return;
+    this._marks[n] = HtmlSvgEdu.TextInput._css(color, "#fff1cc");
+    this._drawMarks();
+  }
+  clearMarks() {
+    this._marks = {};
+    this._drawMarks();
+  }
+  setPlaceholder(text) {
+    if (this._field) this._field.placeholder = text || "";
+  }
+  setReadOnly(on) {
+    if (this._field) this._field.readOnly = on !== false;
+  }
+  setMaxLength(n) {
+    if (!this._field) return;
+    if (n > 0) this._field.maxLength = Math.round(n);
+    else this._field.removeAttribute("maxlength");
+  }
+  setSize(width, height) {
+    if (width > 0) this._width = width;
+    if (height > 0) this._height = height;
+    this._applyStyles();
+  }
+  setFont(font) {
+    this._font = font || "Arial";
+    this._fontGiven = !!font;
+    this._applyStyles();
+  }
+  setFontSize(size) {
+    if (size > 0) this._fontSize = size;
+    this._applyStyles();
+  }
+  setTextColor(color) {
+    this._textColor = HtmlSvgEdu.TextInput._css(color, "#333333");
+    this._applyStyles();
+  }
+  setBackgroundColor(color) {
+    this._background = HtmlSvgEdu.TextInput._css(color, "#ffffff");
+    this._applyStyles();
+  }
+  focus() {
+    if (this._field) this._field.focus();
+  }
+  destroy() {
+    this.remove();
   }
 };
 HtmlSvgEdu.Dropdown = class Dropdown extends HtmlSvgEdu.Component {
@@ -6295,6 +6825,14 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
         },
         example: 'setSection("x", 0.5)',
       },
+      setBehindGraphics: {
+        name: "setBehindGraphics",
+        info: {
+          en: "Puts the 3D window behind the drawn graphics (Plot, LinePath, Circle and so on), so a 3D scene can fill the whole stage and diagrams or labels are drawn on top of it. Where nothing is drawn you see and turn the 3D scene; the background colour of the board shows behind the scene. Components such as Text, Button or HtmlRectangle always stay on top. false puts the 3D window back on top. With the PixiJS renderer, drawn graphics can no longer be clicked",
+          de: "Legt das 3D-Fenster unter die gezeichnete Grafik (Plot, LinePath, Circle usw.): So füllt eine 3D-Szene die ganze Bühne, und Diagramme oder Beschriftungen liegen darüber. Wo nichts gezeichnet ist, sieht und dreht man die 3D-Szene; die Hintergrundfarbe des Boards liegt hinter der Szene. Komponenten wie Text, Button oder HtmlRectangle bleiben immer oben. false legt das 3D-Fenster wieder nach oben. Mit dem Renderer PixiJS lässt sich gezeichnete Grafik dann nicht mehr anklicken",
+        },
+        example: "setBehindGraphics(true)",
+      },
       setSceneSettings: {
         name: "setSceneSettings",
         info: {
@@ -7056,6 +7594,67 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
     if (o.flip !== undefined) msg.flip = !!o.flip;
     if (o.keep !== undefined) msg.keep = o.keep;
     this._postMessage(msg);
+  }
+
+  // 3D-Fenster unter die gezeichnete Grafik legen (5.6.0, Wunsch Sebastian 21.12.2026):
+  // Die 3D-Szene füllt die Bühne, Plot und andere Grafik liegen darüber.
+  // Aufbau im #canvas-container: Ebene "oal-model3d-underlay" (z 0, Hintergrundfarbe
+  // des Boards, darin das iframe) · Grafik (SVG bzw. PixiJS-Canvas, z 1, ohne
+  // Hintergrund, durchlässig für die Maus außer auf Gezeichnetem) · Komponenten (z 10).
+  // Beim nächsten Lauf leert das Board den canvas-container – die Ebene verschwindet mit.
+  setBehindGraphics(on = true) {
+    this._behind = on !== false;
+    this._applyBehind(0);
+  }
+
+  _applyBehind(versuch) {
+    const el = this._element;
+    const cc = document.getElementById("canvas-container");
+    const board = Board[INSTANCE_KEY];
+    if (!el || !cc || !board) return;
+    const over = document.getElementById("pixi-ui-overlay");
+    if (!this._behind) {
+      if (over && el.parentNode !== over) over.insertBefore(el, over.firstChild);
+      return;
+    }
+    let under = document.getElementById("oal-model3d-underlay");
+    if (!under || under.parentNode !== cc) {
+      under = document.createElement("div");
+      under.id = "oal-model3d-underlay";
+      Object.assign(under.style, {
+        position: "absolute", left: "0", top: "0", width: board.width + "px", height: board.height + "px",
+        zIndex: "0", pointerEvents: "none", transformOrigin: "top left",
+        overflow: "hidden",                     // ein breiteres 3D-Fenster endet am Bühnenrand
+      });
+      cc.insertBefore(under, cc.firstChild);
+    }
+    if (over) under.style.transform = over.style.transform;
+    const farbe = Number(board.backgroundColor);
+    under.style.background = isFinite(farbe) ? "#" + (farbe & 0xffffff).toString(16).padStart(6, "0") : "#ffffff";
+    if (el.parentNode !== under) under.appendChild(el);
+    // SVG: Hintergrund durchsichtig, Maus nur auf Gezeichnetem
+    if (board._bgRect && board.svgRoot) {
+      board._bgRect.attr({ "fill-opacity": 0 });
+      const svg = board.svgRoot.node;
+      svg.style.position = "relative";
+      svg.style.zIndex = "1";
+      svg.style.pointerEvents = "none";
+      if (board._mainGroup) board._mainGroup.node.style.pointerEvents = "visiblePainted";
+      return;
+    }
+    // PixiJS: Leinwand durchsichtig; sie ist ein einziges Bild, deshalb ganz durchlässig
+    const app = window.app;
+    const canvas = app && (app.canvas || app.view);
+    if (canvas && app.renderer && board.world) {
+      if (app.renderer.background) app.renderer.background.alpha = 0;
+      if (board.world.children[0]) board.world.children[0].alpha = 0;
+      canvas.style.position = "relative";
+      canvas.style.zIndex = "1";
+      canvas.style.pointerEvents = "none";
+      return;
+    }
+    // PixiJS startet asynchron: kurz warten
+    if (versuch < 100) setTimeout(() => this._applyBehind(versuch + 1), 50);
   }
 
   // Optionen für setExplode/setSection: Achse als Text, Namen als Liste oder Objekt

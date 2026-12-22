@@ -89,6 +89,7 @@
         { id: "radio", cls: "RadioButton", mode: "click", icon: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>' },
         { id: "stepper", cls: "NumericStepper", mode: "click", icon: '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M6 12h3M16 10.5v3M14.5 12h3"/>' },
         { id: "dropdown", cls: "Dropdown", mode: "click", icon: '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M14 11l2 2 2-2"/>' },
+        { id: "input", cls: "TextInput", mode: "click", icon: '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 10v4M6 10h2M6 14h2"/>' },
       ],
     },
     {
@@ -114,13 +115,13 @@
     de: {
       rect: "rechteck", circle: "kreis", ellipse: "ellipse", line: "linie", arrow: "pfeil", path: "form", text: "text",
       polygon: "vieleck", arc: "bogen", spring: "feder", dimension: "mass", plot: "diagramm", formula: "formel",
-      button: "knopf", play: "start", slider: "regler", checkbox: "haken", radio: "option", stepper: "zahl", dropdown: "auswahl",
+      button: "knopf", play: "start", slider: "regler", checkbox: "haken", radio: "option", stepper: "zahl", dropdown: "auswahl", input: "eingabe",
       png: "bild", svg: "grafik", timer: "timer",
     },
     en: {
       rect: "rect", circle: "circle", ellipse: "ellipse", line: "line", arrow: "arrow", path: "shape", text: "label",
       polygon: "polygon", arc: "arc", spring: "spring", dimension: "dimension", plot: "plot", formula: "formula",
-      button: "button", play: "play", slider: "slider", checkbox: "checkbox", radio: "option", stepper: "stepper", dropdown: "dropdown",
+      button: "button", play: "play", slider: "slider", checkbox: "checkbox", radio: "option", stepper: "stepper", dropdown: "dropdown", input: "input",
       png: "image", svg: "graphic", timer: "timer",
     },
   };
@@ -307,6 +308,8 @@
         return [`let ${n} = new NumericStepper(5, 0, 10, 1, 140);`, ...pos, ...change];
       case "dropdown":
         return [`let ${n} = new Dropdown(${T.dropdown}, 200, 40);`, ...pos, ...change];
+      case "input":
+        return [`let ${n} = new TextInput("", 260);`, ...pos, ...change];
       case "png":
         return [`let ${n} = new SimplePNG("${g.src}");`, ...pos, ...(g.scale !== 1 ? [`${n}.setScale(${g.scale}, ${g.scale});`] : [])];
       case "svg":
