@@ -6836,8 +6836,8 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       setSceneSettings: {
         name: "setSceneSettings",
         info: {
-          en: "Changes the look of the 3D scene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 to 100), lighting (classic; studio: light from above and in front, more depth; realistic: light from a photo studio, metal reflects, gaps get darker – choose the surface per object with setProperty(name, "surface", …)), backgroundColor, clickableHighlightColor. Only the values given change. Useful for the blank scene",
-          de: "Ändert das Aussehen der 3D-Szene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 bis 100), lighting (classic; studio: Licht von oben und vorn, mehr Tiefe; realistic: Licht aus einem Fotostudio, Metall spiegelt, Ritzen werden dunkler – Oberfläche je Objekt mit setProperty(name, "surface", …)), backgroundColor, clickableHighlightColor. Nur die angegebenen Werte ändern sich. Nützlich für die Blanko-Szene",
+          en: "Changes the look of the 3D scene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 to 100), lighting (classic; studio: light from above and in front, more depth; realistic: light from a photo studio, metal reflects, gaps get darker – choose the surface per object with setProperty(name, 'surface', …)), backgroundColor, clickableHighlightColor. Only the values given change. Useful for the blank scene",
+          de: "Ändert das Aussehen der 3D-Szene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 bis 100), lighting (classic; studio: Licht von oben und vorn, mehr Tiefe; realistic: Licht aus einem Fotostudio, Metall spiegelt, Ritzen werden dunkler – Oberfläche je Objekt mit setProperty(name, 'surface', …)), backgroundColor, clickableHighlightColor. Nur die angegebenen Werte ändern sich. Nützlich für die Blanko-Szene",
         },
         example: 'setSceneSettings({ lighting: "studio", edgeColor: "#999999", edgeThickness: 1.5 })',
       },
