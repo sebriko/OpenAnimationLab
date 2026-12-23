@@ -13,6 +13,11 @@
  * Linienzug). Doppelklick: Text direkt ändern, sonst Formular (wie das grüne „i“).
  * Nur feste Zahlen im Code lassen sich ziehen; berechnete bleiben, wie sie sind.
  *
+ * Seit 5.8.0 auch Objekte ohne eigenen Namen (in Funktionen, Schleifen, mit
+ * berechneten Werten): Das Lab merkt sich beim Erzeugen die Code-Zeile. Klick =
+ * Rahmen und Schild „Zeile …“ (springt in den Code), Doppelklick = Formular,
+ * wenn die Zeile eins hergibt. Verschieben bleibt festen Zahlen vorbehalten.
+ *
  * Ohne Neustart: Neue Formen und Änderungen gehen direkt an die laufende Bühne
  * (Objekt erzeugen bzw. x, setWidth, setPoints …) und nur die Zahlen in den Code.
  * Kein Ladekreis, die Animation läuft weiter. ▶ führt wie immer alles neu aus.
@@ -634,8 +639,83 @@
     return b && b.allChildren ? b.allChildren.filter((o) => o && o.instanceName) : [];
   }
 
+  // ── Herkunft (5.8.0): Objekte ohne eigenen Namen ──────────────────────
+  // Beim Erzeugen merkt sich das Lab, in welcher Code-Zeile ein Objekt
+  // entstand (bei Hilfsfunktionen auch, von wo sie aufgerufen wurden). So
+  // lassen sich auch Teile anklicken, die in Funktionen, Schleifen oder mit
+  // berechneten Werten entstehen. Nur im Lab – Exporte bleiben unberührt.
+  const ORIGIN_MAX = 30000; // je Lauf – Teilchen, die laufend neu entstehen, nicht ewig
+  let originBoard = null;
+  let originCount = 0;
+
+  function originLines() {
+    const ctx = window.__codeErrorContext;
+    if (!ctx || !ctx.lineMap) return null;
+    const stack = new Error().stack;
+    if (!stack) return null;
+    const out = [];
+    stack.split("\n").forEach((s) => {
+      const m = s.match(/<anonymous>:(\d+):\d+/) || s.match(/eval:(\d+):\d+/);
+      if (!m) return;
+      const tl = parseInt(m[1], 10) - (ctx.wrapperLineCount || 0);
+      if (tl < 1 || tl > ctx.lineMap.length) return;
+      const line = ctx.lineMap[tl - 1] + 1;
+      if (out[out.length - 1] !== line) out.push(line);
+    });
+    return out.length ? out : null;
+  }
+
+  function hookAddChild(proto) {
+    if (!proto || proto.__oalOriginHook || typeof proto.addChild !== "function") return;
+    const orig = proto.addChild;
+    proto.addChild = function (child) {
+      const res = orig.apply(this, arguments);
+      try {
+        if (child && typeof child === "object" && !child._oalOrigin) {
+          if (originBoard !== this) {
+            originBoard = this;
+            originCount = 0;
+          }
+          if (originCount < ORIGIN_MAX) {
+            const lines = originLines();
+            if (lines) {
+              child._oalOrigin = lines;
+              originCount++;
+            }
+          }
+        }
+      } catch (e) {
+        // Herkunft ist nur eine Hilfe – nie die Animation stören
+      }
+      return res;
+    };
+    proto.__oalOriginHook = true;
+  }
+
+  function hookBoards() {
+    if (typeof BoardSVG !== "undefined") hookAddChild(BoardSVG.prototype);
+    if (typeof Board !== "undefined") hookAddChild(Board.prototype);
+    const b = board();
+    if (b) hookAddChild(Object.getPrototypeOf(b));
+  }
+  hookBoards();
+
+  function originOf(o) {
+    return o && !o.instanceName && o._oalOrigin ? o._oalOrigin : null;
+  }
+
+  // Alles, was sich anklicken lässt – in der Reihenfolge der Bühne
+  function pickable() {
+    hookBoards();
+    const b = board();
+    if (!b || !b.allChildren) return [];
+    return b.allChildren.filter(
+      (o) => o && (o.instanceName || (o._oalOrigin && !(o.constructor && o.constructor.name === "Preloader"))),
+    );
+  }
+
   function hitObject(clientX, clientY) {
-    const objs = namedChildren();
+    const objs = pickable();
     if (!objs.length) return null;
     const prev = overlay.style.pointerEvents;
     overlay.style.pointerEvents = "none";
@@ -646,13 +726,14 @@
       overlay.style.pointerEvents = prev;
     }
     // Bedienelemente und Texte (HTML) liegen oben – oft ohne Mausereignisse,
-    // darum über ihren Rahmen
-    for (let i = objs.length - 1; i >= 0; i--) {
-      const o = objs[i];
-      if (!o._element || !o._element.getBoundingClientRect || o.visible === false) continue;
+    // darum über ihren Rahmen; benannte zuerst
+    const html = objs.filter((o) => o._element && o._element.getBoundingClientRect && o.visible !== false);
+    const inRect = (o) => {
       const r = o._element.getBoundingClientRect();
-      if (r.width && clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) return o;
-    }
+      return r.width && clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+    };
+    for (let i = html.length - 1; i >= 0; i--) if (html[i].instanceName && inRect(html[i])) return html[i];
+    for (let i = html.length - 1; i >= 0; i--) if (!html[i].instanceName && inRect(html[i])) return html[i];
     const cc = document.getElementById("canvas-container");
     const nodeMap = new Map();
     objs.forEach((o) => {
@@ -666,16 +747,36 @@
         canvas = e;
         break;
       }
+      // Vom getroffenen Element nach außen: Ein benanntes Objekt (z. B. eine
+      // Gruppe) hat Vorrang, sonst das innerste ohne Namen
       let n = e;
+      let free = null;
       while (n && n !== cc) {
         const o = nodeMap.get(n);
-        if (o) return o;
+        if (o && o.instanceName) return o;
+        if (o && !free) free = o;
         n = n.parentNode;
       }
+      if (free) return free;
     }
     if (canvas) return hitPixi(canvas, clientX, clientY, objs);
     // Nichts Sichtbares getroffen (z. B. leere Fläche eines Diagramms):
-    // kleinster Rahmen, der den Punkt enthält
+    // kleinster Rahmen, der den Punkt enthält – benannte zuerst
+    return (
+      smallestFrame(
+        objs.filter((o) => o.instanceName),
+        clientX,
+        clientY,
+      ) ||
+      smallestFrame(
+        objs.filter((o) => !o.instanceName),
+        clientX,
+        clientY,
+      )
+    );
+  }
+
+  function smallestFrame(objs, clientX, clientY) {
     let best = null;
     let bestArea = Infinity;
     objs.forEach((o) => {
@@ -689,6 +790,14 @@
       }
     });
     return best;
+  }
+
+  // PixiJS: Liegt ein Objekt ohne Namen in einem benannten (Gruppe)?
+  function namedAncestor(o, objs) {
+    if (!o || o.instanceName) return null;
+    const named = new Set(objs.filter((c) => c.instanceName));
+    for (let p = o.parent; p; p = p.parent) if (named.has(p)) return p;
+    return null;
   }
 
   function hitPixi(canvas, clientX, clientY, objs) {
@@ -718,11 +827,13 @@
       return (n.children || []).some(precise);
     };
     const exact = cands.find(precise);
-    if (exact) return exact;
-    // sonst der kleinste Rahmen (z. B. leere Fläche eines Diagramms)
+    if (exact) return namedAncestor(exact, objs) || exact;
+    // sonst der kleinste Rahmen (z. B. leere Fläche eines Diagramms) – benannte zuerst
+    const named = cands.filter((o) => o.instanceName);
+    const pool = named.length ? named : cands;
     let best = null;
     let bestArea = Infinity;
-    cands.forEach((o) => {
+    pool.forEach((o) => {
       const bd = o.getBounds();
       const a = bd.width * bd.height;
       if (a < bestArea) {
@@ -783,6 +894,10 @@
 
   // Formular des Objekts öffnen (Doppelklick oder „i“ am Rahmen)
   function openForm(o, e) {
+    if (!o.instanceName) {
+      openOriginForm(o, e);
+      return;
+    }
     const line = findDeclarationLine(o.instanceName);
     if (line < 0 || typeof checkForNewStatement !== "function") {
       flash(t("draw_no_form", "Für dieses Objekt gibt es kein Formular."), e);
@@ -801,6 +916,72 @@
       first.querySelectorAll(".group-fields, .group-header-icon").forEach((n) => n.classList.remove("collapsed"));
     }
   }
+
+  // Zeile im Code zeigen und kurz grün markieren (Herkunft, 5.8.0).
+  // show = false: nur hinscrollen, wenn der Code sichtbar ist (beim Anklicken).
+  function markLine(line, show) {
+    if (!window.editor || line < 0 || line >= editor.lineCount()) return;
+    const wasHidden = !!(show && window.stageView && stageView.isHidden && stageView.isHidden());
+    if (wasHidden) stageView.setHidden(false);
+    if (show) editor.setCursor({ line, ch: 0 });
+    const scroll = () => editor.scrollIntoView({ line, ch: 0 }, 120);
+    scroll();
+    if (wasHidden) {
+      // Der Editor war unsichtbar – erst nach dem Einblenden stimmt das Maß
+      setTimeout(() => {
+        editor.refresh();
+        scroll();
+      }, 80);
+      setTimeout(scroll, 300);
+    }
+    const h = editor.addLineClass(line, "background", "draw-origin-mark");
+    setTimeout(() => {
+      try {
+        editor.removeLineClass(h, "background", "draw-origin-mark");
+      } catch (e) {
+        // Zeile gibt es nicht mehr
+      }
+    }, 1800);
+  }
+
+  // Formular für ein Objekt ohne Namen: die Zeile, in der es entsteht
+  function openOriginForm(o, e) {
+    const origin = originOf(o);
+    if (!origin) {
+      flash(t("draw_no_form", "Für dieses Objekt gibt es kein Formular."), e);
+      return;
+    }
+    const n = origin[0];
+    markLine(n - 1, true);
+    let res = null;
+    try {
+      if (/\bnew\s+[A-Z]/.test(editor.getLine(n - 1) || "") && typeof checkForNewStatement === "function") {
+        res = checkForNewStatement();
+      }
+    } catch (err) {
+      res = null;
+    }
+    if (!res) {
+      flash(t("draw_origin_no_form", "Zeile {n} hat kein Formular – sie ist im Code markiert.").replace("{n}", n), e);
+      return;
+    }
+    const form = document.querySelector("form");
+    const first = form && form.querySelector(".parameter-group");
+    if (first) {
+      first.querySelectorAll(".group-fields, .group-header-icon").forEach((x) => x.classList.remove("collapsed"));
+    }
+  }
+
+  (function originStyle() {
+    const s = document.createElement("style");
+    s.textContent =
+      ".draw-origin{position:absolute;display:flex;gap:4px;pointer-events:auto;z-index:3}" +
+      ".draw-origin button{font:12px/1.2 Arial,sans-serif;padding:3px 7px;border:1px solid #17A03A;" +
+      "border-radius:4px;background:#fff;color:#17A03A;cursor:pointer;white-space:nowrap}" +
+      ".draw-origin button:hover,.draw-origin button:focus-visible{background:#17A03A;color:#fff}" +
+      ".CodeMirror .draw-origin-mark{background:rgba(23,160,58,.2)}";
+    document.head.appendChild(s);
+  })();
 
   function flash(text, e) {
     const ov = overlay.getBoundingClientRect();
@@ -973,8 +1154,10 @@
     clearFrames();
     if (!o) return;
     state.selected = o;
-    const model = readModel(o);
+    const model = o.instanceName ? readModel(o) : null;
     state.edit = { model, geo: model ? geometryOf(model) : null };
+    const origin = originOf(o);
+    if (origin) markLine(origin[0] - 1, false);
     drawSelection();
   }
 
@@ -1011,6 +1194,31 @@
       openForm(o, e);
     });
     handleLayer.appendChild(info);
+    // Ohne eigenen Namen: Schild mit der Code-Zeile (und von wo aufgerufen)
+    const origin = originOf(o);
+    if (origin) {
+      const tag = document.createElement("div");
+      tag.className = "draw-origin";
+      const fx = parseFloat(selFrame.style.left);
+      const fy = parseFloat(selFrame.style.top);
+      const fh = parseFloat(selFrame.style.height);
+      const below = fy + fh + 30 < overlay.getBoundingClientRect().height;
+      tag.style.left = Math.max(0, fx) + "px";
+      tag.style.top = (below ? fy + fh + 4 : Math.max(0, fy - 26)) + "px";
+      origin.slice(0, 2).forEach((n, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = (i ? t("draw_origin_called", "aufgerufen in Zeile {n}") : t("draw_origin_line", "Zeile {n}")).replace("{n}", n);
+        b.title = t("draw_origin_tooltip", "Dieses Objekt entsteht in Zeile {n} des Codes – dort zeigen").replace("{n}", n);
+        b.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          markLine(n - 1, true);
+        });
+        tag.appendChild(b);
+      });
+      handleLayer.appendChild(tag);
+    }
   }
 
   // Neue Geometrie aus dem Ziehen (dx, dy: Verschiebung; h: gezogener Griff, p: Zeigerpunkt)
@@ -1225,7 +1433,15 @@
     let dy = raw[1] - p0[1];
     if (!d.moved && Math.hypot(e.clientX - d.cx, e.clientY - d.cy) < 3) return; // Zittern beim Klicken
     if (!d.geo0) {
-      if (!d.warned) flash(t("draw_no_move", "Lage wird im Code berechnet – hier nicht verschiebbar."), e);
+      if (!d.warned) {
+        const origin = originOf(d.o);
+        flash(
+          origin
+            ? t("draw_origin_no_move", "Entsteht im Code in Zeile {n} – hier nicht verschiebbar.").replace("{n}", origin[0])
+            : t("draw_no_move", "Lage wird im Code berechnet – hier nicht verschiebbar."),
+          e,
+        );
+      }
       d.warned = true;
       d.moved = true;
       return;
@@ -1261,7 +1477,7 @@
     if (!d.moved) {
       if (d.dbl) {
         state.lastClick = null;
-        if (typeof HtmlSvgEdu !== "undefined" && d.o instanceof HtmlSvgEdu.Text) editTextInline(d.o, state.edit && state.edit.model);
+        if (typeof HtmlSvgEdu !== "undefined" && d.o instanceof HtmlSvgEdu.Text && d.o.instanceName) editTextInline(d.o, state.edit && state.edit.model);
         else openForm(d.o, e);
       } else if (!d.handle) state.lastClick = { t: Date.now(), x: d.cx, y: d.cy, o: d.o };
       return;
@@ -1903,6 +2119,7 @@
     _state: state,
     _codeFor: codeFor, // für tests/v500.test.js
     _hitObject: (x, y) => hitObject(x, y),
+    _originOf: originOf, // 5.8.0
     _splitArgs: splitArgs,
     _dragGeometry: dragGeometry,
   };

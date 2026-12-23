@@ -6788,8 +6788,8 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       setProperty: {
         name: "setProperty",
         info: {
-          en: "Sets a property of an object in the 3D scene",
-          de: "Setzt eine Eigenschaft eines Objekts in der 3D-Szene",
+          en: "Sets a property of an object in the 3D scene, e.g. color, opacity, visible, clickable, surface (matte, plastic, gloss, metal, brushed, rubber – with lighting realistic)",
+          de: "Setzt eine Eigenschaft eines Objekts in der 3D-Szene, z. B. color, opacity, visible, clickable, surface (matte, plastic, gloss, metal, brushed, rubber – bei lighting realistic)",
         },
         example: 'setProperty("Zahnrad_1", "color", "#ff0000")',
       },
@@ -6836,8 +6836,8 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       setSceneSettings: {
         name: "setSceneSettings",
         info: {
-          en: "Changes the look of the 3D scene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 to 100), lighting (classic or studio: light from above and in front, more depth), backgroundColor, clickableHighlightColor. Only the values given change. Useful for the blank scene",
-          de: "Ändert das Aussehen der 3D-Szene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 bis 100), lighting (classic oder studio: Licht von oben und vorn, mehr Tiefe), backgroundColor, clickableHighlightColor. Nur die angegebenen Werte ändern sich. Nützlich für die Blanko-Szene",
+          en: "Changes the look of the 3D scene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 to 100), lighting (classic; studio: light from above and in front, more depth; realistic: light from a photo studio, metal reflects, gaps get darker – choose the surface per object with setProperty(name, "surface", …)), backgroundColor, clickableHighlightColor. Only the values given change. Useful for the blank scene",
+          de: "Ändert das Aussehen der 3D-Szene: edgeColor, edgeOpacity, edgeThickness, edgeQuality (soft, clear, sharp, ultra), glossiness (0 bis 100), lighting (classic; studio: Licht von oben und vorn, mehr Tiefe; realistic: Licht aus einem Fotostudio, Metall spiegelt, Ritzen werden dunkler – Oberfläche je Objekt mit setProperty(name, "surface", …)), backgroundColor, clickableHighlightColor. Nur die angegebenen Werte ändern sich. Nützlich für die Blanko-Szene",
         },
         example: 'setSceneSettings({ lighting: "studio", edgeColor: "#999999", edgeThickness: 1.5 })',
       },
@@ -6940,8 +6940,8 @@ HtmlSvgEdu.Model3D = class Model3D extends HtmlSvgEdu.Component {
       addMesh: {
         name: "addMesh",
         info: {
-          en: "Adds a mesh from a list of triangles as a single object to the 3D scene. Each triangle has vertices (three points of x, y and z) and color. Without shading it is drawn without light. shading smooth: lit, curves look smooth, edges sharper than smoothAngle (degrees, default 35) stay sharp. shading flat: lit, every face flat. gloss 0 to 100 sets its own shine. edges: auto, all, none",
-          de: "Fügt ein Mesh aus einer Liste von Dreiecken als einzelnes Objekt zur 3D-Szene hinzu. Jedes Dreieck hat vertices (drei Punkte aus x, y und z) und color. Ohne shading wird es ohne Licht gezeichnet. shading smooth: beleuchtet, Rundungen wirken glatt, Kanten schärfer als smoothAngle (Grad, Standard 35) bleiben scharf. shading flat: beleuchtet, jede Fläche eben. gloss 0 bis 100 setzt einen eigenen Glanz. edges: auto, all, none",
+          en: "Adds a mesh from a list of triangles as a single object to the 3D scene. Each triangle has vertices (three points of x, y and z) and color. Without shading it is drawn without light. shading smooth: lit, curves look smooth, edges sharper than smoothAngle (degrees, default 35) stay sharp. shading flat: lit, every face flat. gloss 0 to 100 sets its own shine. surface (only with lighting realistic): matte, plastic, gloss, metal, brushed, rubber. edges: auto, all, none",
+          de: "Fügt ein Mesh aus einer Liste von Dreiecken als einzelnes Objekt zur 3D-Szene hinzu. Jedes Dreieck hat vertices (drei Punkte aus x, y und z) und color. Ohne shading wird es ohne Licht gezeichnet. shading smooth: beleuchtet, Rundungen wirken glatt, Kanten schärfer als smoothAngle (Grad, Standard 35) bleiben scharf. shading flat: beleuchtet, jede Fläche eben. gloss 0 bis 100 setzt einen eigenen Glanz. surface (nur bei lighting realistic): matte, plastic, gloss, metal, brushed, rubber. edges: auto, all, none",
         },
         example: 'addMesh("Flügel", { triangles: dreiecke, shading: "smooth", edges: "auto" })',
       },

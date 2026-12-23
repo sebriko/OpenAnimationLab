@@ -171,6 +171,20 @@ class I18nManager {
         en: "The position is calculated in the code – it cannot be dragged here.",
         de: "Die Lage wird im Code berechnet – hier nicht verschiebbar.",
       },
+      draw_origin_line: { en: "Line {n}", de: "Zeile {n}" },
+      draw_origin_called: { en: "called from line {n}", de: "aufgerufen in Zeile {n}" },
+      draw_origin_tooltip: {
+        en: "This object is created in line {n} of the code – show it there",
+        de: "Dieses Objekt entsteht in Zeile {n} des Codes – dort zeigen",
+      },
+      draw_origin_no_move: {
+        en: "Created by the code in line {n} – it cannot be dragged here.",
+        de: "Entsteht im Code in Zeile {n} – hier nicht verschiebbar.",
+      },
+      draw_origin_no_form: {
+        en: "Line {n} has no form – it is marked in the code.",
+        de: "Zeile {n} hat kein Formular – sie ist im Code markiert.",
+      },
       draw_group_more: { en: "More shapes, labels and maths", de: "Weitere Formen, Beschriftung und Mathe" },
       draw_group_more_short: { en: "More", de: "Mehr" },
       draw_group_gui: { en: "Controls (buttons, sliders …)", de: "Bedienelemente (Knöpfe, Regler …)" },
